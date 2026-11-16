@@ -1,0 +1,12 @@
+.custom-toast {
+    font-family: Arial, Helvetica, sans-serif !important;
+    background: rgba(28, 33, 32, 0.95) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid #35423c !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 14px 22px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}

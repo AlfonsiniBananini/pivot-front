@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import { Link } from 'react-router-dom';
@@ -45,7 +46,7 @@ function TouristSpot() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            alert("¡Bro! Necesitas iniciar sesión para guardar en favoritos.");
+            toast.error('Inicia sesión para guardar lugares en favoritos.');
             return;
         }
 
@@ -67,6 +68,7 @@ function TouristSpot() {
         })
         .catch(err => {
             console.error("Error al guardar favorito:", err);
+            toast.error('No se pudo actualizar tu lista de favoritos.');
             setMisFavoritos(favoritos => eraFavorito
                 ? [...new Set([...favoritos, id_negocio])]
                 : favoritos.filter(id => id !== id_negocio));

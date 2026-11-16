@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import './adminDashboard.css';
 import { apiUrl } from '../api';
@@ -15,7 +16,7 @@ function AdminDashboard() {
 
             // FILTRO DE SEGURIDAD MÁXIMO 👑
             if (user.rol !== 'admin') {
-                alert("🛑 Acceso denegado. Área exclusiva para Administradores.");
+                toast.error('Acceso denegado. Área exclusiva para Administradores.');
                 navigate('/');
             } else {
                 setUsuario(user);
@@ -26,9 +27,13 @@ function AdminDashboard() {
                             setPendientes(data);
                         } else {
                             console.error("Error del servidor:", data.error);
+                            toast.error(data.error || 'No se pudieron cargar las solicitudes.');
                         }
                     })
-                    .catch(err => console.error("Error al cargar pendientes:", err));
+                    .catch(err => {
+                        console.error("Error al cargar pendientes:", err);
+                        toast.error('No se pudieron cargar las solicitudes.');
+                    });
             }
         } else {
             navigate('/login');
@@ -47,7 +52,7 @@ function AdminDashboard() {
 
             // Si lo dejó en blanco
             if (razon.trim() === "") {
-                alert("Bro, debes escribir una razón para rechazarlo.");
+                toast.error('Escribe una razón para rechazar el negocio.');
                 return;
             }
         } else {
@@ -70,14 +75,17 @@ function AdminDashboard() {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    alert(data.mensaje);
+                    toast.success(data.mensaje || 'La solicitud se actualizó correctamente.');
                     // Quitamos el negocio de la pantalla
                     setPendientes(pendientes.filter(negocio => negocio.id_negocio !== idNegocio));
                 } else {
-                    alert(data.error);
+                    toast.error(data.error || 'No se pudo procesar la solicitud.');
                 }
             })
-            .catch(err => console.error("Error:", err));
+            .catch(err => {
+                console.error("Error:", err);
+                toast.error('No se pudo conectar con el servidor.');
+            });
     };
 
     if (!usuario) return null;

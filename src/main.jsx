@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import './index.css';
+import '../components/Toast.css';
 
 import Header from './Structure/header.jsx'
 import Body from './Structure/body.jsx'
@@ -49,6 +51,26 @@ const App = () => {
 
   return (
     <Router>
+      <Toaster
+        position="top-right"
+        reverseOrder={false}
+        toastOptions={{
+          duration: 4000,
+          className: 'custom-toast',
+          success: {
+            iconTheme: {
+              primary: '#97C5B4',
+              secondary: '#1c211f'
+            }
+          },
+          error: {
+            iconTheme: {
+              primary: '#ff4d4d',
+              secondary: '#1c211f'
+            }
+          }
+        }}
+      />
       <Routes>
         <Route path="/" element={<PaginaPrincipal />} />
         <Route path="/login" element={<Login />} />

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import './addBusiness.css';
 import './editBusiness.css'; 
@@ -68,13 +69,13 @@ function EditBusiness() {
                     }
                     setCargando(false);
                 } else {
-                    alert("No se encontró el negocio.");
+                    toast.error(data.error || 'No se encontró el negocio.');
                     navigate('/MisNegocios');
                 }
             })
             .catch(error => {
                 console.error("Error al cargar el negocio:", error);
-                alert("No se pudo cargar el negocio. Comprueba la conexión con el backend.");
+                toast.error('No se pudo cargar el negocio. Comprueba la conexión con el servidor.');
                 navigate('/misNegocios');
             });
     }, [id, navigate]);
@@ -98,15 +99,15 @@ function EditBusiness() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert(data.mensaje);
+                toast.success(data.mensaje || 'El negocio se actualizó correctamente.');
                 navigate('/MisNegocios');
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo guardar el negocio.');
             }
         })
         .catch(error => {
             console.error("Error al guardar el negocio:", error);
-            alert("No se pudo conectar con el backend.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 

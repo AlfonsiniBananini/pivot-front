@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import './misNegocios.css';
 import { apiUrl } from '../api';
@@ -14,7 +15,7 @@ function MisNegocios() {
             const user = JSON.parse(usuarioGuardado);
             
             if (user.rol === 'turista') {
-                alert("🛑 Área exclusiva para Proveedores y Administradores.");
+                toast.error('Esta área es exclusiva para Proveedores y Administradores.');
                 navigate('/');
             } else {
                 setUsuario(user);
@@ -59,15 +60,15 @@ function MisNegocios() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert(data.mensaje);
+                toast.success(data.mensaje || 'El negocio se eliminó correctamente.');
                 setNegocios(negocios.filter(negocio => negocio.id_negocio !== idNegocio));
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo eliminar el negocio.');
             }
         })
         .catch(err => {
             console.error(err);
-            alert("No se pudo conectar con el servidor.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 

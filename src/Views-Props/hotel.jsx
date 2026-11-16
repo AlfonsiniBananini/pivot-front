@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import './hotel.css';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
@@ -43,7 +44,7 @@ function Hotel() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            alert("¡Bro! Necesitas iniciar sesión para guardar en favoritos.");
+            toast.error('Inicia sesión para guardar lugares en favoritos.');
             return;
         }
 
@@ -65,6 +66,7 @@ function Hotel() {
         })
         .catch(err => {
             console.error("Error al guardar favorito:", err);
+            toast.error('No se pudo actualizar tu lista de favoritos.');
             setMisFavoritos(favoritos => eraFavorito
                 ? [...new Set([...favoritos, id_negocio])]
                 : favoritos.filter(id => id !== id_negocio));
