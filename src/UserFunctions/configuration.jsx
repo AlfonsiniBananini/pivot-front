@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './configuration.css';
 import { apiUrl } from '../api';
@@ -39,15 +40,15 @@ function Configuration() {
                 localStorage.setItem('usuarioPivot', JSON.stringify(usuarioActualizado));
                 setUsuario(usuarioActualizado);
                 
-                alert("¡Felicidades bro! Ahora eres Proveedor en PIVOT. 🎉");
-                window.location.reload(); 
+                toast.success('¡Felicidades! Ahora eres Proveedor en PIVOT. 🎉');
+                setTimeout(() => window.location.reload(), 1200);
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo actualizar tu cuenta.');
             }
         })
         .catch(err => {
             console.error(err);
-            alert("No se pudo conectar con el servidor.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 

@@ -1,11 +1,11 @@
-import React from 'react';
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './suscription.css';
 
 function Suscription() {
     
     const manejarPago = () => {
-        alert("💳 ¡Redirigiendo a pasarela de pago...!\n\n(Nota: Módulo de pagos con tarjeta en construcción para la Versión 2.0 🚀)");
+        toast('El módulo de pagos estará disponible próximamente. 💳');
     };
 
     return (

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './favorites.css';
 import { apiUrl } from '../api';
@@ -44,12 +45,12 @@ function Favorites() {
             if (data.success) {
                 setMisFavoritos(misFavoritos.filter(item => item.id !== id_negocio));
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo quitar el lugar de tus favoritos.');
             }
         })
         .catch(error => {
             console.error("Error al quitar el favorito:", error);
-            alert("No se pudo conectar con el servidor.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 

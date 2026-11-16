@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import './forms.css';
 import { apiUrl } from '../api';
@@ -9,8 +10,6 @@ function Register() {
     const [correo, setCorreo] = useState('');
     const [password, setPassword] = useState('');
     
-    // Estados para mensajes y el botón de carga
-    const [mensaje, setMensaje] = useState('');
     const [cargando, setCargando] = useState(false);
     
     // Herramienta para mandar al usuario al login cuando termine
@@ -20,7 +19,6 @@ function Register() {
     const manejarRegistro = (e) => {
         e.preventDefault(); // Evita que la página recargue de golpe
         setCargando(true);
-        setMensaje('');
 
         const datosUsuario = { nombre, correo, password };
 
@@ -35,17 +33,15 @@ function Register() {
         .then(datos => {
             setCargando(false);
             if (datos.error) {
-                // Si el correo ya existe o falta algo, mostramos el error
-                setMensaje(datos.error);
+                toast.error(datos.error);
             } else if (datos.success) {
-                // Si todo salió bien
-                alert("¡Registro exitoso! Ya puedes iniciar sesión bro.");
+                toast.success('¡Registro exitoso! Ya puedes iniciar sesión.');
                 navigate('/login'); // Lo mandamos directito a loguearse
             }
         })
         .catch(error => {
             console.error("Error al conectar:", error);
-            setMensaje("Hubo un problema de conexión con el servidor.");
+            toast.error('Hubo un problema de conexión con el servidor.');
             setCargando(false);
         });
     };
@@ -59,14 +55,6 @@ function Register() {
 
             <div className="auth-card">
                 <h2 className="auth-title">Registrarse</h2>
-                
-                {/* Cuadro de error si algo sale mal */}
-                {mensaje && (
-                    <div style={{ backgroundColor: '#ffeaea', color: '#97C5B4', padding: '10px', borderRadius: '6px', marginBottom: '15px', textAlign: 'center', fontWeight: 'bold' }}>
-                        {mensaje}
-                    </div>
-                )}
-                
                 <form className="auth-form" onSubmit={manejarRegistro}>
                     <div className="form-group">
                         <label htmlFor="name">Nombre:</label>

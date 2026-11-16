@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import './addBusiness.css';
 import { apiUrl } from '../api';
@@ -39,7 +40,7 @@ function AddBusiness() {
         if (usuarioGuardado) {
             const user = JSON.parse(usuarioGuardado);
             if (user.rol === 'turista') {
-                alert("Acceso denegado. Solo los Proveedores pueden publicar negocios.");
+                toast.error('Solo los Proveedores pueden publicar negocios.');
                 navigate('/');
             } else {
                 setUsuario(user);
@@ -54,7 +55,7 @@ function AddBusiness() {
 
         // Validacion
         if (categoria === '2' && !tipoComida) {
-            alert("Necesitas poner el tipo de comida para el restaurante.");
+            toast.error('Indica el tipo de comida del restaurante.');
             return;
         }
 
@@ -90,15 +91,15 @@ function AddBusiness() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert(data.mensaje);
+                toast.success(data.mensaje || 'Tu negocio se envió a revisión.');
                 navigate('/misNegocios');
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo publicar el negocio.');
             }
         })
         .catch(err => {
             console.error(err);
-            alert("No se pudo conectar con el backend. Confirma que pivot-backend esté ejecutándose en el puerto 3000.");
+            toast.error('No se pudo conectar con el servidor. Inténtalo de nuevo.');
         });
     };
 
