@@ -20,6 +20,8 @@ import EditBusiness from './UserFunctions/EditBusiness.jsx';
 
 import AdminDashboard from './adminFunctions/AdminDashboard.jsx';
 
+import AssistantWidget from './Assistant/AssistantWidget.jsx';
+
 import HotelDetails from './Pages/hotel-details.jsx';
 import RestauranteDetails from './Pages/restaurante-details.jsx';
 import SitioDetails from './Pages/sitio-details.jsx';
@@ -70,6 +72,8 @@ const App = () => {
         </Route>
 
       </Routes>
+
+      <AssistantWidget />
     </Router>
   );
 };
