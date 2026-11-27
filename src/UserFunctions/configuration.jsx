@@ -36,7 +36,9 @@ function Configuration() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                const usuarioActualizado = { ...usuario, rol: 'proveedor' };
+            const usuarioActualizado = data.usuario
+                ? data.usuario
+                : { ...usuario, rol: 'proveedor', roles: [...new Set([...(usuario.roles || []), 'proveedor'])] };
                 localStorage.setItem('usuarioPivot', JSON.stringify(usuarioActualizado));
                 setUsuario(usuarioActualizado);
                 
