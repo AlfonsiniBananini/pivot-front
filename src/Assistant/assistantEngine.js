@@ -1,8 +1,10 @@
 import Fuse from 'fuse.js';
 import { listaHoteles } from '../data/hotel-data.js';
 import { demoRestaurantes, demoSitios } from './demoData.js';
+import { apiUrl } from '../api';
 
-// Motor de reglas del prototipo: sin IA, solo intents por palabras clave + Fuse.js.
+// Motor de reglas del prototipo (respaldo local) + consulta a la API de Pibble.
+// La API consulta pivot_db en tiempo real; si falla, se usa el motor local.
 
 const normalizar = (texto) =>
     String(texto || '')
@@ -190,7 +192,7 @@ function responderSitios(texto, resto) {
     });
 }
 
-export function responder(texto) {
+function responderLocal(texto) {
     const textoNormalizado = normalizar(texto);
     const intent = detectarIntent(textoNormalizado);
     const resto = quitarPalabrasClave(textoNormalizado);
@@ -240,6 +242,47 @@ export function responder(texto) {
                 expresion: 'dudas',
                 texto: 'Uhm, no te entendí bien 😅. Soy un prototipo y todavía no entiendo todo. Prueba con una de estas opciones:',
             });
+    }
+}
+
+export async function responder(texto) {
+    const contenido = String(texto || '').trim();
+    if (!contenido) return responderLocal('');
+
+    const controlador = new AbortController();
+    const limite = setTimeout(() => controlador.abort(), 6000);
+
+    try {
+        const peticion = await fetch(apiUrl('assistant/query'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mensaje: contenido }),
+            signal: controlador.signal,
+        });
+
+        if (!peticion.ok) {
+            throw new Error(`Asistente HTTP ${peticion.status}`);
+        }
+
+        const datos = await peticion.json();
+        if (!datos?.success) {
+            throw new Error(datos?.error || 'Respuesta inválida del asistente');
+        }
+
+        return {
+            expresion: datos.expresion || 'instrucciones',
+            texto: datos.texto || '',
+            cards: Array.isArray(datos.cards) ? datos.cards : [],
+            opciones: Array.isArray(datos.opciones) && datos.opciones.length
+                ? datos.opciones
+                : SUGERENCIAS,
+            fuente: 'db',
+        };
+    } catch (error) {
+        console.warn('Pibble: no se pudo consultar la API, usando respaldo local.', error);
+        return { ...responderLocal(contenido), fuente: 'local' };
+    } finally {
+        clearTimeout(limite);
     }
 }
 

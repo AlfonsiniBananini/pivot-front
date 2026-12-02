@@ -310,6 +310,23 @@
     background: #d1eae0;
 }
 
+.pibble-opciones button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pibble-tarjeta-sin-foto {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 8px;
+    background: #e6f0eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
 /* Indicador de "pensando" */
 .pibble-pensando {
     display: flex;

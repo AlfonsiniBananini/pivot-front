@@ -28,9 +28,9 @@ function AssistantWidget() {
     const [pensando, setPensando] = useState(false);
     const [sinLeer, setSinLeer] = useState(true);
     const finMensajes = useRef(null);
-    const temporizador = useRef(null);
+    const solicitudActual = useRef(0);
 
-    useEffect(() => () => clearTimeout(temporizador.current), []);
+    useEffect(() => () => { solicitudActual.current += 1; }, []);
 
     useEffect(() => {
         finMensajes.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -44,13 +44,16 @@ function AssistantWidget() {
 
     const cerrar = () => {
         setAbierto(false);
-        clearTimeout(temporizador.current);
+        solicitudActual.current += 1;
         setPensando(false);
     };
 
-    const enviar = (texto) => {
+    const enviar = async (texto) => {
         const contenido = String(texto || '').trim();
         if (!contenido) return;
+
+        const solicitud = solicitudActual.current + 1;
+        solicitudActual.current = solicitud;
 
         setMensajes((actuales) => [
             ...actuales,
@@ -59,27 +62,36 @@ function AssistantWidget() {
         setEntrada('');
         setPensando(true);
 
-        clearTimeout(temporizador.current);
-        temporizador.current = setTimeout(() => {
-            const respuesta = responder(contenido);
-            setMensajes((actuales) => [
-                ...actuales,
-                {
-                    id: `b-${Date.now()}`,
-                    de: 'bot',
-                    expresion: respuesta.expresion,
-                    texto: respuesta.texto,
-                    cards: respuesta.cards,
-                    opciones: respuesta.opciones,
-                },
-            ]);
-            setPensando(false);
-        }, 650);
+        const [respuesta] = await Promise.all([
+            responder(contenido),
+            new Promise((resolver) => setTimeout(resolver, 450)),
+        ]);
+
+        // Si se cerró el chat o llegó otra consulta después, ignora esta respuesta.
+        if (solicitud !== solicitudActual.current) return;
+
+        setMensajes((actuales) => [
+            ...actuales,
+            {
+                id: `b-${Date.now()}`,
+                de: 'bot',
+                expresion: respuesta.expresion,
+                texto: respuesta.texto,
+                cards: respuesta.cards,
+                opciones: respuesta.opciones,
+                fuente: respuesta.fuente,
+            },
+        ]);
+        setPensando(false);
     };
 
     const ultimaExpresion = [...mensajes]
         .reverse()
         .find((mensaje) => mensaje.de === 'bot')?.expresion || 'saludando';
+
+    const fuente = [...mensajes]
+        .reverse()
+        .find((mensaje) => mensaje.de === 'bot' && mensaje.fuente)?.fuente;
 
     return (
         <div className="pibble-widget">
@@ -146,7 +158,9 @@ function AssistantWidget() {
                                                     className="pibble-tarjeta"
                                                     onClick={cerrar}
                                                 >
-                                                    <img src={card.imagen} alt="" loading="lazy" />
+                                                    {card.imagen
+                                                        ? <img src={card.imagen} alt="" loading="lazy" />
+                                                        : <span className="pibble-tarjeta-sin-foto" aria-hidden="true">🐾</span>}
                                                     <span className="pibble-tarjeta-info">
                                                         <strong>{card.nombre}</strong>
                                                         <small>{card.detalle}</small>
@@ -164,6 +178,7 @@ function AssistantWidget() {
                                                     type="button"
                                                     key={opcion}
                                                     onClick={() => enviar(opcion)}
+                                                    disabled={pensando}
                                                 >
                                                     {opcion}
                                                 </button>
@@ -207,7 +222,13 @@ function AssistantWidget() {
                             ➤
                         </button>
                     </form>
-                    <p className="pibble-aviso">Prototipo · respuestas automáticas sin IA</p>
+                    <p className="pibble-aviso">
+                        {fuente === 'db'
+                            ? 'Conectado a pivot_db · datos en tiempo real'
+                            : fuente === 'local'
+                                ? 'Sin conexión al servidor · respuestas locales'
+                                : 'Consultando hoteles, restaurantes y sitios de PIVOT'}
+                    </p>
                 </section>
             )}
         </div>
