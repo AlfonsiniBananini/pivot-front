@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import './addBusiness.css';
-import './editBusiness.css'; 
+import './EditBusiness.css'; 
 import { apiUrl } from '../api';
 
 function EditBusiness() {
