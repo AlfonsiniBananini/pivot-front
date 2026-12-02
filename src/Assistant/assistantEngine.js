@@ -245,18 +245,21 @@ function responderLocal(texto) {
     }
 }
 
-export async function responder(texto) {
+export async function responder(texto, historial = []) {
     const contenido = String(texto || '').trim();
     if (!contenido) return responderLocal('');
 
     const controlador = new AbortController();
-    const limite = setTimeout(() => controlador.abort(), 6000);
+    const limite = setTimeout(() => controlador.abort(), 40000);
 
     try {
         const peticion = await fetch(apiUrl('assistant/query'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mensaje: contenido }),
+            body: JSON.stringify({
+                mensaje: contenido,
+                historial: Array.isArray(historial) ? historial.slice(-8) : [],
+            }),
             signal: controlador.signal,
         });
 
@@ -276,7 +279,9 @@ export async function responder(texto) {
             opciones: Array.isArray(datos.opciones) && datos.opciones.length
                 ? datos.opciones
                 : SUGERENCIAS,
-            fuente: 'db',
+            fuente: datos.motor === 'ia' ? 'ia' : 'db',
+            motor: datos.motor || 'reglas',
+            modelo: datos.modelo || null,
         };
     } catch (error) {
         console.warn('Pibble: no se pudo consultar la API, usando respaldo local.', error);

@@ -62,8 +62,13 @@ function AssistantWidget() {
         setEntrada('');
         setPensando(true);
 
+        const historial = mensajes
+            .filter((mensaje) => mensaje.texto && (mensaje.de === 'usuario' || mensaje.de === 'bot'))
+            .slice(-8)
+            .map((mensaje) => ({ de: mensaje.de, texto: mensaje.texto }));
+
         const [respuesta] = await Promise.all([
-            responder(contenido),
+            responder(contenido, historial),
             new Promise((resolver) => setTimeout(resolver, 450)),
         ]);
 
@@ -80,6 +85,8 @@ function AssistantWidget() {
                 cards: respuesta.cards,
                 opciones: respuesta.opciones,
                 fuente: respuesta.fuente,
+                motor: respuesta.motor,
+                modelo: respuesta.modelo,
             },
         ]);
         setPensando(false);
@@ -92,6 +99,10 @@ function AssistantWidget() {
     const fuente = [...mensajes]
         .reverse()
         .find((mensaje) => mensaje.de === 'bot' && mensaje.fuente)?.fuente;
+
+    const modeloIA = [...mensajes]
+        .reverse()
+        .find((mensaje) => mensaje.de === 'bot' && mensaje.modelo)?.modelo;
 
     return (
         <div className="pibble-widget">
@@ -120,7 +131,7 @@ function AssistantWidget() {
                         </div>
                         <div className="pibble-identidad">
                             <strong>Pibble</strong>
-                            <span><i className="pibble-punto" /> Asistente virtual · en línea</span>
+                            <span><i className="pibble-punto" /> Asistente IA · en línea</span>
                         </div>
                         <button
                             type="button"
@@ -222,12 +233,14 @@ function AssistantWidget() {
                             ➤
                         </button>
                     </form>
-                    <p className="pibble-aviso">
-                        {fuente === 'db'
-                            ? 'Conectado a pivot_db · datos en tiempo real'
-                            : fuente === 'local'
-                                ? 'Sin conexión al servidor · respuestas locales'
-                                : 'Consultando hoteles, restaurantes y sitios de PIVOT'}
+                    <p className="pibble-aviso" title={modeloIA ? `Modelo: ${modeloIA}` : undefined}>
+                        {fuente === 'ia'
+                            ? 'IA conectada · datos de pivot_db'
+                            : fuente === 'db'
+                                ? 'Conectado a pivot_db · respaldo sin IA'
+                                : fuente === 'local'
+                                    ? 'Sin conexión al servidor · respuestas locales'
+                                    : 'Consultando hoteles, restaurantes y sitios de PIVOT'}
                     </p>
                 </section>
             )}
