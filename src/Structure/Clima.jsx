@@ -16,7 +16,7 @@ function Clima() {
                 setClima(data);
             })
             .catch((error) => console.log("Error:", error));
-    }, [API_KEY]);
+    }, [API_KEY, lat, lng]);
 
 
 //WIDGET DEL CLIMA (si quieres mover cosas del css, es AQUI)
