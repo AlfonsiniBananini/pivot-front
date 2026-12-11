@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './configuration.css';
 import { apiUrl } from '../api';
+import { confirmToast } from '../utils/toastDialogs';
 
 function Configuration() {
     const [usuario, setUsuario] = useState(null);
@@ -25,9 +26,12 @@ function Configuration() {
     };
 
     // Función para solicitar ser proveedor
-    const solicitarProveedor = () => {
-        const confirmar = window.confirm("¿Seguro que quieres convertir tu cuenta en Proveedor? Podrás subir hoteles, restaurantes y sitios turísticos.");
-        
+    const solicitarProveedor = async () => {
+        const confirmar = await confirmToast({
+            title: 'Convertir cuenta en Proveedor',
+            message: 'Podrás subir hoteles, restaurantes y sitios turísticos. ¿Quieres continuar?',
+            confirmText: 'Convertirme',
+        });
         if (!confirmar) return;
 
         fetch(apiUrl(`users/${usuario.id_usuario}/provider`), {

@@ -4,6 +4,8 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import './hotel-details.css';
 import { apiUrl } from '../api';
+import Amenidades from './Amenidades';
+import DetailImage from './DetailImage';
 
 
 //Todo surge a partir de Hotel-Details
@@ -73,9 +75,7 @@ function RestauranteDetails() {
         <div className="detalle-container">
             <Link to="/" className="btn-regresar">⬅ Regresar a Restaurantes</Link>
             <h1 className="detalle-titulo">{restaurante.nombre}</h1>
-            <div className="detalle-imagen-wrapper">
-                <img src={restaurante.imagen} alt={restaurante.nombre} className="detalle-imagen" />
-            </div>
+            <DetailImage src={restaurante.imagen} alt={restaurante.nombre} />
             <div className="detalle-info-box">
                 <div className="detalle-descripcion-seccion">
                     <h3>Descripción</h3>
@@ -91,6 +91,8 @@ function RestauranteDetails() {
                     </p>
                 </div>
             </div>
+
+            <Amenidades amenidades={restaurante.amenidades} otrasAmenidades={restaurante.otras_amenidades} />
 
             {/*SECCIÓN DEL MAPA NATIVO DE MAPBOX*/}
             {restaurante.ubicacion_lat && restaurante.ubicacion_lon ? (

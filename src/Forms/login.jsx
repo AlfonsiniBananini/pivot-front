@@ -7,6 +7,7 @@ import { apiUrl } from '../api';
 function Login() {
     const [correo, setCorreo] = useState('');
     const [password, setPassword] = useState('');
+    const [mostrarPassword, setMostrarPassword] = useState(false);
     const [cargando, setCargando] = useState(false);
     
     const navigate = useNavigate();
@@ -69,15 +70,31 @@ function Login() {
                     
                     <div className="form-group">
                         <label htmlFor="password">Contraseña:</label>
-                        <input 
-                            className="form-input" 
-                            type="password" 
-                            id="password" 
-                            name="password" 
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required 
-                        />
+                        <div className="password-input-wrapper">
+                            <input 
+                                className="form-input" 
+                                type={mostrarPassword ? 'text' : 'password'}
+                                id="password" 
+                                name="password" 
+                                autoComplete="current-password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required 
+                            />
+                            <button
+                                className="password-toggle"
+                                type="button"
+                                aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                                aria-pressed={mostrarPassword}
+                                onClick={() => setMostrarPassword((visible) => !visible)}
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                    {mostrarPassword && <path d="m3 3 18 18" />}
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div className="form-checkbox-group">

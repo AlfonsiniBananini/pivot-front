@@ -50,6 +50,51 @@
     font-size: 16px;
 }
 
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper .form-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    color: #64736c;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+    color: #4b8f76;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #97c5b4;
+    outline-offset: 2px;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
 .form-input:focus {
     border-color: #97C5B4; /* El borde al escribir ahora es verde principal */
     outline: none;

@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import './misNegocios.css';
 import { apiUrl } from '../api';
+import { confirmToast } from '../utils/toastDialogs';
 
 function MisNegocios() {
     const navigate = useNavigate();
@@ -39,12 +40,14 @@ function MisNegocios() {
             .catch(err => console.error("Error de conexión:", err));
     };
 
-    const eliminarNegocio = (idNegocio, nombreNegocio) => {
-        const confirmacion1 = window.confirm(`¿Estás seguro de que deseas eliminar "${nombreNegocio}"?`);
-        if (!confirmacion1) return;
-
-        const confirmacion2 = window.confirm("⚠️ ADVERTENCIA: Esta acción no se puede deshacer. Se borrará toda la información, fotos y favoritos. ¿Confirmar?");
-        if (!confirmacion2) return;
+    const eliminarNegocio = async (idNegocio, nombreNegocio) => {
+        const confirmar = await confirmToast({
+            title: 'Eliminar negocio',
+            message: `¿Quieres eliminar "${nombreNegocio}"? No se puede deshacer y se borrarán su información, fotos y favoritos.`,
+            confirmText: 'Eliminar',
+            variant: 'danger',
+        });
+        if (!confirmar) return;
 
         const datos = {
             id_negocio: idNegocio,
@@ -61,7 +64,7 @@ function MisNegocios() {
         .then(data => {
             if (data.success) {
                 toast.success(data.mensaje || 'El negocio se eliminó correctamente.');
-                setNegocios(negocios.filter(negocio => negocio.id_negocio !== idNegocio));
+                setNegocios((actuales) => actuales.filter((negocio) => negocio.id_negocio !== idNegocio));
             } else {
                 toast.error(data.error || 'No se pudo eliminar el negocio.');
             }
