@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './favorites.css';
 import { apiUrl } from '../api';
+import { confirmToast } from '../utils/toastDialogs';
 
 function Favorites() {
     const [misFavoritos, setMisFavoritos] = useState([]);
@@ -32,9 +34,13 @@ function Favorites() {
         }
     }, []);
 
-    const quitarFavorito = (id_negocio) => {
-        const confirmacion = window.confirm("¿Seguro que quieres quitar este lugar de tus favoritos?");
-        if(!confirmacion) return;
+    const quitarFavorito = async (id_negocio) => {
+        const confirmar = await confirmToast({
+            title: 'Quitar de favoritos',
+            message: '¿Seguro que quieres quitar este lugar de tus favoritos?',
+            confirmText: 'Quitar',
+        });
+        if (!confirmar) return;
 
         fetch(apiUrl(`users/${encodeURIComponent(usuario.id_usuario)}/favorites/${encodeURIComponent(id_negocio)}`), {
             method: 'DELETE'
@@ -42,14 +48,15 @@ function Favorites() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                setMisFavoritos(misFavoritos.filter(item => item.id !== id_negocio));
+                setMisFavoritos((actuales) => actuales.filter((item) => item.id !== id_negocio));
+                toast.success(data.mensaje || 'El lugar se quitó de tus favoritos.');
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo quitar el lugar de tus favoritos.');
             }
         })
         .catch(error => {
             console.error("Error al quitar el favorito:", error);
-            alert("No se pudo conectar con el servidor.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 

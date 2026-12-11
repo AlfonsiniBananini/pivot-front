@@ -1,3 +1,5 @@
+﻿/* Clima */
+
 .widget-clima {
     display: flex;
     align-items: center;
@@ -34,14 +36,14 @@
 
 .clima-desc {
     font-size: 10px;
-    color: #C7C4D4;
+    color: #8E8B99;
     text-transform: capitalize;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 .clima-loading {
     font-size: 12px;
-    color: #8E8B99;
+    color: #C7C4D4;
     padding: 8px 12px;
     font-family: Arial, Helvetica, sans-serif;
 }

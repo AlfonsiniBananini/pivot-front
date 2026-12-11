@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
-import './misNegocios.css';
+import './MisNegocios.css';
 import { apiUrl } from '../api';
+import { confirmToast } from '../utils/toastDialogs';
 
 function MisNegocios() {
     const navigate = useNavigate();
@@ -14,7 +16,7 @@ function MisNegocios() {
             const user = JSON.parse(usuarioGuardado);
             
             if (user.rol === 'turista') {
-                alert("🛑 Área exclusiva para Proveedores y Administradores.");
+                toast.error('Esta área es exclusiva para Proveedores y Administradores.');
                 navigate('/');
             } else {
                 setUsuario(user);
@@ -38,12 +40,14 @@ function MisNegocios() {
             .catch(err => console.error("Error de conexión:", err));
     };
 
-    const eliminarNegocio = (idNegocio, nombreNegocio) => {
-        const confirmacion1 = window.confirm(`¿Estás seguro de que deseas eliminar "${nombreNegocio}"?`);
-        if (!confirmacion1) return;
-
-        const confirmacion2 = window.confirm("⚠️ ADVERTENCIA: Esta acción no se puede deshacer. Se borrará toda la información, fotos y favoritos. ¿Confirmar?");
-        if (!confirmacion2) return;
+    const eliminarNegocio = async (idNegocio, nombreNegocio) => {
+        const confirmar = await confirmToast({
+            title: 'Eliminar negocio',
+            message: `¿Quieres eliminar "${nombreNegocio}"? No se puede deshacer y se borrarán su información, fotos y favoritos.`,
+            confirmText: 'Eliminar',
+            variant: 'danger',
+        });
+        if (!confirmar) return;
 
         const datos = {
             id_negocio: idNegocio,
@@ -59,15 +63,15 @@ function MisNegocios() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert(data.mensaje);
-                setNegocios(negocios.filter(negocio => negocio.id_negocio !== idNegocio));
+                toast.success(data.mensaje || 'El negocio se eliminó correctamente.');
+                setNegocios((actuales) => actuales.filter((negocio) => negocio.id_negocio !== idNegocio));
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo eliminar el negocio.');
             }
         })
         .catch(err => {
             console.error(err);
-            alert("No se pudo conectar con el servidor.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 
@@ -93,7 +97,7 @@ function MisNegocios() {
                     {esAdmin && <p style={{ color: '#666', marginTop: '5px' }}>Modo Administrador: Tienes control total sobre todos los lugares.</p>}
                 </div>
                 {!esAdmin && (
-                    <Link to="/agregar-negocio" className="btn-add-new">+ Subir Nuevo Lugar</Link>
+                    <Link to="/addBusiness" className="btn-add-new">+ Subir Nuevo Lugar</Link>
                 )}
             </div>
 

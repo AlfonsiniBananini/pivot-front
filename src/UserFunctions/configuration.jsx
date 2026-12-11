@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './configuration.css';
 import { apiUrl } from '../api';
+import { confirmToast } from '../utils/toastDialogs';
 
 function Configuration() {
     const [usuario, setUsuario] = useState(null);
@@ -24,9 +26,12 @@ function Configuration() {
     };
 
     // Función para solicitar ser proveedor
-    const solicitarProveedor = () => {
-        const confirmar = window.confirm("¿Seguro que quieres convertir tu cuenta en Proveedor? Podrás subir hoteles, restaurantes y sitios turísticos.");
-        
+    const solicitarProveedor = async () => {
+        const confirmar = await confirmToast({
+            title: 'Convertir cuenta en Proveedor',
+            message: 'Podrás subir hoteles, restaurantes y sitios turísticos. ¿Quieres continuar?',
+            confirmText: 'Convertirme',
+        });
         if (!confirmar) return;
 
         fetch(apiUrl(`users/${usuario.id_usuario}/provider`), {
@@ -35,19 +40,21 @@ function Configuration() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                const usuarioActualizado = { ...usuario, rol: 'proveedor' };
+            const usuarioActualizado = data.usuario
+                ? data.usuario
+                : { ...usuario, rol: 'proveedor', roles: [...new Set([...(usuario.roles || []), 'proveedor'])] };
                 localStorage.setItem('usuarioPivot', JSON.stringify(usuarioActualizado));
                 setUsuario(usuarioActualizado);
                 
-                alert("¡Felicidades bro! Ahora eres Proveedor en PIVOT. 🎉");
-                window.location.reload(); 
+                toast.success('¡Felicidades! Ahora eres Proveedor en PIVOT. 🎉');
+                setTimeout(() => window.location.reload(), 1200);
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo actualizar tu cuenta.');
             }
         })
         .catch(err => {
             console.error(err);
-            alert("No se pudo conectar con el servidor.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 

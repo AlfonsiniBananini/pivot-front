@@ -1,3 +1,5 @@
+﻿/* hotel */
+
 html,
 body {
     background-color: #111015;
@@ -30,41 +32,13 @@ main {
     font-weight: 700;
 }
 
-.swiper-container-wrapper {
-    padding: 0 20px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    overflow: visible;
-}
-
-.hoteles-swiper {
-    padding: 0;
-    max-width: 1200px;
-    margin: 0 auto;
-    overflow: visible !important;
-}
-
-.hoteles-swiper .swiper-wrapper {
-    display: grid !important;
+.branches-grid {
+    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 24px;
-    transform: none !important;
-    transition: none !important;
-    width: 100% !important;
-    height: auto !important;
-}
-
-.hoteles-swiper .swiper-slide {
-    width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-}
-
-.hoteles-swiper .swiper-button-next,
-.hoteles-swiper .swiper-button-prev,
-.hoteles-swiper .swiper-pagination,
-.hoteles-swiper .swiper-scrollbar {
-    display: none !important;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 20px;
 }
 
 .branch-card {
@@ -187,7 +161,7 @@ main {
 .btn-favorito:hover {
     background-color: rgba(44, 41, 56, 0.9);
     color: #B8B0E8;
-    border-color: #B8B0E8;
+    border-color: #4A455C;
     transform: scale(1.08);
 }
 
@@ -202,13 +176,10 @@ main {
         font-size: 13px;
     }
 
-    .swiper-container-wrapper {
-        padding: 0 0 20px;
-    }
-
-    .hoteles-swiper .swiper-wrapper {
+    .branches-grid {
         grid-template-columns: 1fr;
         gap: 18px;
+        padding: 0 0 20px;
     }
 
     .branch-card {
@@ -227,6 +198,3 @@ main {
         font-size: 17px;
     }
 }
-```[cite: 5, 12, 13, 28, 34]
-
-<FollowUp label="¿Quieres que también adapte las pantallas de Login y Registro a este mismo estilo móvil?" query="Sí, adapta también las pantallas de Login y Registro al estilo oscuro con Liquid Glass y modo móvil."/>

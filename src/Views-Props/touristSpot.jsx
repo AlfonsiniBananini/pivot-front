@@ -1,9 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
-import 'swiper/css';
-import 'swiper/css/navigation';
 import './hotel.css';
 import { apiUrl } from '../api';
 
@@ -45,7 +42,7 @@ function TouristSpot() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            alert("¡Bro! Necesitas iniciar sesión para guardar en favoritos.");
+            toast.error('Inicia sesión para guardar lugares en favoritos.');
             return;
         }
 
@@ -67,6 +64,7 @@ function TouristSpot() {
         })
         .catch(err => {
             console.error("Error al guardar favorito:", err);
+            toast.error('No se pudo actualizar tu lista de favoritos.');
             setMisFavoritos(favoritos => eraFavorito
                 ? [...new Set([...favoritos, id_negocio])]
                 : favoritos.filter(id => id !== id_negocio));
@@ -78,22 +76,9 @@ function TouristSpot() {
     return (
         <section className="branches-section">
             <h2 className="section-title">Puntos Turísticos</h2>
-            <div className="swiper-container-wrapper">
-                <Swiper
-                    modules={[Navigation]}
-                    navigation={true}
-                    spaceBetween={20}
-                    slidesPerView={1}
-                    breakpoints={{
-                        640: { slidesPerView: 2 },
-                        768: { slidesPerView: 3 },
-                        1024: { slidesPerView: 4 },
-                    }}
-                    className="hoteles-swiper"
-                >
-                    {sitios.map((sitio) => (
-                        <SwiperSlide key={sitio.id}>
-                            <article className="branch-card">
+            <div className="branches-grid">
+                {sitios.map((sitio) => (
+                        <article className="branch-card">
                                 <div className="branch-imagen">
                                     <img src={sitio.imagen} alt={sitio.nombre} />
                                     <span className="branch-category-badge">
@@ -114,9 +99,7 @@ function TouristSpot() {
                                     </Link>
                                 </div>
                             </article>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
+                        ))}
             </div>
         </section>
     );

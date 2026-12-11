@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './menuUser.css';
 import { apiUrl } from '../api';
@@ -30,7 +31,7 @@ function MenuUser() {
         e.preventDefault();
         
         if (password && password !== confirmPassword) {
-            alert("Bro, las contraseñas no coinciden. Chécalo bien.");
+            toast.error('Las contraseñas no coinciden. Verifícalas e inténtalo de nuevo.');
             return;
         }
 
@@ -55,15 +56,15 @@ function MenuUser() {
                 setUsuarioOriginal(datos.usuario);
                 setPassword('');
                 setConfirmPassword('');
-                alert(datos.mensaje);
-                window.location.reload(); 
+                toast.success(datos.mensaje || 'Tu perfil se actualizó correctamente.');
+                setTimeout(() => window.location.reload(), 1200);
             } else {
-                alert("Error: " + datos.error);
+                toast.error(datos.error || 'No se pudo actualizar tu perfil.');
             }
         })
         .catch(error => {
             console.error("Error al conectar:", error);
-            alert("No pudimos conectar con el servidor.");
+            toast.error('No pudimos conectar con el servidor.');
         });
     };
 

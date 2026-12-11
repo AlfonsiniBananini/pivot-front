@@ -7,7 +7,7 @@ import TouristSpot from '../Views-Props/touristSpot.jsx';
 //VIEWSSS, el cambio de body para rapido cambio
 const Body = ({ currentView }) => {
     return (
-        <main style={{ height: 'auto', paddingTop: 'auto', background: '#f7f7f7' }}>
+        <main style={{ height: 'auto', paddingTop: 'auto', background: '#111015' }}>
             
             {currentView === 'hoteles' && (
                 <div>

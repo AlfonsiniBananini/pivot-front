@@ -1,3 +1,5 @@
+﻿/* favorites */
+
 .favorites-container {
     max-width: 1200px;
     margin: 120px auto 40px;
@@ -16,7 +18,7 @@
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    color: #B8B0E8;
+    color: #C7C4D4;
     font-weight: bold;
     font-size: 16px;
     margin-bottom: 15px;
@@ -49,15 +51,15 @@
 }
 
 .favorites-message-box p {
-    color: #C7C4D4;
+    color: #8E8B99;
 }
 
 .btn-primary-fav {
     display: inline-block;
     margin-top: 15px;
     padding: 12px 24px;
-    background-color: #9D8DF1;
-    color: #111015;
+    background-color: rgba(157, 141, 241, 0.12);
+    color: #FFFFFF;
     text-decoration: none;
     border-radius: 10px;
     font-weight: bold;
@@ -65,7 +67,7 @@
 }
 
 .btn-primary-fav:hover {
-    background-color: #B2A4F8;
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 .favorites-grid {
@@ -113,7 +115,7 @@
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #B8B0E8;
+    color: #C7C4D4;
 }
 
 .fav-info {
@@ -150,7 +152,7 @@
 
 .btn-details:hover {
     background-color: #3A364A;
-    border-color: #B8B0E8;
+    border-color: #4A455C;
 }
 
 .btn-delete {
@@ -167,6 +169,6 @@
 
 .btn-delete:hover {
     background-color: #2C2938;
-    border-color: #B8B0E8;
-    color: #B8B0E8;
+    border-color: #4A455C;
+    color: #C7C4D4;
 }

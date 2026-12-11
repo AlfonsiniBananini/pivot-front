@@ -1,3 +1,5 @@
+﻿/* footer */
+
 .footer-container {
     background-color: #141318;
     color: #FFFFFF;
@@ -35,7 +37,7 @@
     font-size: 16px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: #B8B0E8;
+    color: #C7C4D4;
     margin-bottom: 20px;
     position: relative;
     padding-bottom: 10px;
@@ -48,12 +50,12 @@
     bottom: 0;
     width: 40px;
     height: 3px;
-    background-color: #9D8DF1;
+    background-color: rgba(157, 141, 241, 0.12);
     border-radius: 2px;
 }
 
 .footer-section p {
-    color: #C7C4D4;
+    color: #8E8B99;
     line-height: 1.6;
     font-size: 14px;
     margin: 10px 0;
@@ -70,14 +72,14 @@
 }
 
 .footer-section.links a {
-    color: #C7C4D4;
+    color: #8E8B99;
     text-decoration: none;
     transition: all 0.2s ease;
     font-size: 14px;
 }
 
 .footer-section.links a:hover {
-    color: #B8B0E8;
+    color: #C7C4D4;
     padding-left: 5px;
 }
 
@@ -89,7 +91,7 @@
 }
 
 .footer-bottom p {
-    color: #8E8B99;
+    color: #C7C4D4;
     font-size: 13px;
     margin: 0;
 }

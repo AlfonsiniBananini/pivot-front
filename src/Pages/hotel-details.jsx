@@ -4,6 +4,8 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css'; 
 import './hotel-details.css';
 import { apiUrl } from '../api';
+import Amenidades from './Amenidades';
+import DetailImage from './DetailImage';
 
 function HotelDetails() {
     const { id } = useParams();
@@ -76,13 +78,7 @@ useEffect(() => {
             
             <h1 className="detalle-titulo">{hotel.nombre} {estrellasPintadas}</h1>
             
-            <div className="detalle-imagen-wrapper">
-                <img 
-                    src={hotel.imagen} 
-                    alt={hotel.nombre} 
-                    className="detalle-imagen"
-                />
-            </div>
+            <DetailImage src={hotel.imagen} alt={hotel.nombre} />
             
             <div className="detalle-info-box">
                 <div className="detalle-descripcion-seccion">
@@ -99,6 +95,8 @@ useEffect(() => {
                     <p className="precio-destacado">${hotel.precio_por_noche} MXN</p>
                 </div>
             </div>
+
+            <Amenidades amenidades={hotel.amenidades} otrasAmenidades={hotel.otras_amenidades} />
 
             {/*Mapa de MapBox*/}
             {hotel.ubicacion_lat && hotel.ubicacion_lon ? (

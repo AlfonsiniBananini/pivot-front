@@ -1,3 +1,5 @@
+﻿/* Suscription */
+
 .suscription-wrapper {
     max-width: 1000px;
     margin: 120px auto 40px;
@@ -18,7 +20,7 @@
 }
 
 .suscription-subtitle {
-    color: #C7C4D4;
+    color: #8E8B99;
     font-size: 16px;
     max-width: 600px;
     margin: 0 auto;
@@ -52,7 +54,7 @@
 
 .plan-card.premium {
     background-color: #1C1A23;
-    border: 2px solid #9D8DF1;
+    border: 2px solid #4A455C;
     box-shadow: 0 12px 32px rgba(157, 141, 241, 0.2);
     position: relative;
 }
@@ -62,8 +64,8 @@
     top: -15px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #9D8DF1;
-    color: #111015;
+    background-color: rgba(157, 141, 241, 0.12);
+    color: #FFFFFF;
     padding: 5px 15px;
     border-radius: 20px;
     font-size: 12px;
@@ -87,7 +89,7 @@
 
 .plan-price span {
     font-size: 16px;
-    color: #8E8B99;
+    color: #C7C4D4;
     font-weight: normal;
 }
 
@@ -101,7 +103,7 @@
 
 .plan-features li {
     margin-bottom: 15px;
-    color: #C7C4D4;
+    color: #8E8B99;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -126,24 +128,24 @@
 .btn-basico {
     background-color: #2C2938;
     border: 1px solid #4A455C;
-    color: #8E8B99;
+    color: #C7C4D4;
     cursor: default;
 }
 
 .btn-premium {
-    background-color: #9D8DF1;
-    color: #111015;
+    background-color: rgba(157, 141, 241, 0.12);
+    color: #FFFFFF;
 }
 
 .btn-premium:hover {
-    background-color: #B2A4F8;
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 .btn-regresar-suscripcion {
     display: inline-block;
     margin-bottom: 20px;
     text-decoration: none;
-    color: #B8B0E8;
+    color: #C7C4D4;
     font-weight: bold;
     align-self: flex-start;
     transition: all 0.2s ease;

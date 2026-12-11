@@ -1,26 +1,28 @@
+﻿/* index */
+
 [data-theme='dark'] {
     color-scheme: dark;
-    background: #1c1e1d;
-    color: #e8efeb;
+    background: #111015;
+    color: #FFFFFF;
 }
 
 [data-theme='dark'] body {
-    background: #1c1e1d;
-    color: #e8efeb;
+    background: #111015;
+    color: #FFFFFF;
 }
 
 [data-theme='dark'] main {
-    background: #1c1e1d !important;
+    background: #111015 !important;
 }
 
 [data-theme='dark'] .branches-section,
 [data-theme='dark'] .map-section-wrapper {
-    background: #1c1e1d;
+    background: #111015;
 }
 
 [data-theme='dark'] .branches-section h1,
 [data-theme='dark'] .branches-section h2 {
-    color: #d3e6dc;
+    color: #C7C4D4;
 }
 
 [data-theme='dark'] .branch-card,
@@ -34,21 +36,21 @@
 [data-theme='dark'] .provider-card,
 [data-theme='dark'] .pending-card,
 [data-theme='dark'] .auth-card {
-    background-color: #242927;
-    color: #e8efeb;
-    border-color: #35423c;
+    background-color: #1C1A23;
+    color: #FFFFFF;
+    border-color: #383446;
 }
 
 [data-theme='dark'] .pending-actions,
 [data-theme='dark'] .pending-provider,
 [data-theme='dark'] .user-data-display {
-    background-color: #202523;
-    color: #d2dbd6;
-    border-color: #35423c;
+    background-color: #141318;
+    color: #C7C4D4;
+    border-color: #4A455C;
 }
 
 [data-theme='dark'] .auth-container {
-    background-color: #1c1e1d;
+    background-color: #141318;
 }
 
 [data-theme='dark'] .back-button,
@@ -60,47 +62,47 @@
 [data-theme='dark'] .suscription-subtitle,
 [data-theme='dark'] .btn-regresar-suscripcion,
 [data-theme='dark'] .btn-back-nav {
-    color: #d2dbd6;
+    color: #C7C4D4;
 }
 
 [data-theme='dark'] .admin-container {
-    color: #e8efeb;
+    color: #FFFFFF;
 }
 
 [data-theme='dark'] .admin-header {
-    border-bottom-color: #8d6a2c;
+    border-bottom-color: #4A455C;
 }
 
 [data-theme='dark'] .admin-title {
-    color: #f0c66f;
+    color: #B8B0E8;
 }
 
 [data-theme='dark'] .pending-info {
-    color: #d2dbd6;
+    color: #C7C4D4;
 }
 
 [data-theme='dark'] .pending-category {
-    background-color: #303733;
-    color: #d2dbd6;
+    background-color: #2C2938;
+    color: #C7C4D4;
 }
 
 [data-theme='dark'] .pending-actions {
-    border-top-color: #35423c;
+    border-top-color: #4A455C;
 }
 
 [data-theme='dark'] .plan-card.premium {
-    background: linear-gradient(145deg, #242927, #383521);
-    border-color: #a17b2d;
+    background: linear-gradient(145deg, #2C2938, #3A364A);
+    border-color: #4A455C;
 }
 
 [data-theme='dark'] .plan-price span {
-    color: #aab8b1;
+    color: #C7C4D4;
 }
 
 [data-theme='dark'] .branch-category-badge {
-    background: rgba(31, 44, 38, 0.94);
-    border-color: #537365;
-    color: #c4e0d2;
+    background: rgba(20, 19, 24, 0.75);
+    border-color: #383446;
+    color: #C7C4D4;
 }
 
 [data-theme='dark'] .branch-info,
@@ -115,7 +117,7 @@
 [data-theme='dark'] .settings-card h3,
 [data-theme='dark'] .favorites-message-box h3,
 [data-theme='dark'] .favorites-message-box p {
-    color: #d2dbd6;
+    color: #C7C4D4;
 }
 
 [data-theme='dark'] input:not([type='checkbox']):not([type='radio']),
@@ -124,23 +126,23 @@
 [data-theme='dark'] .form-input,
 [data-theme='dark'] .form-select,
 [data-theme='dark'] .form-textarea {
-    background-color: #202523;
-    color: #e8efeb;
-    border-color: #52635a;
+    background-color: #141318;
+    color: #FFFFFF;
+    border-color: #383446;
 }
 
 [data-theme='dark'] input::placeholder,
 [data-theme='dark'] textarea::placeholder {
-    color: #aab8b1;
+    color: #8E8B99;
 }
 
 [data-theme='dark'] .map-section-wrapper #map-container {
-    border-color: #35423c;
+    border-color: #4A455C;
 }
 
 [data-theme='dark'] .footer,
 [data-theme='dark'] footer {
-    background-color: #151817;
+    background-color: #141318;
 }
 
 [data-theme='dark'] .favorites-container,
@@ -150,5 +152,5 @@
 [data-theme='dark'] .suscription-wrapper,
 [data-theme='dark'] .settings-container,
 [data-theme='dark'] .admin-container {
-    color: #e8efeb;
+    color: #FFFFFF;
 }

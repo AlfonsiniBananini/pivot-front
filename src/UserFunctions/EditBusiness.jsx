@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import './addBusiness.css';
-import './editBusiness.css'; 
+import './EditBusiness.css'; 
 import { apiUrl } from '../api';
+import LocationPicker from './LocationPicker';
 
 function EditBusiness() {
     const { id } = useParams();
@@ -23,13 +25,19 @@ function EditBusiness() {
     const [checkIn, setCheckIn] = useState('');
     const [checkOut, setCheckOut] = useState('');
     const [estrellas, setEstrellas] = useState('3');
+    const [hotel24Horas, setHotel24Horas] = useState(false);
     const [tipoComida, setTipoComida] = useState('');
     const [horarioApertura, setHorarioApertura] = useState('');
     const [horarioCierre, setHorarioCierre] = useState('');
+    const [abierto24Horas, setAbierto24Horas] = useState(false);
     const [servicioDomicilio, setServicioDomicilio] = useState('0');
     const [costoAcceso, setCostoAcceso] = useState('0');
     const [dificultad, setDificultad] = useState('Baja');
     const [recomendaciones, setRecomendaciones] = useState('');
+    const [sitio24Horas, setSitio24Horas] = useState(false);
+    const [amenidades, setAmenidades] = useState([]);
+    const [amenidadesSeleccionadas, setAmenidadesSeleccionadas] = useState([]);
+    const [otrasAmenidades, setOtrasAmenidades] = useState('');
 
     useEffect(() => {
         const user = JSON.parse(localStorage.getItem('usuarioPivot'));
@@ -38,6 +46,13 @@ function EditBusiness() {
             return;
         }
         setUsuario(user);
+
+        fetch(apiUrl('amenities'))
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) setAmenidades(data.data);
+            })
+            .catch(error => console.error('Error al cargar amenidades:', error));
 
         fetch(apiUrl(`businesses/${encodeURIComponent(id)}`))
             .then(res => res.json())
@@ -50,34 +65,51 @@ function EditBusiness() {
                     setImagen(n.imagen);
                     setLatitud(n.ubicacion_lat ?? '');
                     setLongitud(n.ubicacion_lon ?? '');
+                    setOtrasAmenidades(n.otras_amenidades ?? '');
+                    const amenidadesNegocio = typeof n.amenidades === 'string'
+                        ? JSON.parse(n.amenidades || '[]')
+                        : (n.amenidades || []);
+                    setAmenidadesSeleccionadas(amenidadesNegocio.map(amenidad => Number(amenidad.id)));
 
                     if(n.id_categoria == 1) {
                         setPrecioPorNoche(n.precio_por_noche);
                         setCheckIn(n.hora_check_in ? n.hora_check_in.substring(0,5) : '');
                         setCheckOut(n.hora_check_out ? n.hora_check_out.substring(0,5) : '');
                         setEstrellas(n.estrellas);
+                        setHotel24Horas(n.hotel_24_horas === 1 || n.hotel_24_horas === true);
                     } else if(n.id_categoria == 2) {
                         setTipoComida(n.tipo_comida);
                         setHorarioApertura(n.horario_apertura ? n.horario_apertura.substring(0,5) : '');
                         setHorarioCierre(n.horario_cierre ? n.horario_cierre.substring(0,5) : '');
+                        setAbierto24Horas(n.abierto_24_horas === 1 || n.abierto_24_horas === true);
                         setServicioDomicilio(n.servicio_domicilio);
                     } else if(n.id_categoria == 3) {
                         setCostoAcceso(n.costo_acceso);
                         setDificultad(n.dificultad);
                         setRecomendaciones(n.recomendaciones);
+                        setSitio24Horas(n.sitio_24_horas === 1 || n.sitio_24_horas === true);
                     }
                     setCargando(false);
                 } else {
-                    alert("No se encontró el negocio.");
-                    navigate('/MisNegocios');
+                    toast.error(data.error || 'No se encontró el negocio.');
+                    navigate('/misNegocios');
                 }
             })
             .catch(error => {
                 console.error("Error al cargar el negocio:", error);
-                alert("No se pudo cargar el negocio. Comprueba la conexión con el backend.");
+                toast.error('No se pudo cargar el negocio. Comprueba la conexión con el servidor.');
                 navigate('/misNegocios');
             });
     }, [id, navigate]);
+
+    const alternarAmenidad = (idAmenidad) => {
+        const idActual = Number(idAmenidad);
+        setAmenidadesSeleccionadas(actuales =>
+            actuales.includes(idActual)
+                ? actuales.filter(actual => actual !== idActual)
+                : [...actuales, idActual]
+        );
+    };
 
     const manejarEnvio = (e) => {
         e.preventDefault();
@@ -86,8 +118,13 @@ function EditBusiness() {
             nombre, id_categoria: categoria, descripcion, imagen,
             latitud, longitud,
             precio_noche: precioPorNoche, check_in: checkIn, check_out: checkOut, estrellas,
+            hotel_24_horas: hotel24Horas,
             tipo_comida: tipoComida, apertura: horarioApertura, cierre: horarioCierre, domicilio: servicioDomicilio,
-            costo_acceso: costoAcceso, dificultad, recomendaciones
+            abierto_24_horas: abierto24Horas,
+            costo_acceso: costoAcceso, dificultad, recomendaciones,
+            sitio_24_horas: sitio24Horas,
+            amenidades: amenidadesSeleccionadas,
+            otras_amenidades: otrasAmenidades
         };
 
         fetch(apiUrl(`businesses/${encodeURIComponent(id)}`), {
@@ -98,15 +135,15 @@ function EditBusiness() {
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert(data.mensaje);
-                navigate('/MisNegocios');
+                toast.success(data.mensaje || 'El negocio se actualizó correctamente.');
+                navigate('/misNegocios');
             } else {
-                alert("Error: " + data.error);
+                toast.error(data.error || 'No se pudo guardar el negocio.');
             }
         })
         .catch(error => {
             console.error("Error al guardar el negocio:", error);
-            alert("No se pudo conectar con el backend.");
+            toast.error('No se pudo conectar con el servidor.');
         });
     };
 
@@ -115,7 +152,7 @@ function EditBusiness() {
     return (
         <div className="add-business-container">
             <div className="edit-business-header">
-                <Link to="/MisNegocios" className="btn-regresar-fav" style={{ textDecoration: 'none', color: '#555', fontWeight: 'bold' }}>⬅ Regresar</Link>
+                <Link to="/misNegocios" className="btn-regresar-fav" style={{ textDecoration: 'none', color: '#555', fontWeight: 'bold' }}>⬅ Regresar</Link>
                 <h1 className="edit-business-title">✏️ Editar Negocio</h1>
             </div>
             
@@ -155,6 +192,45 @@ function EditBusiness() {
                             <input type="number" step="any" className="form-input" value={longitud} onChange={(e) => setLongitud(e.target.value)} />
                         </div>
                     </div>
+                    <LocationPicker
+                        latitud={latitud}
+                        longitud={longitud}
+                        onChange={({ latitud: nuevaLatitud, longitud: nuevaLongitud }) => {
+                            setLatitud(nuevaLatitud);
+                            setLongitud(nuevaLongitud);
+                        }}
+                    />
+
+                    <div className="amenities-section">
+                        <h4>Amenidades</h4>
+                        <p>Selecciona las que ofrece tu negocio.</p>
+                        <div className="amenities-grid">
+                            {amenidades.map(amenidad => (
+                                <label
+                                    key={amenidad.id_amenidad}
+                                    className={`amenity-option ${amenidadesSeleccionadas.includes(Number(amenidad.id_amenidad)) ? 'selected' : ''}`}
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={amenidadesSeleccionadas.includes(Number(amenidad.id_amenidad))}
+                                        onChange={() => alternarAmenidad(amenidad.id_amenidad)}
+                                    />
+                                    <span>{amenidad.nombre}</span>
+                                </label>
+                            ))}
+                        </div>
+                        <div className="form-group">
+                            <label>Otra amenidad (opcional)</label>
+                            <input
+                                type="text"
+                                className="form-input"
+                                maxLength={500}
+                                placeholder="Ej. Terraza, área para niños..."
+                                value={otrasAmenidades}
+                                onChange={(e) => setOtrasAmenidades(e.target.value)}
+                            />
+                        </div>
+                    </div>
 
                     {/* VISTAS DINÁMICAS LIMPIAS */}
                     {categoria === '1' && (
@@ -167,11 +243,25 @@ function EditBusiness() {
                             <div className="form-row">
                                 <div className="form-group form-col">
                                     <label>Check-in</label>
-                                    <input type="time" className="form-input" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} />
+                                    <input type="time" className="form-input time-input" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} disabled={hotel24Horas} />
+                                    <div className="time-presets">
+                                        {['12:00','14:00','15:00'].map(hora => (
+                                            <button type="button" key={hora} onClick={() => setCheckIn(hora)}>{hora}</button>
+                                        ))}
+                                    </div>
                                 </div>
                                 <div className="form-group form-col">
                                     <label>Check-out</label>
-                                    <input type="time" className="form-input" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} />
+                                    <input type="time" className="form-input time-input" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} disabled={hotel24Horas} />
+                                    <div className="time-presets">
+                                        {['11:00','12:00','13:00'].map(hora => (
+                                            <button type="button" key={hora} onClick={() => setCheckOut(hora)}>{hora}</button>
+                                        ))}
+                                    </div>
+                                    <label className="open-24-option open-24-inline">
+                                        <input type="checkbox" checked={hotel24Horas} onChange={(e) => setHotel24Horas(e.target.checked)} />
+                                        <span><strong>Recepción abierta 24 horas</strong></span>
+                                    </label>
                                 </div>
                             </div>
                             <div className="form-group">
@@ -193,12 +283,33 @@ function EditBusiness() {
                             <div className="form-row">
                                 <div className="form-group form-col">
                                     <label>Apertura</label>
-                                    <input type="time" className="form-input" value={horarioApertura} onChange={(e) => setHorarioApertura(e.target.value)} />
+                                    <input type="time" className="form-input time-input" value={horarioApertura} onChange={(e) => setHorarioApertura(e.target.value)} disabled={abierto24Horas} />
+                                    <div className="time-presets">
+                                        {['07:00','09:00','12:00'].map(hora => (
+                                            <button type="button" key={hora} onClick={() => setHorarioApertura(hora)}>{hora}</button>
+                                        ))}
+                                    </div>
                                 </div>
                                 <div className="form-group form-col">
                                     <label>Cierre</label>
-                                    <input type="time" className="form-input" value={horarioCierre} onChange={(e) => setHorarioCierre(e.target.value)} />
+                                    <input type="time" className="form-input time-input" value={horarioCierre} onChange={(e) => setHorarioCierre(e.target.value)} disabled={abierto24Horas} />
+                                    <div className="time-presets">
+                                        {['18:00','21:00','23:00'].map(hora => (
+                                            <button type="button" key={hora} onClick={() => setHorarioCierre(hora)}>{hora}</button>
+                                        ))}
+                                    </div>
                                 </div>
+                                <label className="open-24-option">
+                                    <input
+                                        type="checkbox"
+                                        checked={abierto24Horas}
+                                        onChange={(e) => setAbierto24Horas(e.target.checked)}
+                                    />
+                                    <span>
+                                        <strong>Abierto las 24 horas</strong>
+                                        <small>Se ocultarán los horarios de apertura y cierre.</small>
+                                    </span>
+                                </label>
                             </div>
                             <div className="form-group">
                                 <label>¿Tiene Servicio a Domicilio?</label>
@@ -226,6 +337,10 @@ function EditBusiness() {
                                 <label>Recomendaciones</label>
                                 <textarea className="form-textarea" value={recomendaciones} onChange={(e) => setRecomendaciones(e.target.value)}></textarea>
                             </div>
+                            <label className="open-24-option open-24-inline">
+                                <input type="checkbox" checked={sitio24Horas} onChange={(e) => setSitio24Horas(e.target.checked)} />
+                                <span><strong>Acceso disponible 24 horas</strong></span>
+                            </label>
                         </div>
                     )}
                 </div>

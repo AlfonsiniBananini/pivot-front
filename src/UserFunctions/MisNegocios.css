@@ -1,3 +1,5 @@
+﻿/* MisNegocios */
+
 .mis-negocios-container {
     max-width: 1000px;
     margin: 120px auto 40px;
@@ -22,8 +24,8 @@
 }
 
 .btn-add-new {
-    background-color: #9D8DF1;
-    color: #111015;
+    background-color: rgba(157, 141, 241, 0.12);
+    color: #FFFFFF;
     padding: 11px 22px;
     border-radius: 10px;
     text-decoration: none;
@@ -32,7 +34,7 @@
 }
 
 .btn-add-new:hover {
-    background-color: #B2A4F8;
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 .provider-grid {
@@ -81,29 +83,29 @@
 }
 
 .status-aprobado {
-    color: #B8B0E8;
+    color: #C7C4D4;
     border-color: #4A455C;
 }
 
 .status-pendiente {
     color: #E5C185;
-    border-color: #E5C185;
+    border-color: #4A455C;
 }
 
 .status-rechazado {
-    color: #C7C4D4;
-    border-color: #8E8B99;
+    color: #8E8B99;
+    border-color: #383446;
 }
 
 .rejection-reason {
     margin-top: 15px;
     background-color: #141318;
     border: 1px solid #383446;
-    border-left: 4px solid #E5C185;
+    border-left: 4px solid #4A455C;
     padding: 12px;
     border-radius: 6px;
     font-size: 13px;
-    color: #C7C4D4;
+    color: #8E8B99;
 }
 
 .rejection-reason strong {
@@ -114,7 +116,7 @@
 
 .btn-back-nav {
     text-decoration: none;
-    color: #B8B0E8;
+    color: #C7C4D4;
     font-weight: bold;
     display: block;
     margin-bottom: 10px;
@@ -138,7 +140,7 @@
 }
 
 .empty-state-box p {
-    color: #8E8B99;
+    color: #C7C4D4;
     margin-bottom: 20px;
 }
 
@@ -163,12 +165,12 @@
 
 .btn-edit-business:hover {
     background-color: #3A364A;
-    border-color: #B8B0E8;
+    border-color: #4A455C;
 }
 
 .provider-category-label {
     font-size: 12px;
-    color: #B8B0E8;
+    color: #C7C4D4;
     text-transform: uppercase;
     letter-spacing: 0.6px;
     display: block;
@@ -181,7 +183,7 @@
 }
 
 .provider-business-desc {
-    color: #C7C4D4;
+    color: #8E8B99;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -205,5 +207,5 @@
 
 .btn-delete-business:hover {
     background-color: #2C2938;
-    border-color: #B8B0E8;
+    border-color: #4A455C;
 }

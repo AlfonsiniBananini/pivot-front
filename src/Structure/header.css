@@ -1,3 +1,5 @@
+﻿/* header */
+
 .header {
     position: fixed;
     top: 0;
@@ -108,7 +110,7 @@
 }
 
 .search-bar-compact:hover {
-    border-color: #B8B0E8;
+    border-color: #4A455C;
 }
 
 .compact-links {
@@ -120,8 +122,8 @@
 }
 
 .search-btn-small {
-    background-color: #9D8DF1;
-    color: #111015;
+    background-color: rgba(157, 141, 241, 0.12);
+    color: #FFFFFF;
     border: none;
     border-radius: 50%;
     width: 36px;
@@ -134,7 +136,7 @@
 }
 
 .search-btn-small:hover {
-    background-color: #B2A4F8;
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 .search-btn-small img {
@@ -213,14 +215,14 @@
 
 .tab-text strong {
     font-size: 12px;
-    color: #B8B0E8;
+    color: #C7C4D4;
     text-transform: uppercase;
     letter-spacing: 0.6px;
 }
 
 .tab-text span {
     font-size: 14px;
-    color: #C7C4D4;
+    color: #8E8B99;
     text-overflow: ellipsis;
     overflow: hidden;
     font-family: Arial, Helvetica, sans-serif;
@@ -233,7 +235,7 @@
 }
 
 .search-action-btn {
-    background-color: #9D8DF1;
+    background-color: rgba(157, 141, 241, 0.12);
     color: #FFFFFF;
     border-radius: 50%;
     width: 48px;
@@ -250,7 +252,7 @@
 }
 
 .search-action-btn:hover {
-    background-color: #B2A4F8;
+    background-color: rgba(157, 141, 241, 0.12);
     transform: scale(1.05);
 }
 
@@ -290,7 +292,7 @@
 
 .profile-section:hover .profile-pic {
     transform: scale(1.05);
-    border-color: #B8B0E8;
+    border-color: #4A455C;
 }
 
 .menu-btn {
@@ -312,7 +314,7 @@
 
 .menu-btn:hover {
     background: linear-gradient(135deg, rgba(58, 54, 74, 0.85) 0%, rgba(44, 41, 56, 0.72) 100%);
-    border-color: #B8B0E8;
+    border-color: #4A455C;
     box-shadow: 0 0 16px rgba(157, 141, 241, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
 
@@ -324,20 +326,20 @@
 
 .login-link {
     text-decoration: none;
-    color: #C7C4D4;
+    color: #8E8B99;
     font-weight: bold;
     font-size: 14px;
     transition: all 0.2s ease;
 }
 
 .login-link:hover {
-    color: #B8B0E8;
+    color: #C7C4D4;
 }
 
 .register-link {
     text-decoration: none;
-    background-color: #9D8DF1;
-    color: #111015;
+    background-color: rgba(157, 141, 241, 0.12);
+    color: #FFFFFF;
     padding: 10px 20px;
     border-radius: 25px;
     font-weight: bold;
@@ -346,7 +348,7 @@
 }
 
 .register-link:hover {
-    background-color: #B2A4F8;
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 span, button {
@@ -415,7 +417,7 @@ span, button {
     height: 20px;
     padding: 4px;
     border-radius: 50%;
-    background-color: #9D8DF1;
+    background-color: rgba(157, 141, 241, 0.12);
     object-fit: contain;
 }
 
@@ -430,7 +432,7 @@ span, button {
 }
 
 .search-input-wrap input::placeholder {
-    color: #8E8B99;
+    color: #C7C4D4;
 }
 
 .search-close-btn {
@@ -451,7 +453,7 @@ span, button {
 
 .search-close-btn:hover {
     background-color: rgba(58, 54, 74, 0.85);
-    border-color: #B8B0E8;
+    border-color: #4A455C;
 }
 
 .search-results-list {
@@ -463,7 +465,7 @@ span, button {
 .search-status {
     margin: 0;
     padding: 20px 14px;
-    color: #C7C4D4;
+    color: #8E8B99;
     font: 14px Arial, Helvetica, sans-serif;
     text-align: center;
 }
@@ -490,7 +492,7 @@ span, button {
 
 .search-error button:hover {
     background-color: #3A364A;
-    border-color: #B8B0E8;
+    border-color: #4A455C;
 }
 
 .search-result-card {
@@ -542,7 +544,7 @@ span, button {
 .category-hotel,
 .category-restaurante,
 .category-sitio {
-    color: #B8B0E8;
+    color: #C7C4D4;
 }
 
 .search-result-placeholder {
@@ -550,7 +552,7 @@ span, button {
     width: 100%;
     height: 100%;
     place-items: center;
-    color: #B8B0E8;
+    color: #C7C4D4;
     font-size: 24px;
     font-weight: 700;
 }
@@ -566,7 +568,7 @@ span, button {
 
 .search-result-arrow {
     padding: 0 8px;
-    color: #B8B0E8;
+    color: #C7C4D4;
     font-size: 28px;
     font-weight: 400;
 }
@@ -685,7 +687,7 @@ span, button {
         border-radius: 999px;
         border: 1px solid transparent;
         background: transparent;
-        color: #8E8B99;
+        color: #C7C4D4;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -727,7 +729,7 @@ span, button {
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background-color: #B8B0E8;
+        background-color: rgba(157, 141, 241, 0.12);
         box-shadow: 0 0 8px #9D8DF1;
     }
 }

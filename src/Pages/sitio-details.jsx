@@ -4,6 +4,8 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import './hotel-details.css'; 
 import { apiUrl } from '../api';
+import Amenidades from './Amenidades';
+import DetailImage from './DetailImage';
 
 
 //Todo surge a partir de Hotel-Details
@@ -70,9 +72,7 @@ function SitioDetails() {
         <div className="detalle-container">
             <Link to="/" className="btn-regresar">⬅ Regresar a Sitios</Link>
             <h1 className="detalle-titulo">{sitio.nombre}</h1>
-            <div className="detalle-imagen-wrapper">
-                <img src={sitio.imagen} alt={sitio.nombre} className="detalle-imagen" />
-            </div>
+            <DetailImage src={sitio.imagen} alt={sitio.nombre} />
             <div className="detalle-info-box">
                 <div className="detalle-descripcion-seccion">
                     <h3>Descripción</h3>
@@ -88,6 +88,8 @@ function SitioDetails() {
                     <p>{sitio.costo_acceso > 0 ? `$${sitio.costo_acceso} MXN` : "¡Entrada Libre! ✨"}</p>
                 </div>
             </div>
+
+            <Amenidades amenidades={sitio.amenidades} otrasAmenidades={sitio.otras_amenidades} />
 
             {/* SECCIÓN DEL MAPA */}
             {sitio.ubicacion_lat && sitio.ubicacion_lon ? (

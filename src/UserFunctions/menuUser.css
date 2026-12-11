@@ -1,3 +1,5 @@
+﻿/* menuUser */
+
 .profile-container {
     max-width: 1000px;
     margin: 120px auto 40px;
@@ -58,7 +60,7 @@
 .profile-role-badge {
     background-color: #2C2938;
     border: 1px solid #4A455C;
-    color: #B8B0E8;
+    color: #C7C4D4;
     padding: 6px 16px;
     border-radius: 20px;
     font-size: 12px;
@@ -95,7 +97,7 @@
     display: block;
     margin-bottom: 6px;
     font-weight: bold;
-    color: #C7C4D4;
+    color: #8E8B99;
     font-size: 14px;
 }
 
@@ -112,18 +114,18 @@
 }
 
 .profile-form .form-input::placeholder {
-    color: #8E8B99;
+    color: #C7C4D4;
 }
 
 .profile-form .form-input:focus {
-    border-color: #B8B0E8;
+    border-color: #4A455C;
     outline: none;
     box-shadow: 0 0 0 3px rgba(157, 141, 241, 0.2);
 }
 
 .btn-save {
-    background-color: #9D8DF1;
-    color: #111015;
+    background-color: rgba(157, 141, 241, 0.12);
+    color: #FFFFFF;
     border: none;
     padding: 13px 25px;
     border-radius: 10px;
@@ -136,7 +138,7 @@
 }
 
 .btn-save:hover {
-    background-color: #B2A4F8;
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 .user-data-display {
@@ -164,7 +166,7 @@
 
 .data-label {
     font-weight: bold;
-    color: #B8B0E8;
+    color: #C7C4D4;
     display: block;
     margin-bottom: 4px;
     text-transform: uppercase;
@@ -180,7 +182,7 @@
 }
 
 .data-value {
-    color: #C7C4D4;
+    color: #8E8B99;
     word-break: break-all;
     font-size: 15px;
 }
@@ -190,12 +192,12 @@
     border: none;
     cursor: pointer;
     font-size: 14px;
-    color: #8E8B99;
+    color: #C7C4D4;
     padding: 0;
     transition: all 0.2s ease;
 }
 
 .btn-toggle-visibility:hover {
-    color: #B8B0E8;
+    color: #C7C4D4;
     transform: scale(1.1);
 }

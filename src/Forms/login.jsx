@@ -1,23 +1,20 @@
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import './forms.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiUrl } from '../api';
 
 function Login() {
-    // 1. Estados para capturar los datos y mostrar mensajes
     const [correo, setCorreo] = useState('');
     const [password, setPassword] = useState('');
-    const [mensaje, setMensaje] = useState('');
+    const [mostrarPassword, setMostrarPassword] = useState(false);
     const [cargando, setCargando] = useState(false);
     
-    // Herramienta para redireccionar al inicio después de entrar
     const navigate = useNavigate();
 
-    // 2. Función que se dispara al darle "Entrar"
     const manejarLogin = (e) => {
-        e.preventDefault(); // Evita que la página recargue de golpe
+        e.preventDefault();
         setCargando(true);
-        setMensaje('');
 
         const credenciales = { correo, password };
 
@@ -32,40 +29,30 @@ function Login() {
         .then(datos => {
             setCargando(false);
             if (datos.success) {
-                // MAGIA: Guardamos los datos del usuario en la memoria del navegador
                 localStorage.setItem('usuarioPivot', JSON.stringify(datos.usuario));
-                
-                alert(datos.mensaje);
-                navigate('/'); // Lo mandamos a la página principal
-                window.location.reload(); // Recargamos rápido para que el Header detecte la sesión
+                toast.success(datos.mensaje || 'Bienvenido de vuelta.');
+                setTimeout(() => {
+                    navigate('/');
+                }, 1200);
             } else {
-                // Si la contraseña o el correo están mal, mostramos el error
-                setMensaje(datos.error);
+                toast.error(datos.error || 'No se pudo iniciar sesión.');
             }
         })
         .catch(error => {
             console.error("Error al conectar:", error);
-            setMensaje("No pudimos conectar con la API. Revisa que el backend esté ejecutándose.");
+            toast.error('No pudimos conectar con el servidor. Inténtalo de nuevo.');
             setCargando(false);
         });
     };
 
     return (
         <div className="auth-container">
-            
             <Link to="/" className="back-button">
                 ⬅ Regresar
             </Link>
             
             <div className="auth-card">
                 <h2 className="auth-title">Iniciar Sesión</h2>
-                
-                {/* Espacio para mostrar errores en caso de que la contraseña esté mal */}
-                {mensaje && (
-                    <div style={{ backgroundColor: '#ffeaea', color: '#d90429', padding: '10px', borderRadius: '6px', marginBottom: '15px', textAlign: 'center', fontWeight: 'bold' }}>
-                        {mensaje}
-                    </div>
-                )}
                 
                 <form className="auth-form" onSubmit={manejarLogin}>
                     <div className="form-group">
@@ -83,15 +70,31 @@ function Login() {
                     
                     <div className="form-group">
                         <label htmlFor="password">Contraseña:</label>
-                        <input 
-                            className="form-input" 
-                            type="password" 
-                            id="password" 
-                            name="password" 
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required 
-                        />
+                        <div className="password-input-wrapper">
+                            <input 
+                                className="form-input" 
+                                type={mostrarPassword ? 'text' : 'password'}
+                                id="password" 
+                                name="password" 
+                                autoComplete="current-password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required 
+                            />
+                            <button
+                                className="password-toggle"
+                                type="button"
+                                aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                                aria-pressed={mostrarPassword}
+                                onClick={() => setMostrarPassword((visible) => !visible)}
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                    {mostrarPassword && <path d="m3 3 18 18" />}
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div className="form-checkbox-group">

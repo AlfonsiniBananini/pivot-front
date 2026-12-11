@@ -1,3 +1,5 @@
+﻿/* AdminDashboard */
+
 .admin-container {
     max-width: 1000px;
     margin: 120px auto 40px;
@@ -7,13 +9,13 @@
 
 .admin-header {
     margin-bottom: 30px;
-    border-bottom: 2px solid #f59e0b; /* Color doradito de admin */
+    border-bottom: 2px solid #4A455C;
     padding-bottom: 15px;
 }
 
 .admin-title {
     font-size: 32px;
-    color: #b45309;
+    color: #C7C4D4;
     margin: 0;
     display: flex;
     align-items: center;
@@ -53,8 +55,8 @@
 }
 
 .pending-category {
-    background-color: #e2e8f0;
-    color: #475569;
+    background-color: #1C1A23;
+    color: #C7C4D4;
     padding: 4px 10px;
     border-radius: 15px;
     font-size: 12px;
@@ -64,20 +66,20 @@
 
 .pending-provider {
     margin-top: 15px;
-    background-color: #f8fafc;
+    background-color: #1C1A23;
     padding: 10px;
     border-radius: 8px;
-    border-left: 3px solid #3b82f6;
+    border-left: 3px solid #4A455C;
     font-size: 13px;
-    color: #334155;
+    color: #FFFFFF;
 }
 
 .pending-actions {
     display: flex;
     padding: 15px 20px;
     gap: 10px;
-    background-color: #f8fafc;
-    border-top: 1px solid #f1f5f9;
+    background-color: #1C1A23;
+    border-top: 1px solid #383446;
 }
 
 .btn-approve, .btn-reject {
@@ -92,7 +94,7 @@
 }
 
 .btn-approve {
-    background-color: #10b981;
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 .btn-reject {

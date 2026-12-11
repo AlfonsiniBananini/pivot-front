@@ -1,9 +1,11 @@
+﻿/* forms */
+
 .auth-container {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #f3f4f6; /* El fondo claro neutro es perfecto para que la tarjeta resalte */
+    background-color: #1C1A23;
     font-family: Arial, Helvetica, sans-serif;
     position: relative;
 }
@@ -12,46 +14,91 @@
     background-color: white;
     padding: 40px;
     border-radius: 12px;
-    /* Sombra elegantemente tintada con tu paleta */
-    box-shadow: 0 4px 15px rgba(151, 197, 180, 0.25);
+
+    box-shadow: 0 4px 15px #B8B0E8;
     width: 100%;
-    max-width: 400px; 
+    max-width: 400px;
 }
 
 .auth-title {
     text-align: center;
     margin-bottom: 24px;
-    color: #97C5B4; /* Título en tu verde principal */
+    color: #C7C4D4;
 }
 
 .auth-form {
     display: flex;
     flex-direction: column;
-    gap: 16px; 
+    gap: 16px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    text-align: left; 
+    text-align: left;
 }
 
 .form-group label {
     margin-bottom: 6px;
     font-weight: 500;
-    color: #555;
+    color: #C7C4D4;
     font-size: 14px;
 }
 
 .form-input {
     padding: 10px 12px;
-    border: 1px solid #ccc;
+    border: 1px solid #383446;
     border-radius: 6px;
     font-size: 16px;
 }
 
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper .form-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    color: #B8B0E8;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+    color: #B8B0E8;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #4A455C;
+    outline-offset: 2px;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
 .form-input:focus {
-    border-color: #97C5B4; /* El borde al escribir ahora es verde principal */
+    border-color: #4A455C;
     outline: none;
 }
 
@@ -60,28 +107,28 @@
     align-items: flex-start;
     gap: 8px;
     font-size: 13px;
-    color: #666;
+    color: #C7C4D4;
     margin-bottom: 8px;
 }
 
 .form-checkbox-group input {
-    margin-top: 3px; 
+    margin-top: 3px;
 }
 
 .form-checkbox-group a {
-    color: #97C5B4; /* Enlace en verde principal */
+    color: #C7C4D4;
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
 }
 
 .form-checkbox-group a:hover {
-    color: #A3D4C4; /* Verde intermedio al pasar el mouse */
+    color: #C7C4D4;
 }
 
 .auth-button {
     padding: 12px;
-    background-color: #97C5B4; /* Botón en verde oscuro */
+    background-color: rgba(157, 141, 241, 0.12);
     color: white;
     border: none;
     border-radius: 6px;
@@ -92,7 +139,7 @@
 }
 
 .auth-button:hover {
-    background-color: #A3D4C4; /* Verde intermedio al pasar el mouse */
+    background-color: rgba(157, 141, 241, 0.12);
 }
 
 .back-button {
@@ -100,7 +147,7 @@
     top: 20px;
     left: 20px;
     text-decoration: none;
-    color: #555;
+    color: #C7C4D4;
     font-weight: bold;
     font-size: 16px;
     display: flex;
@@ -110,5 +157,5 @@
 }
 
 .back-button:hover {
-    color: #97C5B4; /* Al pasar el mouse, resalta con tu color principal */
+    color: #C7C4D4;
 }
