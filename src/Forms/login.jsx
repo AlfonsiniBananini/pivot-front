@@ -97,12 +97,12 @@ function Login() {
                         </div>
                     </div>
 
-                    <div className="form-checkbox-group">
-                        <input type="checkbox" id="terms" name="terms" required />
-                        <label htmlFor="terms">
-                            He leído y acepto los <a href="/terminos">Términos y Condiciones</a> y el <a href="/privacidad">Aviso de Privacidad</a>.
-                        </label>
-                    </div>
+                    <p className="login-legal-links">
+                        Consulta nuestros{' '}
+                        <Link to="/terminos" state={{ returnTo: '/login' }}>Términos y Condiciones</Link>
+                        {' '}y{' '}
+                        <Link to="/privacidad" state={{ returnTo: '/login' }}>Aviso de Privacidad</Link>.
+                    </p>
                     
                     <button className="auth-button" type="submit" disabled={cargando}>
                         {cargando ? 'Cargando...' : 'Entrar'}

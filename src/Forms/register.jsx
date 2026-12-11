@@ -1,21 +1,22 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './forms.css';
 import { apiUrl } from '../api';
 
 function Register() {
     // 1. Estados para guardar lo que el usuario escribe
-    const [nombre, setNombre] = useState('');
-    const [correo, setCorreo] = useState('');
     const [password, setPassword] = useState('');
     const [mostrarPassword, setMostrarPassword] = useState(false);
     
     const [cargando, setCargando] = useState(false);
     
     // Navegación posterior al registro
+    const location = useLocation();
     const navigate = useNavigate();
-
+    const draft = location.state?.draft;
+    const [nombre, setNombre] = useState(draft?.nombre || '');
+    const [correo, setCorreo] = useState(draft?.correo || '');
     // 2. Función que se dispara al enviar el formulario
     const manejarRegistro = async (e) => {
         e.preventDefault();
@@ -145,7 +146,14 @@ function Register() {
                     <div className="form-checkbox-group">
                         <input type="checkbox" id="terms" name="terms" required />
                         <label htmlFor="terms">
-                            He leído y acepto los <Link to="/terminos">Términos y Condiciones</Link> y el <Link to="/privacidad">Aviso de Privacidad</Link>.
+                            He leído y acepto los{' '}
+                            <Link to="/terminos" state={{ returnTo: '/register', draft: { nombre, correo } }}>
+                                Términos y Condiciones
+                            </Link>{' '}
+                            y el{' '}
+                            <Link to="/privacidad" state={{ returnTo: '/register', draft: { nombre, correo } }}>
+                                Aviso de Privacidad
+                            </Link>.
                         </label>
                     </div>
                     
