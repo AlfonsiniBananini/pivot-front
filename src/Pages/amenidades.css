@@ -1,0 +1,71 @@
+.business-amenities {
+    margin-top: 28px;
+    padding: 22px 24px;
+    border: 1px solid #d1eae0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(151, 197, 180, 0.1);
+}
+
+.business-amenities h2 {
+    margin: 0 0 16px;
+    color: #2d6a4f;
+    font-size: 22px;
+}
+
+.business-amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.business-amenity {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 1px solid #d1eae0;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: #24543f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.business-amenity-custom {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #475569;
+}
+
+[data-theme='dark'] .business-amenities {
+    background: #171a19;
+    border-color: #285247;
+}
+
+[data-theme='dark'] .business-amenities h2 {
+    color: #97c5b4;
+}
+
+[data-theme='dark'] .business-amenity {
+    background: #202b26;
+    border-color: #355b4b;
+    color: #d7eee3;
+}
+
+[data-theme='dark'] .business-amenity-custom {
+    background: #242927;
+    border-color: #3a4540;
+    color: #d2dbd6;
+}
+
+@media (max-width: 600px) {
+    .business-amenities {
+        padding: 18px;
+    }
+
+    .business-amenities h2 {
+        font-size: 20px;
+    }
+}

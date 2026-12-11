@@ -3,11 +3,13 @@ import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
 import './adminDashboard.css';
 import { apiUrl } from '../api';
+import { confirmToast, promptToast } from '../utils/toastDialogs';
 
 function AdminDashboard() {
     const navigate = useNavigate();
     const [usuario, setUsuario] = useState(null);
     const [pendientes, setPendientes] = useState([]);
+    const [procesandoId, setProcesandoId] = useState(null);
 
     useEffect(() => {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
@@ -40,52 +42,52 @@ function AdminDashboard() {
         }
     }, [navigate]);
 
-    const procesarNegocio = (idNegocio, accion) => {
-        let razon = "";
+    const procesarNegocio = async (idNegocio, accion) => {
+        if (procesandoId !== null) return;
+        setProcesandoId(idNegocio);
 
-        // Si lo vas a rechazar, te obligamos a poner una razón
-        if (accion === 'rechazado') {
-            razon = window.prompt("Escribe la razón del rechazo (el proveedor verá este mensaje):");
-
-            // Si le dio a "Cancelar" en la ventanita, detenemos todo
-            if (razon === null) return;
-
-            // Si lo dejó en blanco
-            if (razon.trim() === "") {
-                toast.error('Escribe una razón para rechazar el negocio.');
-                return;
+        try {
+            let razon = '';
+            if (accion === 'rechazado') {
+                razon = await promptToast({
+                    title: 'Rechazar negocio',
+                    message: 'Escribe la razón del rechazo. El proveedor podrá verla.',
+                    placeholder: 'Motivo del rechazo',
+                    submitText: 'Rechazar',
+                });
+                if (razon === null) return;
+            } else {
+                const confirmado = await confirmToast({
+                    title: 'Aprobar negocio',
+                    message: '¿Estás seguro de que quieres aprobar este lugar?',
+                    confirmText: 'Aprobar',
+                });
+                if (!confirmado) return;
             }
-        } else {
-            // Si es aprobar, solo confirmamos normal
-            const confirmacion = window.confirm("¿Estás seguro de que quieres aprobar este lugar?");
-            if (!confirmacion) return;
-        }
 
-        const datos = {
-            accion: accion,
-            id_admin: usuario.id_usuario,
-            razon: razon // Mandamos la razón al backend
-        };
-
-        fetch(apiUrl(`admin/businesses/${encodeURIComponent(idNegocio)}`), {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(datos)
-        })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    toast.success(data.mensaje || 'La solicitud se actualizó correctamente.');
-                    // Quitamos el negocio de la pantalla
-                    setPendientes(pendientes.filter(negocio => negocio.id_negocio !== idNegocio));
-                } else {
-                    toast.error(data.error || 'No se pudo procesar la solicitud.');
-                }
-            })
-            .catch(err => {
-                console.error("Error:", err);
-                toast.error('No se pudo conectar con el servidor.');
+            const respuesta = await fetch(apiUrl(`admin/businesses/${encodeURIComponent(idNegocio)}`), {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    accion,
+                    id_admin: usuario.id_usuario,
+                    razon,
+                }),
             });
+            const data = await respuesta.json();
+
+            if (data.success) {
+                toast.success(data.mensaje || 'La solicitud se actualizó correctamente.');
+                setPendientes((actuales) => actuales.filter((negocio) => negocio.id_negocio !== idNegocio));
+            } else {
+                toast.error(data.error || 'No se pudo procesar la solicitud.');
+            }
+        } catch (err) {
+            console.error('Error al procesar el negocio:', err);
+            toast.error('No se pudo conectar con el servidor.');
+        } finally {
+            setProcesandoId(null);
+        }
     };
 
     if (!usuario) return null;
@@ -127,15 +129,17 @@ function AdminDashboard() {
                             <div className="pending-actions">
                                 <button
                                     className="btn-reject"
+                                    disabled={procesandoId !== null}
                                     onClick={() => procesarNegocio(negocio.id_negocio, 'rechazado')}
                                 >
-                                    ❌ Rechazar
+                                    {procesandoId === negocio.id_negocio ? 'Procesando...' : '❌ Rechazar'}
                                 </button>
                                 <button
                                     className="btn-approve"
+                                    disabled={procesandoId !== null}
                                     onClick={() => procesarNegocio(negocio.id_negocio, 'aprobado')}
                                 >
-                                    ✅ Aprobar
+                                    {procesandoId === negocio.id_negocio ? 'Procesando...' : '✅ Aprobar'}
                                 </button>
                             </div>
                         </div>
