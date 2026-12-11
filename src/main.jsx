@@ -27,6 +27,7 @@ import AssistantWidget from './Assistant/AssistantWidget.jsx';
 import HotelDetails from './Pages/hotel-details.jsx';
 import RestauranteDetails from './Pages/restaurante-details.jsx';
 import SitioDetails from './Pages/sitio-details.jsx';
+import LegalDocument from './Pages/LegalDocument.jsx';
 
 document.documentElement.dataset.theme =
   localStorage.getItem('pivotTheme') === 'light' ? 'light' : 'dark';
@@ -77,6 +78,8 @@ const App = () => {
         <Route path="/" element={<PaginaPrincipal />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/terminos" element={<LegalDocument />} />
+        <Route path="/privacidad" element={<LegalDocument />} />
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/configuration" element={<Configuration />} />
         <Route path="/menuUser" element={<MenuUser />} />

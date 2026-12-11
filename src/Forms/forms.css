@@ -115,15 +115,34 @@
     margin-top: 3px;
 }
 
+<<<<<<< HEAD
 .form-checkbox-group a {
     color: #C7C4D4;
+=======
+.form-checkbox-group a,
+.login-legal-links a {
+    color: #97C5B4; /* Enlace en verde principal */
+>>>>>>> origin/main
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
 }
 
+<<<<<<< HEAD
 .form-checkbox-group a:hover {
     color: #C7C4D4;
+=======
+.form-checkbox-group a:hover,
+.login-legal-links a:hover {
+    color: #A3D4C4; /* Verde intermedio al pasar el mouse */
+>>>>>>> origin/main
+}
+
+.login-legal-links {
+    margin: 0 0 8px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .auth-button {

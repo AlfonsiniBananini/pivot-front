@@ -1,113 +1,53 @@
-import { useState, useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import mapboxgl from 'mapbox-gl'; 
-import 'mapbox-gl/dist/mapbox-gl.css';
-import './hotel-details.css';
-import { apiUrl } from '../api';
-import Amenidades from './Amenidades';
-import DetailImage from './DetailImage';
+import BusinessDetailLayout from './BusinessDetailLayout';
 
+function formatTime(value) {
+    return typeof value === 'string' && value.length >= 5 ? value.substring(0, 5) : '--:--';
+}
 
-//Todo surge a partir de Hotel-Details
-function RestauranteDetails() {
-    const { id } = useParams();
-    const [restaurante, setRestaurante] = useState(null);
-    const [cargando, setCargando] = useState(true);
+function getRestaurantRatingInfo(restaurante, reviews) {
+    const cuisineLabel = restaurante.tipo_comida ? `${restaurante.tipo_comida} · Selección PIVOT` : 'Selección PIVOT';
 
-    // Referencias de MapBox
-    const mapContainer = useRef(null);
-    const map = useRef(null);
-
-    useEffect(() => {
-        fetch(apiUrl(`businesses/${encodeURIComponent(id)}`))
-            .then(respuesta => respuesta.json())
-            .then(datos => {
-                setRestaurante(datos.success ? datos.data : null);
-                setCargando(false);
-            })
-            .catch(error => {
-                console.error("Error:", error);
-                setCargando(false);
-            });
-    }, [id]);
-
-    useEffect(() => {
-        if (restaurante && restaurante.ubicacion_lat && restaurante.ubicacion_lon && mapContainer.current) {
-            
-            mapboxgl.accessToken = 'pk.eyJ1IjoiYWxmb25zaW5pYmFuYW5pbmkiLCJhIjoiY21tOGV3NWhuMGg1bTJycTViMXZrenNhMSJ9.oSlfP2c3fB3UfgAidAr1aQ'; 
-            
-            // Instanciar el mapa
-            if (!map.current) {
-                map.current = new mapboxgl.Map({
-                    container: mapContainer.current,
-                    style: 'mapbox://styles/mapbox/streets-v12',
-                    center: [parseFloat(restaurante.ubicacion_lon), parseFloat(restaurante.ubicacion_lat)],
-                    zoom: 15
-                });
-
-                // marcador rojito
-                new mapboxgl.Marker({ color: '#d90429' })
-                    .setLngLat([parseFloat(restaurante.ubicacion_lon), parseFloat(restaurante.ubicacion_lat)])
-                    .addTo(map.current);
-            }
-
-            return () => {
-                if (map.current) {
-                    map.current.remove();
-                    map.current = null;
-                }
-            };
-        }
-    }, [restaurante]);
-
-    if (cargando) return <h2 className="detalle-error">Cargando restaurante... 🌮</h2>;
-    
-    if (!restaurante) {
-        return (
-            <div className="detalle-error">
-                <h2>Ups, este restaurante no existe bro.</h2>
-                <Link to="/" className="btn-regresar">⬅ Regresar al inicio</Link>
-            </div>
-        );
+    if (reviews.length > 0) {
+        const avg = reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length;
+        const countLabel = reviews.length === 1 ? '1 reseña' : `${reviews.length} reseñas`;
+        return {
+            stars: avg,
+            score: avg.toFixed(1),
+            label: `${countLabel} · ${cuisineLabel}`,
+        };
     }
 
+    return {
+        stars: 5,
+        score: null,
+        label: cuisineLabel,
+    };
+}
+
+function getRestaurantMetadata(restaurante) {
+    const is24h = restaurante.abierto_24_horas === 1 || restaurante.abierto_24_horas === true;
+    const horario = is24h
+        ? 'Abierto 24 horas'
+        : `${formatTime(restaurante.horario_apertura)} – ${formatTime(restaurante.horario_cierre)}`;
+
+    return [
+        { label: 'Horario', value: horario },
+        { label: 'Tipo de comida', value: restaurante.tipo_comida || 'Cocina local' },
+        {
+            label: 'Servicio a domicilio',
+            value: restaurante.servicio_domicilio == 1 ? 'Disponible' : 'Solo en sucursal',
+        },
+    ];
+}
+
+function RestauranteDetails() {
     return (
-        <div className="detalle-container">
-            <Link to="/" className="btn-regresar">⬅ Regresar a Restaurantes</Link>
-            <h1 className="detalle-titulo">{restaurante.nombre}</h1>
-            <DetailImage src={restaurante.imagen} alt={restaurante.nombre} />
-            <div className="detalle-info-box">
-                <div className="detalle-descripcion-seccion">
-                    <h3>Descripción</h3>
-                    <p>{restaurante.descripcion}</p>
-                    <p style={{marginTop: '15px'}}><strong>Tipo de comida:</strong> {restaurante.tipo_comida}</p>
-                    <p><strong>Servicio a domicilio:</strong> {restaurante.servicio_domicilio == 1 ? "Sí 🛵" : "No 🚶‍♂️"}</p>
-                </div>
-                <div className="detalle-precio-seccion">
-                    <h4>Horario</h4>
-                    <p className="precio-destacado">
-                        {restaurante.horario_apertura ? restaurante.horario_apertura.substring(0, 5) : "--:--"} - 
-                        {restaurante.horario_cierre ? restaurante.horario_cierre.substring(0, 5) : "--:--"}
-                    </p>
-                </div>
-            </div>
-
-            <Amenidades amenidades={restaurante.amenidades} otrasAmenidades={restaurante.otras_amenidades} />
-
-            {/*SECCIÓN DEL MAPA NATIVO DE MAPBOX*/}
-            {restaurante.ubicacion_lat && restaurante.ubicacion_lon ? (
-                <div style={{ marginTop: '30px' }}>
-                    <h3 className="detalle-map-title">Ubicación</h3>
-                    <div className="detalle-map-wrapper">
-                        <div ref={mapContainer} style={{ width: '100%', height: '100%' }} />
-                    </div>
-                </div>
-            ) : (
-                <div className="detalle-map-placeholder">
-                    📍 Ubicacion no disponible.
-                </div>
-            )}
-        </div>
+        <BusinessDetailLayout
+            eyebrow="Restaurantes / Xicotepec de Juárez"
+            notFoundTitle="No encontramos este restaurante"
+            getRatingInfo={getRestaurantRatingInfo}
+            getMetadata={getRestaurantMetadata}
+        />
     );
 }
 

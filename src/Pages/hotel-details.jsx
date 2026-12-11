@@ -1,117 +1,59 @@
-import { useState, useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import mapboxgl from 'mapbox-gl'; 
-import 'mapbox-gl/dist/mapbox-gl.css'; 
-import './hotel-details.css';
-import { apiUrl } from '../api';
-import Amenidades from './Amenidades';
-import DetailImage from './DetailImage';
+import BusinessDetailLayout from './BusinessDetailLayout';
 
-function HotelDetails() {
-    const { id } = useParams();
-    const [hotel, setHotel] = useState(null);
-    const [cargando, setCargando] = useState(true);
-    
-    // Referencias de Mapbox
-    
-    const mapContainer = useRef(null);
-    const map = useRef(null);
+function formatTime(value) {
+    return typeof value === 'string' && value.length >= 5 ? value.substring(0, 5) : value;
+}
 
-    useEffect(() => {
-        fetch(apiUrl(`businesses/${encodeURIComponent(id)}`))
-            .then(respuesta => respuesta.json())
-            .then(datos => {
-                setHotel(datos.success ? datos.data : null);
-                setCargando(false);
-            })
-            .catch(error => {
-                console.error("Error al traer el hotel:", error);
-                setCargando(false);
-            });
-    }, [id]);
-useEffect(() => {
-        if (hotel && hotel.ubicacion_lat && hotel.ubicacion_lon && mapContainer.current) {
-            
-            mapboxgl.accessToken = 'pk.eyJ1IjoiYWxmb25zaW5pYmFuYW5pbmkiLCJhIjoiY21tOGV3NWhuMGg1bTJycTViMXZrenNhMSJ9.oSlfP2c3fB3UfgAidAr1aQ'; 
-            
-            if (!map.current) {
-                map.current = new mapboxgl.Map({
-                    container: mapContainer.current,
-                    style: 'mapbox://styles/mapbox/streets-v12',
-                    center: [parseFloat(hotel.ubicacion_lon), parseFloat(hotel.ubicacion_lat)],
-                    zoom: 15 // Nivel de zoom dentro del mapa :(
-                });
-
-                //marcador rojito
-                new mapboxgl.Marker({ color: '#d90429' })
-                    .setLngLat([parseFloat(hotel.ubicacion_lon), parseFloat(hotel.ubicacion_lat)])
-                    .addTo(map.current);
-            }
-
-            return () => {
-                if (map.current) {
-                    map.current.remove();
-                    map.current = null;
-                }
-            };
-        }
-    }, [hotel]);
-
-    if (cargando) return <h2 className="detalle-error">Cargando habitación... 🛏️</h2>;
-
-    if (!hotel) {
-        return (
-            <div className="detalle-error">
-                <h2>Ups, este hotel no existe bro.</h2>
-                <Link to="/" className="btn-regresar">⬅ Regresar al inicio</Link>
-            </div>
-        );
+function getHotelRatingInfo(hotel, reviews) {
+    if (reviews.length > 0) {
+        const avg = reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length;
+        const countLabel = reviews.length === 1 ? '1 reseña' : `${reviews.length} reseñas`;
+        return {
+            stars: avg,
+            score: avg.toFixed(1),
+            label: `${countLabel} · Selección PIVOT`,
+        };
     }
 
-    const estrellasPintadas = "⭐".repeat(hotel.estrellas || 0);
+    const stars = Number(hotel.estrellas) || 0;
+    return {
+        stars,
+        score: stars > 0 ? stars.toFixed(1) : null,
+        label: 'Selección PIVOT',
+    };
+}
 
+function getHotelMetadata(hotel) {
+    const is24h = hotel.hotel_24_horas === 1 || hotel.hotel_24_horas === true;
+    const price = hotel.precio_por_noche != null && hotel.precio_por_noche !== ''
+        ? `$${hotel.precio_por_noche} MXN / noche`
+        : 'Consultar tarifa';
+
+    const items = [
+        { label: 'Precios', value: price },
+        {
+            label: 'Check-in',
+            value: is24h
+                ? 'Recepción 24 horas'
+                : (formatTime(hotel.hora_check_in) || 'Por confirmar'),
+        },
+    ];
+
+    if (!is24h && hotel.hora_check_out) {
+        items.push({ label: 'Check-out', value: formatTime(hotel.hora_check_out) });
+    }
+
+    return items;
+}
+
+function HotelDetails() {
     return (
-        <div className="detalle-container">
-            <Link to="/" className="btn-regresar">
-                ⬅ Regresar a Hoteles
-            </Link>
-            
-            <h1 className="detalle-titulo">{hotel.nombre} {estrellasPintadas}</h1>
-            
-            <DetailImage src={hotel.imagen} alt={hotel.nombre} />
-            
-            <div className="detalle-info-box">
-                <div className="detalle-descripcion-seccion">
-                    <h3>Descripción</h3>
-                    <p>{hotel.descripcion}</p>
-                    
-                    {hotel.hora_check_in && (
-                        <p style={{marginTop: '15px'}}><strong>Check-in:</strong> {hotel.hora_check_in}</p>
-                    )}
-                </div>
-                
-                <div className="detalle-precio-seccion">
-                    <h4>Precio por noche</h4>
-                    <p className="precio-destacado">${hotel.precio_por_noche} MXN</p>
-                </div>
-            </div>
-
-            <Amenidades amenidades={hotel.amenidades} otrasAmenidades={hotel.otras_amenidades} />
-
-            {/*Mapa de MapBox*/}
-            {hotel.ubicacion_lat && hotel.ubicacion_lon ? (
-                <div style={{ marginTop: '30px' }}>
-                    <h3 className="detalle-map-title">Ubicación</h3>
-                    <div className="detalle-map-wrapper">
-                        <div ref={mapContainer} style={{ width: '100%', height: '100%' }} />
-                    </div>
-                </div>
-            ) : (
-                <div className="detalle-map-placeholder">
-                    📍 Ubicacion no disponible.
-                </div>
-            )}
-        </div>
+        <BusinessDetailLayout
+            eyebrow="Hoteles / Xicotepec de Juárez"
+            notFoundTitle="No encontramos este hotel"
+            getRatingInfo={getHotelRatingInfo}
+            getMetadata={getHotelMetadata}
+        />
     );
 }
 

@@ -1,0 +1,95 @@
+AVISO DE PRIVACIDAD DE PIVOT
+Última actualización: 11 de diciembre de 2026
+
+Este aviso describe qué datos trata la plataforma PIVOT, para qué los utiliza y cómo puedes ejercer tus derechos. PIVOT es una plataforma para consultar y compartir información sobre hoteles, restaurantes y sitios turísticos, principalmente en Xicotepec de Juárez, Puebla.
+
+RESPONSABLE Y CONTACTO
+
+La plataforma PIVOT es operada por el equipo responsable del proyecto PIVOT. Para dudas, solicitudes de privacidad o ejercicio de derechos, puedes contactarnos:
+
+Correo electrónico: 240701@utxicotepec.edu.mx
+Teléfono: 7641322113
+Domicilio de contacto: Xicotepec de Juárez, Puebla, C.P. 73080, México.
+
+1. DATOS PERSONALES QUE TRATAMOS
+
+Dependiendo de las funciones que utilices, PIVOT puede tratar:
+
+• Datos de cuenta: nombre completo, correo electrónico, identificador de usuario y rol (turista, proveedor o administrador).
+• Credenciales: contraseña convertida a un hash mediante bcrypt para validarla al iniciar sesión. La contraseña original no se devuelve en las respuestas del sistema ni se guarda como texto legible.
+• Datos de perfil: foto de perfil y cambios de nombre o correo que realices.
+• Datos de negocios publicados por proveedores: nombre, descripción, categoría, dirección, coordenadas que el proveedor registra, horarios, precios, amenidades, recomendaciones y la URL de la imagen del negocio.
+• Datos de gestión: propietario del negocio, estado de revisión y, cuando corresponda, motivo de rechazo. El panel de administración utiliza el nombre y correo del proveedor para revisar solicitudes.
+• Favoritos: identificadores de los negocios que guardas en tu lista.
+• Preferencias del sitio: el tema visual elegido (claro u oscuro).
+
+La aplicación no solicita automáticamente la ubicación GPS del dispositivo. Si un proveedor agrega coordenadas a un negocio, estas se utilizan para mostrar su ubicación en el mapa.
+
+2. FINALIDADES
+
+Utilizamos los datos para:
+
+• Crear y administrar cuentas, autenticar usuarios y aplicar los roles disponibles.
+• Mostrar y actualizar perfiles y permitir a los usuarios gestionar sus negocios.
+• Revisar, aprobar o rechazar negocios enviados por proveedores.
+• Mostrar públicamente los datos de negocios aprobados para que las personas puedan conocerlos y ubicarlos.
+• Guardar y mostrar la lista de lugares favoritos de cada usuario.
+• Mantener las preferencias de visualización y operar, proteger y dar soporte a la plataforma.
+• Atender consultas relacionadas con cuentas, negocios y privacidad.
+
+3. INFORMACIÓN VISIBLE A OTRAS PERSONAS
+
+Los datos de un negocio aprobado —por ejemplo, su nombre, descripción, categoría, imagen, dirección o ubicación, horarios, precios y amenidades— pueden mostrarse a los visitantes de PIVOT. No incluyas en la descripción información personal que no quieras hacer pública.
+
+El nombre y correo del proveedor se utilizan en las herramientas administrativas para revisar las solicitudes. Los datos de cuenta y favoritos no forman parte de la ficha pública del negocio.
+
+4. BASES Y ALMACENAMIENTO
+
+Los datos de cuenta, negocios y favoritos se guardan en la base de datos que utiliza la plataforma. El navegador conserva en almacenamiento local el perfil de sesión necesario para mantenerte conectado y la preferencia del tema. La contraseña no se guarda en ese almacenamiento local. Si usas un dispositivo compartido, cierra sesión al terminar y evita guardar tus credenciales en el navegador.
+
+Las imágenes de los negocios se registran mediante una dirección URL proporcionada por el usuario; la plataforma no recibe necesariamente el archivo de imagen. El servicio que aloja esa imagen puede recibir datos técnicos de la conexión cuando el navegador la solicita.
+
+5. SERVICIOS DE TERCEROS
+
+PIVOT utiliza Mapbox para mostrar mapas y OpenWeatherMap para consultar información del clima. Al cargar esas funciones, el navegador se comunica con dichos proveedores y ellos pueden recibir datos técnicos de la solicitud, como la dirección IP, y los parámetros necesarios para prestar el servicio. Las coordenadas asociadas a un negocio se usan para mostrar ese lugar en el mapa. El uso de servicios externos también está sujeto a los avisos y condiciones de cada proveedor.
+
+6. COMUNICACIÓN Y DIVULGACIÓN
+
+En la versión actual, el equipo administrador puede acceder a la información necesaria para gestionar cuentas y revisar negocios. También hay comunicación técnica con proveedores externos cuando se solicitan sus servicios de mapas, clima o imágenes. Estos son los principales accesos y comunicaciones de datos contemplados por las funciones descritas en este aviso.
+
+Podremos atender requerimientos de autoridades competentes cuando exista una obligación legal aplicable. Si se incorporan nuevos proveedores o finalidades que impliquen cambios relevantes, este aviso deberá actualizarse.
+
+7. CONSERVACIÓN Y ELIMINACIÓN
+
+Los datos de cuenta se mantienen en el sistema mientras la cuenta y sus funciones asociadas estén habilitadas. La aplicación no define un plazo automático general para borrar todos los datos.
+
+Algunos negocios eliminados se marcan como dados de baja en el sistema en lugar de borrarse inmediatamente de la base de datos. Para solicitar la revisión, corrección o eliminación de tus datos, utiliza los datos de contacto indicados en este aviso. La atención de una solicitud puede estar sujeta a la verificación de identidad y a las obligaciones o limitaciones técnicas aplicables.
+
+8. SEGURIDAD
+
+La plataforma almacena las contraseñas como hashes bcrypt y evita incluirlas en el perfil público de usuario. La protección de los demás datos depende también de la infraestructura, la configuración y las medidas del operador. Ningún sistema puede garantizar seguridad absoluta. Mantén tu contraseña confidencial y avísanos si sospechas que alguien accedió a tu cuenta.
+
+9. TUS DERECHOS Y SOLICITUDES
+
+Puedes solicitar acceso, rectificación o actualización, cancelación o eliminación, oposición al tratamiento y, cuando corresponda, revocar tu consentimiento, de acuerdo con la legislación aplicable en México.
+
+Envía tu solicitud a 240701@utxicotepec.edu.mx e incluye tu nombre, el correo asociado a la cuenta, el derecho que deseas ejercer y la información necesaria para identificar los datos. No envíes tu contraseña. Podremos pedir información adicional para verificar que eres titular de la cuenta o representante autorizado.
+
+También puedes solicitar ayuda para cerrar sesión o actualizar los datos de tu perfil desde las funciones disponibles en la aplicación.
+
+10. MENORES DE EDAD
+
+Si eres menor de edad, utiliza PIVOT con el permiso y la supervisión de tu madre, padre o tutor, de acuerdo con los Términos y Condiciones. La persona tutora puede contactarnos para resolver dudas o presentar solicitudes relacionadas con los datos del menor.
+
+11. CAMBIOS A ESTE AVISO
+
+Podemos actualizar este Aviso de Privacidad cuando cambien la plataforma, sus finalidades o las obligaciones aplicables. Publicaremos la versión vigente en la ruta de Aviso de Privacidad de PIVOT e indicaremos su fecha de actualización.
+
+12. CONTACTO
+
+Para preguntas o solicitudes relacionadas con este aviso:
+
+PIVOT
+Xicotepec de Juárez, Puebla, C.P. 73080, México
+Teléfono: 7641322113
+Correo electrónico: 240701@utxicotepec.edu.mx
