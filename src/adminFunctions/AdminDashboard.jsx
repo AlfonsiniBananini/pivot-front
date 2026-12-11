@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
-import './adminDashboard.css';
+import './AdminDashboard.css';
 import { apiUrl } from '../api';
 import { confirmToast, promptToast } from '../utils/toastDialogs';
 

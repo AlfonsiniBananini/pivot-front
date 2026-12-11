@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
@@ -21,6 +22,8 @@ import MisNegocios from './UserFunctions/MisNegocios.jsx';
 import EditBusiness from './UserFunctions/EditBusiness.jsx';
 
 import AdminDashboard from './adminFunctions/AdminDashboard.jsx';
+
+import AssistantWidget from './Assistant/AssistantWidget.jsx';
 
 import HotelDetails from './Pages/hotel-details.jsx';
 import RestauranteDetails from './Pages/restaurante-details.jsx';
@@ -95,6 +98,8 @@ const App = () => {
         </Route>
 
       </Routes>
+
+      <AssistantWidget />
     </Router>
   );
 };

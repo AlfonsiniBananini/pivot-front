@@ -1,6 +1,6 @@
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
-import './suscription.css';
+import './Suscription.css';
 
 function Suscription() {
     

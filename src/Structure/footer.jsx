@@ -1,5 +1,4 @@
-import React from 'react';
-import './Footer.css'; 
+import './footer.css'; 
 
 const Footer = () => {
     // Obtencion de año actual, para el copyright

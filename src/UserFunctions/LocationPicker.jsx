@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
+// eslint-disable-next-line react/prop-types
 function LocationPicker({ latitud, longitud, onChange }) {
     const mapContainer = useRef(null);
     const map = useRef(null);
@@ -48,6 +49,7 @@ function LocationPicker({ latitud, longitud, onChange }) {
             map.current = null;
             marker.current = null;
         };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [abierto]);
 
     return (

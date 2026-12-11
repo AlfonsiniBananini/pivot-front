@@ -16,6 +16,7 @@ const businessCategories = [
     { endpoint: 'businesses/tourist-spots', category: 'Sitio turístico', route: 'sitio' },
 ];
 
+// eslint-disable-next-line react/prop-types
 const Header = ({ changeView }) => {
     const navigate = useNavigate();
     const [isScrolled, setIsScrolled] = useState(false);

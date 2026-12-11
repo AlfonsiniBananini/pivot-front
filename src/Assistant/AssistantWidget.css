@@ -1,0 +1,491 @@
+.pibble-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10000;
+    font-family: inherit;
+}
+
+/* Botón flotante en la esquina */
+.pibble-flotante {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #97c5b4;
+    box-shadow: 0 10px 28px rgba(23, 26, 25, 0.28);
+    cursor: pointer;
+    overflow: visible;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: pibble-aparecer 0.35s ease both;
+}
+
+.pibble-flotante:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 14px 34px rgba(23, 26, 25, 0.34);
+}
+
+.pibble-flotante img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+}
+
+.pibble-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #d90429;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 22px;
+    text-align: center;
+    border: 2px solid #fff;
+    animation: pibble-latido 1.6s ease-in-out infinite;
+}
+
+.pibble-tooltip {
+    position: absolute;
+    right: 88px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    background: #171a19;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 13px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.pibble-flotante:hover .pibble-tooltip,
+.pibble-flotante:focus .pibble-tooltip {
+    opacity: 1;
+}
+
+/* Panel de chat */
+.pibble-panel {
+    width: 372px;
+    max-height: min(580px, calc(100vh - 130px));
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #d1eae0;
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(23, 26, 25, 0.3);
+    overflow: hidden;
+    transform-origin: bottom right;
+    animation: pibble-abrir 0.25s ease both;
+}
+
+.pibble-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    background: linear-gradient(120deg, #97c5b4, #a3d4c4);
+    color: #10231d;
+}
+
+.pibble-avatar {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid #fff;
+}
+
+.pibble-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 16%;
+    display: block;
+}
+
+.pibble-identidad {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    flex: 1;
+}
+
+.pibble-identidad strong {
+    font-size: 16px;
+}
+
+.pibble-identidad span {
+    font-size: 11px;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pibble-punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2f9e63;
+    display: inline-block;
+}
+
+.pibble-cerrar {
+    border: none;
+    background: rgba(255, 255, 255, 0.45);
+    color: #10231d;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.pibble-cerrar:hover {
+    background: #fff;
+}
+
+/* Mensajes */
+.pibble-mensajes {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 12px 6px;
+    background: #f7faf8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pibble-fila {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.pibble-fila.es-usuario {
+    justify-content: flex-end;
+}
+
+.pibble-mini-avatar {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid #cfe3d9;
+    background: #fff;
+}
+
+.pibble-mini-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 16%;
+    display: block;
+}
+
+.pibble-burbuja {
+    max-width: 275px;
+    padding: 10px 12px;
+    border-radius: 14px 14px 14px 4px;
+    background: #ffffff;
+    border: 1px solid #e0ebe5;
+    color: #28312d;
+    font-size: 13px;
+    line-height: 1.45;
+    box-shadow: 0 2px 6px rgba(23, 26, 25, 0.05);
+}
+
+.es-usuario .pibble-burbuja {
+    background: #97c5b4;
+    border-color: #97c5b4;
+    color: #10231d;
+    border-radius: 14px 14px 4px 14px;
+}
+
+.pibble-burbuja p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+/* Tarjetas de lugares */
+.pibble-tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.pibble-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px;
+    border: 1px solid #dceae3;
+    border-radius: 10px;
+    background: #fbfdfc;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pibble-tarjeta:hover {
+    border-color: #97c5b4;
+    transform: translateX(2px);
+}
+
+.pibble-tarjeta img {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #e6f0eb;
+}
+
+.pibble-tarjeta-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pibble-tarjeta-info strong {
+    font-size: 12px;
+    color: #1d2a24;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pibble-tarjeta-info small {
+    font-size: 11px;
+    color: #5c6c64;
+}
+
+.pibble-tarjeta-info em {
+    font-size: 10px;
+    font-style: normal;
+    color: #2f9e63;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+/* Respuestas rápidas */
+.pibble-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.pibble-opciones button {
+    border: 1px solid #a3d4c4;
+    background: #eef7f2;
+    color: #1f5a43;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.pibble-opciones button:hover {
+    background: #d1eae0;
+}
+
+.pibble-opciones button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pibble-tarjeta-sin-foto {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 8px;
+    background: #e6f0eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Indicador de "pensando" */
+.pibble-pensando {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 13px 14px;
+}
+
+.pibble-pensando span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #97c5b4;
+    animation: pibble-punto 1s ease-in-out infinite;
+}
+
+.pibble-pensando span:nth-child(2) { animation-delay: 0.15s; }
+.pibble-pensando span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Barra de mensaje */
+.pibble-barra {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 4px;
+    border-top: 1px solid #e3ece7;
+    background: #fff;
+}
+
+.pibble-barra input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #d7e6de;
+    border-radius: 999px;
+    padding: 10px 13px;
+    font-size: 13px;
+    outline: none;
+    background: #f8fbfa;
+    color: #22302a;
+}
+
+.pibble-barra input:focus {
+    border-color: #97c5b4;
+    background: #fff;
+}
+
+.pibble-barra button {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border: none;
+    border-radius: 50%;
+    background: #97c5b4;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.pibble-barra button:hover:not(:disabled) {
+    background: #6fa892;
+}
+
+.pibble-barra button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pibble-aviso {
+    margin: 0;
+    padding: 2px 12px 9px;
+    text-align: center;
+    font-size: 10px;
+    color: #8b9b93;
+    background: #fff;
+}
+
+/* Modo oscuro */
+[data-theme='dark'] .pibble-panel,
+[data-theme='dark'] .pibble-barra,
+[data-theme='dark'] .pibble-aviso {
+    background: #242927;
+    border-color: #35423c;
+}
+
+[data-theme='dark'] .pibble-mensajes {
+    background: #1c201f;
+}
+
+[data-theme='dark'] .pibble-burbuja {
+    background: #2c332f;
+    border-color: #3b4a43;
+    color: #e8efeb;
+}
+
+[data-theme='dark'] .es-usuario .pibble-burbuja {
+    background: #3c6b59;
+    border-color: #3c6b59;
+    color: #f2faf6;
+}
+
+[data-theme='dark'] .pibble-tarjeta {
+    background: #242927;
+    border-color: #35423c;
+}
+
+[data-theme='dark'] .pibble-tarjeta-info strong {
+    color: #e8efeb;
+}
+
+[data-theme='dark'] .pibble-barra input {
+    background: #1c201f;
+    border-color: #35423c;
+    color: #e8efeb;
+}
+
+[data-theme='dark'] .pibble-opciones button {
+    background: #2c3c35;
+    color: #cfe6da;
+    border-color: #3c6b59;
+}
+
+/* Animaciones */
+@keyframes pibble-aparecer {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pibble-abrir {
+    from { opacity: 0; transform: scale(0.92) translateY(14px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pibble-latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+@keyframes pibble-punto {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .pibble-widget {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .pibble-flotante {
+        width: 66px;
+        height: 66px;
+    }
+
+    .pibble-panel {
+        width: calc(100vw - 28px);
+        max-height: calc(100vh - 100px);
+    }
+
+    .pibble-tooltip {
+        display: none;
+    }
+}
