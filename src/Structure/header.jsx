@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom'; 
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import { useDebounce } from 'use-debounce';
 import './header.css';
@@ -16,9 +16,11 @@ const businessCategories = [
     { endpoint: 'businesses/tourist-spots', category: 'Sitio turístico', route: 'sitio' },
 ];
 
-const Header = ({ changeView }) => {
+const Header = ({ changeView, currentView }) => {
     const navigate = useNavigate();
+    const location = useLocation();
     const [isScrolled, setIsScrolled] = useState(false);
+    const [activeTab, setActiveTab] = useState(currentView || 'hoteles');
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [debouncedQuery] = useDebounce(searchQuery, 300);
@@ -29,6 +31,21 @@ const Header = ({ changeView }) => {
     const [searchRetry, setSearchRetry] = useState(0);
     const [usuario, setUsuario] = useState(null);
     const headerRef = useRef(null);
+
+    useEffect(() => {
+        if (currentView) {
+            setActiveTab(currentView);
+        }
+    }, [currentView]);
+
+    const currentActiveNav = useMemo(() => {
+        if (searchOpen) return 'buscar';
+        if (location.pathname.startsWith('/hotel')) return 'hoteles';
+        if (location.pathname.startsWith('/restaurante')) return 'restaurantes';
+        if (location.pathname.startsWith('/sitio')) return 'puntos';
+        if (location.pathname === '/') return activeTab;
+        return '';
+    }, [searchOpen, location.pathname, activeTab]);
 
     const fuse = useMemo(() => new Fuse(businesses, {
         keys: [
@@ -125,12 +142,14 @@ const Header = ({ changeView }) => {
     }, [searchOpen]);
 
     const handleTabClick = (viewName) => {
+        setActiveTab(viewName);
         changeView(viewName);
         setSearchOpen(false);
         navigate('/');
     };
 
     const handleLogoClick = () => {
+        setActiveTab('hoteles');
         changeView('hoteles');
         setSearchOpen(false);
     };
@@ -140,6 +159,14 @@ const Header = ({ changeView }) => {
         setSearchError('');
     };
 
+    const toggleSearch = () => {
+        if (searchOpen) {
+            setSearchOpen(false);
+        } else {
+            openSearch();
+        }
+    };
+
     const handleBusinessClick = (business) => {
         setSearchOpen(false);
         setSearchQuery('');
@@ -147,156 +174,213 @@ const Header = ({ changeView }) => {
     };
 
     return (
-        <header className={`header ${isScrolled ? 'scrolled' : ''}`} ref={headerRef}>
-            
-            <div className="top-nav">
-                
-                {/* div sde la IZQUIERDA (Logo y api del Clima) */}
-                <div className="top-nav-col col-left">
-                    <Link to="/" className="logo logo-home-link" aria-label="Ir al inicio" onClick={handleLogoClick}>
-                        <img src={icon} alt="Logo Pivot" className="logo-icon" />
-                    </Link>
-                    <div className='clima-wrapper'>
-                        <Clima />
+        <div ref={headerRef}>
+            <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+                <div className="top-nav">
+                    <div className="top-nav-col col-left">
+                        <Link to="/" className="logo logo-home-link" aria-label="Ir al inicio" onClick={handleLogoClick}>
+                            <img src={icon} alt="Logo Pivot" className="logo-icon" />
+                        </Link>
+                        <div className="clima-wrapper">
+                            <Clima />
+                        </div>
+                    </div>
+
+                    <div className="top-nav-col col-center">
+                        <button type="button" className="search-bar-compact" onClick={openSearch} aria-label="Abrir búsqueda de lugares">
+                            <span className="compact-links">Hoteles <span aria-hidden="true">|</span> Restaurantes <span aria-hidden="true">|</span> Experiencias</span>
+                            <span className="search-btn-small" aria-hidden="true">
+                                <img src={lupa} alt="" />
+                            </span>
+                        </button>
+
+                        <div className="search-bar-expanded">
+                            <button
+                                type="button"
+                                className={`search-tab ${currentActiveNav === 'hoteles' ? 'active' : ''}`}
+                                onClick={() => handleTabClick('hoteles')}
+                            >
+                                <div className="tab-text">
+                                    <strong>Hoteles</strong>
+                                    <span>Buscar hospedaje</span>
+                                </div>
+                            </button>
+                            <div className="divider"></div>
+                            <button
+                                type="button"
+                                className={`search-tab ${currentActiveNav === 'restaurantes' ? 'active' : ''}`}
+                                onClick={() => handleTabClick('restaurantes')}
+                            >
+                                <div className="tab-text">
+                                    <strong>Restaurantes</strong>
+                                    <span>Buscar restaurantes</span>
+                                </div>
+                            </button>
+                            <div className="divider"></div>
+                            <button
+                                type="button"
+                                className={`search-tab ${currentActiveNav === 'puntos' ? 'active' : ''}`}
+                                onClick={() => handleTabClick('puntos')}
+                            >
+                                <div className="tab-text">
+                                    <strong>Puntos Turísticos</strong>
+                                    <span>Vive experiencias únicas</span>
+                                </div>
+                            </button>
+                            <button type="button" className="search-action-btn" onClick={openSearch} aria-label="Buscar lugares">
+                                <img src={lupa} alt="" />
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="top-nav-col col-right">
+                        <div className="user-menu">
+                            {usuario ? (
+                                <div className="profile-section">
+                                    <span className="user-name">
+                                        Hola, {usuario.nombre_completo.split(' ')[0]}
+                                    </span>
+                                    <Link to="/menuUser">
+                                        <img
+                                            src={usuario.foto_perfil === 'default.jpg'
+                                                ? 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
+                                                : usuario.foto_perfil}
+                                            alt="Perfil"
+                                            className="profile-pic"
+                                        />
+                                    </Link>
+                                </div>
+                            ) : (
+                                <div className="login-section">
+                                    <Link to="/login" className="login-link">Iniciar Sesión</Link>
+                                    <Link to="/register" className="register-link">Registrarse</Link>
+                                </div>
+                            )}
+                            <MenuPop />
+                        </div>
                     </div>
                 </div>
+            </header>
 
-                {/* div del CENTRO */}
-                <div className="top-nav-col col-center">
-                    
-                    {/* BARRA COMPACTA */}
-                    <button type="button" className="search-bar-compact" onClick={openSearch} aria-label="Abrir búsqueda de lugares">
-                        <span className="compact-links">Hoteles <span aria-hidden="true">|</span> Restaurantes <span aria-hidden="true">|</span> Experiencias</span>
-                        <span className="search-btn-small" aria-hidden="true">
-                            <img src={lupa} alt="" />
-                        </span>
-                    </button>
-
-                    {/* BARRA EXPANDIDA (default) */}
-                    <div className="search-bar-expanded">
-                        <button className="search-tab" onClick={() => handleTabClick('hoteles')}>
-                            <div className="tab-text">
-                                <strong>Hoteles</strong>
-                                <span>Buscar hospedaje</span>
-                            </div>
-                        </button>
-                        <div className="divider"></div>
-                        <button className="search-tab" onClick={() => handleTabClick('restaurantes')}>
-                            <div className="tab-text">
-                                <strong>Restaurantes</strong>
-                                <span>Buscar restaurantes</span>
-                            </div>
-                        </button>
-                        <div className="divider"></div>
-                        <button className="search-tab" onClick={() => handleTabClick('puntos')}>
-                            <div className="tab-text">
-                                <strong>Puntos Turisticos</strong>
-                                <span>Vive experiencias únicas</span>
-                            </div>
-                        </button>
-                        <button type="button" className="search-action-btn" onClick={openSearch} aria-label="Buscar lugares">
-                            <img src={lupa} alt="" />
+            {searchOpen && (
+                <section className={`search-results-panel ${isScrolled ? 'scrolled' : ''}`} aria-label="Búsqueda de lugares">
+                    <div className="search-input-wrap">
+                        <img src={lupa} alt="" />
+                        <input
+                            type="search"
+                            value={searchQuery}
+                            onChange={(event) => setSearchQuery(event.target.value)}
+                            placeholder="Busca hoteles, restaurantes y sitios turísticos"
+                            aria-label="Buscar lugares"
+                            autoComplete="off"
+                            autoFocus
+                        />
+                        <button
+                            type="button"
+                            className="search-close-btn"
+                            onClick={() => {
+                                setSearchOpen(false);
+                                setSearchQuery('');
+                            }}
+                            aria-label="Cerrar búsqueda"
+                        >
+                            ×
                         </button>
                     </div>
 
-                    {searchOpen && (
-                        <section className="search-results-panel" aria-label="Búsqueda de lugares">
-                            <div className="search-input-wrap">
-                                <img src={lupa} alt="" />
-                                <input
-                                    type="search"
-                                    value={searchQuery}
-                                    onChange={(event) => setSearchQuery(event.target.value)}
-                                    placeholder="Busca hoteles, restaurantes y sitios turísticos"
-                                    aria-label="Buscar lugares"
-                                    autoComplete="off"
-                                    autoFocus
-                                />
-                                <button
-                                    type="button"
-                                    className="search-close-btn"
-                                    onClick={() => {
-                                        setSearchOpen(false);
-                                        setSearchQuery('');
-                                    }}
-                                    aria-label="Cerrar búsqueda"
-                                >
-                                    ×
+                    <div className="search-results-list" aria-live="polite">
+                        {searchLoading && <p className="search-status">Cargando lugares...</p>}
+                        {!searchLoading && searchError && (
+                            <div className="search-status search-error">
+                                <span>{searchError}</span>
+                                <button type="button" onClick={() => setSearchRetry((retry) => retry + 1)}>
+                                    Reintentar
                                 </button>
                             </div>
-
-                            <div className="search-results-list" aria-live="polite">
-                                {searchLoading && <p className="search-status">Cargando lugares...</p>}
-                                {!searchLoading && searchError && (
-                                    <div className="search-status search-error">
-                                        <span>{searchError}</span>
-                                        <button type="button" onClick={() => setSearchRetry((retry) => retry + 1)}>
-                                            Reintentar
-                                        </button>
-                                    </div>
-                                )}
-                                {!searchLoading && !searchError && searchQuery.trim().length < 2 && (
-                                    <p className="search-status">Escribe al menos 2 caracteres para buscar.</p>
-                                )}
-                                {!searchLoading && !searchError && searchQuery.trim().length >= 2 && searchResults.length === 0 && (
-                                    <p className="search-status">No encontramos lugares con ese nombre.</p>
-                                )}
-                                {!searchLoading && !searchError && searchResults.map((business) => (
-                                    <button
-                                        type="button"
-                                        className="search-result-card"
-                                        key={`${business.ruta}-${business.id}`}
-                                        onClick={() => handleBusinessClick(business)}
-                                    >
-                                        <span className="search-result-image">
-                                            {business.imagen
-                                                ? <img src={business.imagen} alt="" />
-                                                : <span className="search-result-placeholder" aria-hidden="true">P</span>}
-                                            <span className={`branch-category-badge category-${business.ruta}`}>
-                                                {business.categoria}
-                                            </span>
-                                        </span>
-                                        <span className="search-result-name">{business.nombre}</span>
-                                        <span className="search-result-arrow" aria-hidden="true">›</span>
-                                    </button>
-                                ))}
-                            </div>
-                        </section>
-                    )}
-
-                </div>
-
-                {/*Usuario y Menu */}
-                <div className="top-nav-col col-right">
-                    <div className="user-menu">
-                        {usuario ? (
-                            <div className="profile-section">
-                                <span className='user-name'>
-                                    Hola, {usuario.nombre_completo.split(' ')[0]}
-                                </span>
-                                <Link to="/menuUser">
-                                    <img 
-                                        src={usuario.foto_perfil === 'default.jpg' 
-                                            ? 'https://cdn-icons-png.flaticon.com/512/149/149071.png' 
-                                            : usuario.foto_perfil} 
-                                        alt="Perfil" 
-                                        className="profile-pic"
-                                    />
-                                </Link>
-                            </div>
-                        ) : (
-                            <div className="login-section">
-                                <Link to="/login" className="login-link">Iniciar Sesión</Link>
-                                <Link to="/register" className="register-link">Registrarse</Link>
-                            </div>
                         )}
-                        <MenuPop />
+                        {!searchLoading && !searchError && searchQuery.trim().length < 2 && (
+                            <p className="search-status">Escribe al menos 2 caracteres para buscar.</p>
+                        )}
+                        {!searchLoading && !searchError && searchQuery.trim().length >= 2 && searchResults.length === 0 && (
+                            <p className="search-status">No encontramos lugares con ese nombre.</p>
+                        )}
+                        {!searchLoading && !searchError && searchResults.map((business) => (
+                            <button
+                                type="button"
+                                className="search-result-card"
+                                key={`${business.ruta}-${business.id}`}
+                                onClick={() => handleBusinessClick(business)}
+                            >
+                                <span className="search-result-image">
+                                    {business.imagen
+                                        ? <img src={business.imagen} alt="" />
+                                        : <span className="search-result-placeholder" aria-hidden="true">P</span>}
+                                    <span className={`branch-category-badge category-${business.ruta}`}>
+                                        {business.categoria}
+                                    </span>
+                                </span>
+                                <span className="search-result-name">{business.nombre}</span>
+                                <span className="search-result-arrow" aria-hidden="true">›</span>
+                            </button>
+                        ))}
                     </div>
-                </div>
-            
-            </div>
+                </section>
+            )}
 
-        </header>
+            <nav className="mobile-bottom-nav" aria-label="Navegación móvil">
+                <button
+                    type="button"
+                    className={`mobile-nav-item ${currentActiveNav === 'hoteles' ? 'active' : ''}`}
+                    onClick={() => handleTabClick('hoteles')}
+                    aria-label="Hoteles"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M3 7v11" />
+                        <path d="M3 14h18" />
+                        <path d="M21 18v-5a3 3 0 0 0-3-3h-6v4" />
+                        <circle cx="7.5" cy="10.5" r="1.5" />
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    className={`mobile-nav-item ${currentActiveNav === 'restaurantes' ? 'active' : ''}`}
+                    onClick={() => handleTabClick('restaurantes')}
+                    aria-label="Restaurantes"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4 3v7a3 3 0 0 0 6 0V3" />
+                        <path d="M7 3v18" />
+                        <path d="M18 3v18" />
+                        <path d="M18 3a4 4 0 0 0-3 4v4h3" />
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    className={`mobile-nav-item ${currentActiveNav === 'puntos' ? 'active' : ''}`}
+                    onClick={() => handleTabClick('puntos')}
+                    aria-label="Puntos Turísticos"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    className={`mobile-nav-item ${currentActiveNav === 'buscar' ? 'active' : ''}`}
+                    onClick={toggleSearch}
+                    aria-label="Buscar"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                </button>
+            </nav>
+        </div>
     );
 };
 

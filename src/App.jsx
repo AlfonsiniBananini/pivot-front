@@ -8,8 +8,8 @@ function App() {
   const mapContainerRef = useRef()
 
   useEffect(() => {
-    mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
-    
+  mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN || 'pk.eyJ1IjoidGVzdCIsImEiOiJjbHRlc3QifQ.test';
+
     mapRef.current = new mapboxgl.Map({
       container: mapContainerRef.current,
       center: [-97.96117, 20.2761], 

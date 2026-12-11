@@ -4,6 +4,7 @@
     padding: 0 20px;
     font-family: Arial, sans-serif;
     text-align: center;
+    color: #FFFFFF;
 }
 
 .suscription-header {
@@ -12,12 +13,12 @@
 
 .suscription-title {
     font-size: 36px;
-    color: #2d6a4f;
+    color: #FFFFFF;
     margin-bottom: 10px;
 }
 
 .suscription-subtitle {
-    color: #666;
+    color: #C7C4D4;
     font-size: 16px;
     max-width: 600px;
     margin: 0 auto;
@@ -32,26 +33,27 @@
 }
 
 .plan-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background-color: #1C1A23;
+    border: 1px solid #383446;
     border-radius: 16px;
     padding: 40px 30px;
     width: 100%;
     max-width: 350px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .plan-card:hover {
     transform: translateY(-5px);
+    border-color: #4A455C;
 }
 
 .plan-card.premium {
-    background: linear-gradient(145deg, #ffffff, #fffbeb);
-    border: 2px solid #fbbf24;
-    box-shadow: 0 10px 15px -3px rgba(251, 191, 36, 0.2);
+    background-color: #1C1A23;
+    border: 2px solid #9D8DF1;
+    box-shadow: 0 12px 32px rgba(157, 141, 241, 0.2);
     position: relative;
 }
 
@@ -60,8 +62,8 @@
     top: -15px;
     left: 50%;
     transform: translateX(-50%);
-    background: #fbbf24;
-    color: #92400e;
+    background-color: #9D8DF1;
+    color: #111015;
     padding: 5px 15px;
     border-radius: 20px;
     font-size: 12px;
@@ -72,20 +74,20 @@
 
 .plan-name {
     font-size: 24px;
-    color: #333;
+    color: #FFFFFF;
     margin-bottom: 15px;
 }
 
 .plan-price {
     font-size: 42px;
     font-weight: bold;
-    color: #1a202c;
+    color: #E5C185;
     margin-bottom: 5px;
 }
 
 .plan-price span {
     font-size: 16px;
-    color: #718096;
+    color: #8E8B99;
     font-weight: normal;
 }
 
@@ -99,46 +101,56 @@
 
 .plan-features li {
     margin-bottom: 15px;
-    color: #4a5568;
+    color: #C7C4D4;
     display: flex;
     align-items: flex-start;
     gap: 10px;
 }
 
+.plan-features strong {
+    color: #FFFFFF;
+}
+
 .btn-plan {
     padding: 15px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 16px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.2s ease;
     text-align: center;
     border: none;
 }
 
 .btn-basico {
-    background: #f1f5f9;
-    color: #475569;
+    background-color: #2C2938;
+    border: 1px solid #4A455C;
+    color: #8E8B99;
+    cursor: default;
 }
 
 .btn-premium {
-    background: #fbbf24;
-    color: #92400e;
-    box-shadow: 0 4px 6px rgba(251, 191, 36, 0.3);
+    background-color: #9D8DF1;
+    color: #111015;
 }
 
 .btn-premium:hover {
-    background: #f59e0b;
+    background-color: #B2A4F8;
 }
 
 .btn-regresar-suscripcion {
     display: inline-block;
     margin-bottom: 20px;
     text-decoration: none;
-    color: #555;
+    color: #B8B0E8;
     font-weight: bold;
     align-self: flex-start;
+    transition: all 0.2s ease;
+}
+
+.btn-regresar-suscripcion:hover {
+    color: #FFFFFF;
 }
 
 .top-bar-left {

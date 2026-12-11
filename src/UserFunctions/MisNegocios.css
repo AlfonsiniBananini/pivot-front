@@ -3,6 +3,7 @@
     margin: 120px auto 40px;
     padding: 0 20px;
     font-family: Arial, sans-serif;
+    color: #FFFFFF;
 }
 
 .mis-negocios-header {
@@ -10,28 +11,28 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
-    border-bottom: 2px solid #D1EAE0;
+    border-bottom: 1px solid #383446;
     padding-bottom: 15px;
 }
 
 .mis-negocios-title {
     font-size: 32px;
-    color: #2d6a4f;
+    color: #FFFFFF !important;
     margin: 0;
 }
 
 .btn-add-new {
-    background-color: #2d6a4f;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
+    background-color: #9D8DF1;
+    color: #111015;
+    padding: 11px 22px;
+    border-radius: 10px;
     text-decoration: none;
     font-weight: bold;
-    transition: background-color 0.3s;
+    transition: all 0.2s ease;
 }
 
 .btn-add-new:hover {
-    background-color: #1b4332;
+    background-color: #B2A4F8;
 }
 
 .provider-grid {
@@ -47,13 +48,13 @@
 }
 
 .provider-card {
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: #1C1A23;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    border: 1px solid #eee;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .provider-img {
@@ -67,7 +68,6 @@
     flex-grow: 1;
 }
 
-/* ETIQUETAS DE ESTADO */
 .status-badge {
     display: inline-block;
     padding: 5px 12px;
@@ -76,70 +76,69 @@
     font-weight: bold;
     text-transform: uppercase;
     margin-bottom: 10px;
+    background-color: #141318;
+    border: 1px solid #383446;
 }
 
 .status-aprobado {
-    background-color: #dcfce7;
-    color: #166534;
-    border: 1px solid #bbf7d0;
+    color: #B8B0E8;
+    border-color: #4A455C;
 }
 
 .status-pendiente {
-    background-color: #fef9c3;
-    color: #854d0e;
-    border: 1px solid #fef08a;
+    color: #E5C185;
+    border-color: #E5C185;
 }
 
 .status-rechazado {
-    background-color: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fecaca;
+    color: #C7C4D4;
+    border-color: #8E8B99;
 }
 
 .rejection-reason {
     margin-top: 15px;
-    background-color: #fff1f2;
-    border-left: 4px solid #e11d48;
+    background-color: #141318;
+    border: 1px solid #383446;
+    border-left: 4px solid #E5C185;
     padding: 12px;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 13px;
-    color: #881337;
+    color: #C7C4D4;
 }
 
 .rejection-reason strong {
     display: block;
     margin-bottom: 5px;
-    color: #e11d48;
+    color: #E5C185;
 }
-
 
 .btn-back-nav {
     text-decoration: none;
-    color: #555;
+    color: #B8B0E8;
     font-weight: bold;
     display: block;
     margin-bottom: 10px;
-    transition: color 0.3s;
+    transition: all 0.2s ease;
 }
 
 .btn-back-nav:hover {
-    color: #2d6a4f;
+    color: #FFFFFF;
 }
 
 .empty-state-box {
     text-align: center;
     padding: 60px;
-    background-color: #fcfcfc;
-    border-radius: 12px;
-    border: 2px dashed #ccc;
+    background-color: #1C1A23;
+    border-radius: 14px;
+    border: 2px dashed #383446;
 }
 
 .empty-state-box h2 {
-    color: #888;
+    color: #FFFFFF;
 }
 
 .empty-state-box p {
-    color: #aaa;
+    color: #8E8B99;
     margin-bottom: 20px;
 }
 
@@ -151,56 +150,60 @@
 }
 
 .btn-edit-business {
-    background-color: #f1f5f9;
-    color: #334155;
+    background-color: #2C2938;
+    color: #FFFFFF;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 8px;
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
-    border: 1px solid #cbd5e1;
-    transition: background-color 0.2s;
+    border: 1px solid #4A455C;
+    transition: all 0.2s ease;
 }
 
 .btn-edit-business:hover {
-    background-color: #e2e8f0;
+    background-color: #3A364A;
+    border-color: #B8B0E8;
 }
 
 .provider-category-label {
     font-size: 12px;
-    color: #888;
+    color: #B8B0E8;
     text-transform: uppercase;
+    letter-spacing: 0.6px;
     display: block;
     margin-bottom: 8px;
 }
 
 .provider-business-name {
     margin: 10px 0 5px 0;
-    color: #333;
+    color: #FFFFFF;
 }
 
 .provider-business-desc {
-    color: #666;
+    color: #C7C4D4;
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.5;
 }
+
 .action-buttons {
     display: flex;
     gap: 8px;
 }
 
 .btn-delete-business {
-    background-color: #fee2e2;
-    color: #991b1b;
+    background-color: #141318;
+    color: #FFFFFF;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 13px;
     font-weight: bold;
-    border: 1px solid #fecaca;
-    transition: background-color 0.2s;
+    border: 1px solid #383446;
+    transition: all 0.2s ease;
     cursor: pointer;
 }
 
 .btn-delete-business:hover {
-    background-color: #fca5a5;
+    background-color: #2C2938;
+    border-color: #B8B0E8;
 }
