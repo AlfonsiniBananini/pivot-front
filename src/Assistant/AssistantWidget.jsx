@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { responder, SUGERENCIAS } from './assistantEngine';
+import { responder } from './assistantEngine';
 import saludando from '../assets/pibble/saludando.png';
 import esperando from '../assets/pibble/esperando.png';
 import instrucciones from '../assets/pibble/instrucciones.png';
@@ -65,7 +65,13 @@ function AssistantWidget() {
         const historial = mensajes
             .filter((mensaje) => mensaje.texto && (mensaje.de === 'usuario' || mensaje.de === 'bot'))
             .slice(-8)
-            .map((mensaje) => ({ de: mensaje.de, texto: mensaje.texto }));
+            .map((mensaje) => {
+                const entrada = { de: mensaje.de, texto: mensaje.texto };
+                if (mensaje.de === 'bot' && mensaje.cards?.length) {
+                    entrada.cards = mensaje.cards.map((card) => card.id);
+                }
+                return entrada;
+            });
 
         const [respuesta] = await Promise.all([
             responder(contenido, historial),
@@ -92,17 +98,14 @@ function AssistantWidget() {
         setPensando(false);
     };
 
-    const ultimaExpresion = [...mensajes]
+    const ultimoBot = [...mensajes]
         .reverse()
-        .find((mensaje) => mensaje.de === 'bot')?.expresion || 'saludando';
+        .find((mensaje) => mensaje.de === 'bot');
 
-    const fuente = [...mensajes]
-        .reverse()
-        .find((mensaje) => mensaje.de === 'bot' && mensaje.fuente)?.fuente;
-
-    const modeloIA = [...mensajes]
-        .reverse()
-        .find((mensaje) => mensaje.de === 'bot' && mensaje.modelo)?.modelo;
+    const ultimaExpresion = ultimoBot?.expresion || 'saludando';
+    const fuente = ultimoBot?.fuente;
+    const modeloIA = ultimoBot?.modelo;
+    const aviso = ultimoBot?.aviso;
 
     return (
         <div className="pibble-widget">
@@ -233,14 +236,19 @@ function AssistantWidget() {
                             ➤
                         </button>
                     </form>
-                    <p className="pibble-aviso" title={modeloIA ? `Modelo: ${modeloIA}` : undefined}>
+                    <p
+                        className="pibble-aviso"
+                        title={[modeloIA ? `Modelo: ${modeloIA}` : null, aviso].filter(Boolean).join(' · ') || undefined}
+                    >
                         {fuente === 'ia'
                             ? 'IA conectada · datos de pivot_db'
                             : fuente === 'db'
-                                ? 'Conectado a pivot_db · respaldo sin IA'
-                                : fuente === 'local'
-                                    ? 'Sin conexión al servidor · respuestas locales'
-                                    : 'Consultando hoteles, restaurantes y sitios de PIVOT'}
+                                ? 'Respaldo seguro · datos de pivot_db'
+                                : fuente === 'rate-limit'
+                                    ? 'Demasiadas consultas · espera un momento'
+                                    : fuente === 'offline'
+                                        ? 'Sin conexión al servidor · sin datos inventados'
+                                        : 'Consultando hoteles, restaurantes y sitios de PIVOT'}
                     </p>
                 </section>
             )}

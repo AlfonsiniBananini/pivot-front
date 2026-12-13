@@ -1,10 +1,10 @@
-import React from 'react';
 import Hotel from '../Views-Props/hotel.jsx';
 import Restaurant from '../Views-Props/restaurant.jsx';
 import TouristSpot from '../Views-Props/touristSpot.jsx';
 
 
 //VIEWSSS, el cambio de body para rapido cambio
+// eslint-disable-next-line react/prop-types
 const Body = ({ currentView }) => {
     return (
         <main style={{ height: 'auto', paddingTop: 'auto', background: '#111015' }}>

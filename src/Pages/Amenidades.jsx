@@ -7,6 +7,7 @@ const iconosAmenidades = {
     car: '🅿️'
 };
 
+// eslint-disable-next-line react/prop-types
 function Amenidades({ amenidades = [], otrasAmenidades = '' }) {
     const amenidadesExtra = typeof otrasAmenidades === 'string'
         ? otrasAmenidades.split(',').map(nombre => nombre.trim()).filter(Boolean)
