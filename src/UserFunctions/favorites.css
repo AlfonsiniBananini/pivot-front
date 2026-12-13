@@ -58,8 +58,8 @@
     display: inline-block;
     margin-top: 15px;
     padding: 12px 24px;
-    background-color: rgba(157, 141, 241, 0.12);
-    color: #FFFFFF;
+    background-color: #9D8DF1;
+    color: #111015;
     text-decoration: none;
     border-radius: 10px;
     font-weight: bold;
@@ -67,7 +67,7 @@
 }
 
 .btn-primary-fav:hover {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: #B2A4F8;
 }
 
 .favorites-grid {

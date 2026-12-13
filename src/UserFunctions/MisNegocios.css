@@ -24,8 +24,8 @@
 }
 
 .btn-add-new {
-    background-color: rgba(157, 141, 241, 0.12);
-    color: #FFFFFF;
+    background-color: #9D8DF1;
+    color: #111015;
     padding: 11px 22px;
     border-radius: 10px;
     text-decoration: none;
@@ -34,7 +34,7 @@
 }
 
 .btn-add-new:hover {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: #B2A4F8;
 }
 
 .provider-grid {
@@ -165,7 +165,7 @@
 
 .btn-edit-business:hover {
     background-color: #3A364A;
-    border-color: #4A455C;
+    border-color: #B8B0E8;
 }
 
 .provider-category-label {

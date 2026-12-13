@@ -22,7 +22,7 @@
 
 [data-theme='dark'] .branches-section h1,
 [data-theme='dark'] .branches-section h2 {
-    color: #C7C4D4;
+    color: #B8B0E8;
 }
 
 [data-theme='dark'] .branch-card,
@@ -102,7 +102,7 @@
 [data-theme='dark'] .branch-category-badge {
     background: rgba(20, 19, 24, 0.75);
     border-color: #383446;
-    color: #C7C4D4;
+    color: #B8B0E8;
 }
 
 [data-theme='dark'] .branch-info,

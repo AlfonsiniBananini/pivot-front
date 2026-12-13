@@ -124,8 +124,8 @@
 }
 
 .btn-save {
-    background-color: rgba(157, 141, 241, 0.12);
-    color: #FFFFFF;
+    background-color: #9D8DF1;
+    color: #111015;
     border: none;
     padding: 13px 25px;
     border-radius: 10px;
@@ -138,7 +138,7 @@
 }
 
 .btn-save:hover {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: #B2A4F8;
 }
 
 .user-data-display {

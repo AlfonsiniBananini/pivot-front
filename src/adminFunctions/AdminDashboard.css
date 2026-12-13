@@ -35,9 +35,10 @@
 }
 
 .pending-card {
-    background-color: white;
+    background-color: #1C1A23;
+    border: 1px solid #383446;
     border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -90,11 +91,11 @@
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.2s;
-    color: white;
+    color: #111015;
 }
 
 .btn-approve {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: #9D8DF1;
 }
 
 .btn-reject {

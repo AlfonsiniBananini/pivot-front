@@ -99,8 +99,8 @@
 }
 
 .btn-upgrade {
-    background-color: rgba(157, 141, 241, 0.12);
-    color: #FFFFFF;
+    background-color: #9D8DF1;
+    color: #111015;
     border: none;
     padding: 14px 28px;
     border-radius: 30px;
@@ -111,7 +111,7 @@
 }
 
 .btn-upgrade:hover {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: #B2A4F8;
     transform: translateY(-2px);
 }
 
@@ -123,7 +123,7 @@
 
 .btn-secondary:hover {
     background-color: #3A364A;
-    border-color: #4A455C;
+    border-color: #B8B0E8;
 }
 
 .provider-active-banner {

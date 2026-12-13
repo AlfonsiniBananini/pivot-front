@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import './hotel.css';
 import { Link } from 'react-router-dom';
@@ -40,7 +40,7 @@ function Hotel() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            toast.error('Inicia sesión para guardar lugares en favoritos.');
+            toast.error('Inicia sesiÃ³n para guardar lugares en favoritos.');
             return;
         }
 
@@ -69,7 +69,7 @@ function Hotel() {
         });
     };
 
-    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando hoteles de Xicotepec... ☕</h2>;
+    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando hoteles de Xicotepec... â˜•</h2>;
 
     return (
         <section className="branches-section">
@@ -77,7 +77,7 @@ function Hotel() {
             
             <div className="branches-grid">
                 {hoteles.map((hotel) => (
-                        <article className="branch-card">
+                        <article key={hotel.id} className="branch-card">
                                 <div className="branch-imagen">
                                     <img src={hotel.imagen} alt={hotel.nombre} />
                                     <span className="branch-category-badge">Hotel</span>
@@ -86,7 +86,7 @@ function Hotel() {
                                         className="btn-favorito"
                                         onClick={() => toggleFavorito(hotel.id)}
                                     >
-                                        {misFavoritos.includes(hotel.id) ? '❤️' : '🤍'}
+                                        {misFavoritos.includes(hotel.id) ? 'â¤ï¸' : 'ðŸ¤'}
                                     </button>
                                 </div>
                                 
@@ -94,7 +94,7 @@ function Hotel() {
                                     <h3 className="branch-nombre">{hotel.nombre}</h3>
                                     
                                     <Link to={`/hotel/${hotel.id}`} className="map-btn">
-                                        Más
+                                        MÃ¡s
                                     </Link>
                                 </div>
                             </article>

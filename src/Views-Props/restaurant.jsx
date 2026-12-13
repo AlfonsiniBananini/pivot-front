@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './hotel.css';
@@ -43,7 +43,7 @@ function Restaurantes() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            toast.error('Inicia sesión para guardar lugares en favoritos.');
+            toast.error('Inicia sesiÃ³n para guardar lugares en favoritos.');
             return;
         }
 
@@ -72,14 +72,14 @@ function Restaurantes() {
         });
     };
 
-    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando restaurantes... 🌮</h2>;
+    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando restaurantes... ðŸŒ®</h2>;
 
     return (
         <section className="branches-section">
             <h2 className="section-title">Restaurantes</h2>
             <div className="branches-grid">
                 {restaurantes.map((restaurante) => (
-                        <article className="branch-card">
+                        <article key={restaurante.id} className="branch-card">
                                 <div className="branch-imagen">
                                     <img src={restaurante.imagen} alt={restaurante.nombre} />
                                     <span className="branch-category-badge">
@@ -90,13 +90,13 @@ function Restaurantes() {
                                         className="btn-favorito"
                                         onClick={() => toggleFavorito(restaurante.id)}
                                     >
-                                        {misFavoritos.includes(restaurante.id) ? '❤️' : '🤍'}
+                                        {misFavoritos.includes(restaurante.id) ? 'â¤ï¸' : 'ðŸ¤'}
                                     </button>
                                 </div>
                                 <div className="branch-info">
                                     <h3 className="branch-nombre">{restaurante.nombre}</h3>
                                     <Link to={`/restaurante/${restaurante.id}`} className="map-btn">
-                                        Más
+                                        MÃ¡s
                                     </Link>
                                 </div>
                             </article>
