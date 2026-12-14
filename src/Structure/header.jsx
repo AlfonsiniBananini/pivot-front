@@ -16,6 +16,7 @@ const businessCategories = [
     { endpoint: 'businesses/tourist-spots', category: 'Sitio turístico', route: 'sitio' },
 ];
 
+// eslint-disable-next-line react/prop-types
 const Header = ({ changeView, currentView }) => {
     const navigate = useNavigate();
     const location = useLocation();
@@ -30,6 +31,7 @@ const Header = ({ changeView, currentView }) => {
     const [catalogLoaded, setCatalogLoaded] = useState(false);
     const [searchRetry, setSearchRetry] = useState(0);
     const [usuario, setUsuario] = useState(null);
+    const [headerHeight, setHeaderHeight] = useState(0);
     const headerRef = useRef(null);
 
     useEffect(() => {
@@ -64,10 +66,39 @@ const Header = ({ changeView, currentView }) => {
             : [];
     }, [debouncedQuery, fuse]);
 
+    const consultaEscrita = searchQuery.trim();
+    const consultaBuscada = debouncedQuery.trim();
+    const esperandoDebounce = consultaEscrita.length >= 2 && consultaEscrita !== consultaBuscada;
+    const buscando = searchLoading || esperandoDebounce;
+    const sinResultados = !buscando && !searchError
+        && consultaBuscada.length >= 2
+        && searchResults.length === 0;
+
+    useEffect(() => {
+        const headerEl = headerRef.current?.querySelector('.header');
+        if (!headerEl) return undefined;
+
+        const medir = () => setHeaderHeight(Math.round(headerEl.getBoundingClientRect().height));
+        medir();
+
+        if (typeof ResizeObserver === 'undefined') {
+            window.addEventListener('resize', medir);
+            return () => window.removeEventListener('resize', medir);
+        }
+
+        const observer = new ResizeObserver(medir);
+        observer.observe(headerEl);
+        return () => observer.disconnect();
+    }, []);
+
     useEffect(() => {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
         if (usuarioGuardado) {
-            setUsuario(JSON.parse(usuarioGuardado));
+            try {
+                setUsuario(JSON.parse(usuarioGuardado));
+            } catch {
+                localStorage.removeItem('usuarioPivot');
+            }
         }
 
         const handleScroll = () => {
@@ -238,7 +269,7 @@ const Header = ({ changeView, currentView }) => {
                             {usuario ? (
                                 <div className="profile-section">
                                     <span className="user-name">
-                                        Hola, {usuario.nombre_completo.split(' ')[0]}
+                                        Hola, {(usuario.nombre_completo || 'Usuario').split(' ')[0]}
                                     </span>
                                     <Link to="/menuUser">
                                         <img
@@ -263,7 +294,11 @@ const Header = ({ changeView, currentView }) => {
             </header>
 
             {searchOpen && (
-                <section className={`search-results-panel ${isScrolled ? 'scrolled' : ''}`} aria-label="Búsqueda de lugares">
+                <section
+                    className={`search-results-panel ${isScrolled ? 'scrolled' : ''}`}
+                    aria-label="Búsqueda de lugares"
+                    style={headerHeight ? { top: `${headerHeight + 8}px` } : undefined}
+                >
                     <div className="search-input-wrap">
                         <img src={lupa} alt="" />
                         <input
@@ -289,8 +324,8 @@ const Header = ({ changeView, currentView }) => {
                     </div>
 
                     <div className="search-results-list" aria-live="polite">
-                        {searchLoading && <p className="search-status">Cargando lugares...</p>}
-                        {!searchLoading && searchError && (
+                        {buscando && <p className="search-status">Buscando lugares...</p>}
+                        {!buscando && searchError && (
                             <div className="search-status search-error">
                                 <span>{searchError}</span>
                                 <button type="button" onClick={() => setSearchRetry((retry) => retry + 1)}>
@@ -298,13 +333,13 @@ const Header = ({ changeView, currentView }) => {
                                 </button>
                             </div>
                         )}
-                        {!searchLoading && !searchError && searchQuery.trim().length < 2 && (
+                        {!buscando && !searchError && consultaEscrita.length < 2 && (
                             <p className="search-status">Escribe al menos 2 caracteres para buscar.</p>
                         )}
-                        {!searchLoading && !searchError && searchQuery.trim().length >= 2 && searchResults.length === 0 && (
+                        {sinResultados && (
                             <p className="search-status">No encontramos lugares con ese nombre.</p>
                         )}
-                        {!searchLoading && !searchError && searchResults.map((business) => (
+                        {!buscando && !searchError && searchResults.map((business) => (
                             <button
                                 type="button"
                                 className="search-result-card"
@@ -312,9 +347,17 @@ const Header = ({ changeView, currentView }) => {
                                 onClick={() => handleBusinessClick(business)}
                             >
                                 <span className="search-result-image">
-                                    {business.imagen
-                                        ? <img src={business.imagen} alt="" />
-                                        : <span className="search-result-placeholder" aria-hidden="true">P</span>}
+                                    <span className="search-result-placeholder" aria-hidden="true">
+                                        {String(business.nombre || 'P').trim().charAt(0).toUpperCase()}
+                                    </span>
+                                    {business.imagen && (
+                                        <img
+                                            src={business.imagen}
+                                            alt=""
+                                            loading="lazy"
+                                            onError={(event) => { event.currentTarget.remove(); }}
+                                        />
+                                    )}
                                     <span className={`branch-category-badge category-${business.ruta}`}>
                                         {business.categoria}
                                     </span>

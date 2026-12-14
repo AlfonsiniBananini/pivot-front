@@ -11,7 +11,11 @@ function MenuPop() {
     useEffect(() => {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
         if (usuarioGuardado) {
-            setUsuario(JSON.parse(usuarioGuardado));
+            try {
+                setUsuario(JSON.parse(usuarioGuardado));
+            } catch {
+                localStorage.removeItem('usuarioPivot');
+            }
         }
     }, []);
 

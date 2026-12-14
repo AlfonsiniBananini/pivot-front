@@ -39,7 +39,7 @@ const App = () => {
 
   const PaginaPrincipal = () => (
     <>
-      <Header changeView={setCurrentView} />
+      <Header changeView={setCurrentView} currentView={currentView} />
       <Body currentView={currentView} />
       <Mapa />
       <Footer />
@@ -48,7 +48,7 @@ const App = () => {
 
   const PaginaDetalle = () => (
     <>
-      <Header changeView={setCurrentView} />
+      <Header changeView={setCurrentView} currentView={currentView} />
       <div className="detail-page"><Outlet /></div>
     </>
   );
@@ -63,8 +63,8 @@ const App = () => {
           className: 'custom-toast',
           success: {
             iconTheme: {
-              primary: '#97C5B4',
-              secondary: '#1c211f'
+              primary: '#9D8DF1',
+              secondary: '#141318'
             }
           },
           error: {

@@ -115,7 +115,7 @@
 
 .compact-links {
     font-size: 14px;
-    font-weight: 530 !important;
+    font-weight: 500;
     color: #FFFFFF;
     font-family: Arial, Helvetica, sans-serif;
     letter-spacing: 0.3px;
@@ -136,7 +136,7 @@
 }
 
 .search-btn-small:hover {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: rgba(157, 141, 241, 0.24);
 }
 
 .search-btn-small img {
@@ -252,7 +252,7 @@
 }
 
 .search-action-btn:hover {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: rgba(157, 141, 241, 0.24);
     transform: scale(1.05);
 }
 
@@ -348,7 +348,7 @@
 }
 
 .register-link:hover {
-    background-color: rgba(157, 141, 241, 0.12);
+    background-color: rgba(157, 141, 241, 0.24);
 }
 
 span, button {
@@ -369,7 +369,7 @@ span, button {
 
 .search-results-panel {
     position: fixed;
-    top: 126px;
+    top: 195px;
     left: 50%;
     width: min(660px, calc(100vw - 32px));
     max-height: min(70vh, 560px);
@@ -388,7 +388,7 @@ span, button {
 }
 
 .search-results-panel.scrolled {
-    top: 90px;
+    top: 128px;
 }
 
 @keyframes search-panel-enter {
@@ -433,6 +433,13 @@ span, button {
 
 .search-input-wrap input::placeholder {
     color: #C7C4D4;
+}
+
+.search-input-wrap input::-webkit-search-cancel-button,
+.search-input-wrap input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
 }
 
 .search-close-btn {
@@ -529,6 +536,8 @@ span, button {
 }
 
 .search-result-image > img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -637,7 +646,7 @@ span, button {
 
     .search-results-panel,
     .search-results-panel.scrolled {
-        top: 84px;
+        top: 92px;
         width: calc(100vw - 24px);
         max-height: calc(100vh - 190px);
         border-radius: 22px;

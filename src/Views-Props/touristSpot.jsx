@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './hotel.css';
 import { apiUrl } from '../api';
+import ImagenNegocio from './ImagenNegocio';
 
 function TouristSpot() {
     const [sitios, setSitios] = useState([]);
@@ -15,8 +16,12 @@ function TouristSpot() {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
         let userLocal = null;
         if (usuarioGuardado) {
-            userLocal = JSON.parse(usuarioGuardado);
-            setUsuario(userLocal);
+            try {
+                userLocal = JSON.parse(usuarioGuardado);
+                setUsuario(userLocal);
+            } catch {
+                localStorage.removeItem('usuarioPivot');
+            }
         }
 
         fetch(apiUrl('businesses/tourist-spots'))
@@ -42,7 +47,7 @@ function TouristSpot() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            toast.error('Inicia sesiÃ³n para guardar lugares en favoritos.');
+            toast.error('Inicia sesión para guardar lugares en favoritos.');
             return;
         }
 
@@ -71,16 +76,16 @@ function TouristSpot() {
         });
     };
 
-    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando maravillas... ðŸžï¸</h2>;
+    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando maravillas... 🏞️</h2>;
 
     return (
         <section className="branches-section">
-            <h2 className="section-title">Puntos TurÃ­sticos</h2>
+            <h2 className="section-title">Puntos Turísticos</h2>
             <div className="branches-grid">
                 {sitios.map((sitio) => (
                         <article key={sitio.id} className="branch-card">
                                 <div className="branch-imagen">
-                                    <img src={sitio.imagen} alt={sitio.nombre} />
+                                    <ImagenNegocio src={sitio.imagen} alt={sitio.nombre} nombre={sitio.nombre} />
                                     <span className="branch-category-badge">
                                         Turismo
                                     </span>
@@ -89,13 +94,13 @@ function TouristSpot() {
                                         className="btn-favorito"
                                         onClick={() => toggleFavorito(sitio.id)}
                                     >
-                                        {misFavoritos.includes(sitio.id) ? 'â¤ï¸' : 'ðŸ¤'}
+                                        {misFavoritos.includes(sitio.id) ? '❤️' : '🤍'}
                                     </button>
                                 </div>
                                 <div className="branch-info">
                                     <h3 className="branch-nombre">{sitio.nombre}</h3>
                                     <Link to={`/sitio/${sitio.id}`} className="map-btn">
-                                        MÃ¡s
+                                        Más
                                     </Link>
                                 </div>
                             </article>

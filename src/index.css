@@ -1,5 +1,10 @@
 ﻿/* index */
 
+/* Evita que los títulos hereden la tipografía serif por defecto del navegador */
+h1 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 [data-theme='dark'] {
     color-scheme: dark;
     background: #111015;

@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import './hotel.css';
 import { Link } from 'react-router-dom';
 import { apiUrl } from '../api';
+import ImagenNegocio from './ImagenNegocio';
 
 function Hotel() {
     const [hoteles, setHoteles] = useState([]);
@@ -16,8 +17,12 @@ function Hotel() {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
         let userLocal = null;
         if (usuarioGuardado) {
-            userLocal = JSON.parse(usuarioGuardado);
-            setUsuario(userLocal);
+            try {
+                userLocal = JSON.parse(usuarioGuardado);
+                setUsuario(userLocal);
+            } catch {
+                localStorage.removeItem('usuarioPivot');
+            }
         }
 
         fetch(apiUrl('businesses/hotels'))
@@ -40,7 +45,7 @@ function Hotel() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            toast.error('Inicia sesiÃ³n para guardar lugares en favoritos.');
+            toast.error('Inicia sesión para guardar lugares en favoritos.');
             return;
         }
 
@@ -69,7 +74,7 @@ function Hotel() {
         });
     };
 
-    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando hoteles de Xicotepec... â˜•</h2>;
+    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando hoteles de Xicotepec... ☕</h2>;
 
     return (
         <section className="branches-section">
@@ -79,14 +84,14 @@ function Hotel() {
                 {hoteles.map((hotel) => (
                         <article key={hotel.id} className="branch-card">
                                 <div className="branch-imagen">
-                                    <img src={hotel.imagen} alt={hotel.nombre} />
+                                    <ImagenNegocio src={hotel.imagen} alt={hotel.nombre} nombre={hotel.nombre} />
                                     <span className="branch-category-badge">Hotel</span>
                                     
                                     <button 
                                         className="btn-favorito"
                                         onClick={() => toggleFavorito(hotel.id)}
                                     >
-                                        {misFavoritos.includes(hotel.id) ? 'â¤ï¸' : 'ðŸ¤'}
+                                        {misFavoritos.includes(hotel.id) ? '❤️' : '🤍'}
                                     </button>
                                 </div>
                                 
@@ -94,7 +99,7 @@ function Hotel() {
                                     <h3 className="branch-nombre">{hotel.nombre}</h3>
                                     
                                     <Link to={`/hotel/${hotel.id}`} className="map-btn">
-                                        MÃ¡s
+                                        Más
                                     </Link>
                                 </div>
                             </article>

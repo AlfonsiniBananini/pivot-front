@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './hotel.css';
 import { apiUrl } from '../api';
+import ImagenNegocio from './ImagenNegocio';
 
 function Restaurantes() {
     const [restaurantes, setRestaurantes] = useState([]);
@@ -16,8 +17,12 @@ function Restaurantes() {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
         let userLocal = null;
         if (usuarioGuardado) {
-            userLocal = JSON.parse(usuarioGuardado);
-            setUsuario(userLocal);
+            try {
+                userLocal = JSON.parse(usuarioGuardado);
+                setUsuario(userLocal);
+            } catch {
+                localStorage.removeItem('usuarioPivot');
+            }
         }
 
         fetch(apiUrl('businesses/restaurants'))
@@ -43,7 +48,7 @@ function Restaurantes() {
 
     const toggleFavorito = (id_negocio) => {
         if (!usuario) {
-            toast.error('Inicia sesiÃ³n para guardar lugares en favoritos.');
+            toast.error('Inicia sesión para guardar lugares en favoritos.');
             return;
         }
 
@@ -72,7 +77,7 @@ function Restaurantes() {
         });
     };
 
-    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando restaurantes... ðŸŒ®</h2>;
+    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando restaurantes... 🌮</h2>;
 
     return (
         <section className="branches-section">
@@ -81,7 +86,7 @@ function Restaurantes() {
                 {restaurantes.map((restaurante) => (
                         <article key={restaurante.id} className="branch-card">
                                 <div className="branch-imagen">
-                                    <img src={restaurante.imagen} alt={restaurante.nombre} />
+                                    <ImagenNegocio src={restaurante.imagen} alt={restaurante.nombre} nombre={restaurante.nombre} />
                                     <span className="branch-category-badge">
                                         Restaurante
                                     </span>
@@ -90,13 +95,13 @@ function Restaurantes() {
                                         className="btn-favorito"
                                         onClick={() => toggleFavorito(restaurante.id)}
                                     >
-                                        {misFavoritos.includes(restaurante.id) ? 'â¤ï¸' : 'ðŸ¤'}
+                                        {misFavoritos.includes(restaurante.id) ? '❤️' : '🤍'}
                                     </button>
                                 </div>
                                 <div className="branch-info">
                                     <h3 className="branch-nombre">{restaurante.nombre}</h3>
                                     <Link to={`/restaurante/${restaurante.id}`} className="map-btn">
-                                        MÃ¡s
+                                        Más
                                     </Link>
                                 </div>
                             </article>

@@ -1,8 +1,8 @@
 .custom-toast {
     font-family: Arial, Helvetica, sans-serif !important;
-    background: rgba(28, 33, 32, 0.95) !important;
+    background: rgba(28, 26, 35, 0.96) !important;
     backdrop-filter: blur(8px);
-    border: 1px solid #35423c !important;
+    border: 1px solid #383446 !important;
     border-radius: 12px !important;
     color: #ffffff !important;
     font-weight: 600;
@@ -17,8 +17,8 @@
     box-sizing: border-box;
     padding: 18px;
     color: #fff;
-    background: rgba(28, 33, 32, 0.98);
-    border: 1px solid #35423c;
+    background: rgba(28, 26, 35, 0.98);
+    border: 1px solid #383446;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     font-family: Arial, Helvetica, sans-serif;
@@ -48,7 +48,7 @@
 
 .custom-confirmation-toast-copy p {
     margin: 8px 0 0;
-    color: #d3d8d5;
+    color: #C7C4D4;
     font-size: 13px;
     font-weight: 400;
     line-height: 1.5;
@@ -66,7 +66,7 @@
     padding: 7px 14px;
     color: #fff;
     background: transparent;
-    border: 1px solid #526159;
+    border: 1px solid #4A455C;
     border-radius: 8px;
     cursor: pointer;
     font: inherit;
@@ -80,18 +80,18 @@
 
 .toast-dialog-button:focus-visible,
 .prompt-toast textarea:focus-visible {
-    outline: 2px solid #97c5b4;
+    outline: 2px solid #9D8DF1;
     outline-offset: 2px;
 }
 
 .toast-dialog-confirm {
-    color: #10251d;
-    background: #97c5b4;
-    border-color: #97c5b4;
+    color: #141318;
+    background: #9D8DF1;
+    border-color: #9D8DF1;
 }
 
 .toast-dialog-confirm:hover {
-    background: #acd6c5;
+    background: #B8B0E8;
 }
 
 .toast-dialog-danger {
@@ -107,7 +107,7 @@
 .toast-dialog-label {
     display: block;
     margin-top: 14px;
-    color: #e2e8e4;
+    color: #C7C4D4;
     font-size: 13px;
     font-weight: 600;
 }
@@ -119,8 +119,8 @@
     margin-top: 6px;
     padding: 9px 10px;
     color: #fff;
-    background: #202725;
-    border: 1px solid #526159;
+    background: #141318;
+    border: 1px solid #4A455C;
     border-radius: 7px;
     font: inherit;
     font-size: 13px;

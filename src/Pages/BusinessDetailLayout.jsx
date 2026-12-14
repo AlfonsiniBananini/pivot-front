@@ -223,7 +223,9 @@ function BusinessDetailLayout({
 
     const lat = parseFloat(business?.ubicacion_lat);
     const lon = parseFloat(business?.ubicacion_lon);
-    const hasCoords = Number.isFinite(lat) && Number.isFinite(lon);
+    // 0,0 es el valor que guarda la base cuando no hay ubicación real
+    const coordenadasVacias = lat === 0 && lon === 0;
+    const hasCoords = Number.isFinite(lat) && Number.isFinite(lon) && !coordenadasVacias;
 
     const renderRouteOnMap = useCallback((map, routeGeometry, originCoords, darkTheme) => {
         if (!map || !routeGeometry?.coordinates?.length || !hasCoords) return;
