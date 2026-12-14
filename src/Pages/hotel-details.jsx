@@ -15,11 +15,10 @@ function getHotelRatingInfo(hotel, reviews) {
         };
     }
 
-    const stars = Number(hotel.estrellas) || 0;
     return {
-        stars,
-        score: stars > 0 ? stars.toFixed(1) : null,
-        label: 'Selección PIVOT',
+        stars: 0,
+        score: null,
+        label: 'Aún sin reseñas · Selección PIVOT',
     };
 }
 

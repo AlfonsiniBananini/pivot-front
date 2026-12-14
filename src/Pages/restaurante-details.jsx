@@ -18,9 +18,9 @@ function getRestaurantRatingInfo(restaurante, reviews) {
     }
 
     return {
-        stars: 5,
+        stars: 0,
         score: null,
-        label: cuisineLabel,
+        label: `Aún sin reseñas · ${cuisineLabel}`,
     };
 }
 

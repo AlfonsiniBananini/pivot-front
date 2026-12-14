@@ -390,7 +390,7 @@
     font: inherit;
     font-size: 14px;
     line-height: 1.5;
-    resize: vertical;
+    resize: none;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -404,9 +404,67 @@
     box-shadow: 0 0 0 3px rgba(184, 176, 232, 0.18);
 }
 
+.detail-review-input:disabled,
+.detail-star-btn:disabled,
+.detail-review-actions .detail-primary-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.detail-review-notice {
+    margin: 14px 0 0;
+    color: var(--detail-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.detail-review-own-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detail-review-login-link {
+    color: var(--detail-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .detail-review-actions {
     display: flex;
     align-items: center;
+    gap: 10px;
+}
+
+.detail-review-edit-btn,
+.detail-review-cancel-btn {
+    padding: 9px 14px;
+    border: 1px solid var(--detail-border);
+    border-radius: 9px;
+    background: var(--detail-surface-subtle);
+    color: var(--detail-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.detail-review-edit-btn {
+    flex-shrink: 0;
+}
+
+.detail-review-edit-btn:hover,
+.detail-review-cancel-btn:hover {
+    border-color: var(--detail-accent);
+}
+
+.detail-review-edit-btn:focus-visible,
+.detail-review-cancel-btn:focus-visible {
+    outline: 2px solid var(--detail-accent);
+    outline-offset: 3px;
 }
 
 .detail-primary-btn {
@@ -460,6 +518,23 @@
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 6px;
+}
+
+.detail-review-user {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-review-avatar {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border: 1px solid var(--detail-border);
+    border-radius: 50%;
+    background: var(--detail-surface-subtle);
+    object-fit: cover;
 }
 
 .detail-review-author {
