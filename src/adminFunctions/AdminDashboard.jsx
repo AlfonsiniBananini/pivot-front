@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import './AdminDashboard.css';
 import { apiUrl } from '../api';
 import { confirmToast, promptToast } from '../utils/toastDialogs';
+import { TbArrowLeft, TbCircleCheck, TbCircleX, TbCrown, TbMail, TbSparkles, TbUser } from 'react-icons/tb';
 
 function AdminDashboard() {
     const navigate = useNavigate();
@@ -16,7 +17,7 @@ function AdminDashboard() {
         if (usuarioGuardado) {
             const user = JSON.parse(usuarioGuardado);
 
-            // FILTRO DE SEGURIDAD MÁXIMO 👑
+            // Filtro de acceso para administradores.
             if (user.rol !== 'admin') {
                 toast.error('Acceso denegado. Área exclusiva para Administradores.');
                 navigate('/');
@@ -96,15 +97,15 @@ function AdminDashboard() {
         <div className="admin-container">
             <div className="admin-header">
                 <Link to="/" className="btn-regresar-fav" style={{ textDecoration: 'none', color: '#555', fontWeight: 'bold' }}>
-                    ⬅ Regresar
+                    <TbArrowLeft aria-hidden="true" /> Regresar
                 </Link>
-                <h1 className="admin-title">👑 Panel de Aprobación</h1>
+                <h1 className="admin-title"><TbCrown aria-hidden="true" /> Panel de Aprobación</h1>
                 <p style={{ color: '#666' }}>Revisa las solicitudes de los proveedores antes de que aparezcan en PIVOT.</p>
             </div>
 
             {pendientes.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '50px', backgroundColor: '#f8fafc', borderRadius: '12px' }}>
-                    <h2 style={{ color: '#94a3b8' }}>Todo limpio por aquí ✨</h2>
+                    <h2 style={{ color: '#94a3b8' }}><TbSparkles aria-hidden="true" /> Todo limpio por aquí</h2>
                     <p style={{ color: '#64748b' }}>No hay solicitudes pendientes de revisión.</p>
                 </div>
             ) : (
@@ -121,8 +122,8 @@ function AdminDashboard() {
                                 </p>
 
                                 <div className="pending-provider">
-                                    <strong>👤 Subido por:</strong> {negocio.subido_por} <br />
-                                    <strong>📧 Correo:</strong> {negocio.correo_proveedor}
+                                    <strong><TbUser aria-hidden="true" /> Subido por:</strong> {negocio.subido_por} <br />
+                                    <strong><TbMail aria-hidden="true" /> Correo:</strong> {negocio.correo_proveedor}
                                 </div>
                             </div>
 
@@ -132,14 +133,18 @@ function AdminDashboard() {
                                     disabled={procesandoId !== null}
                                     onClick={() => procesarNegocio(negocio.id_negocio, 'rechazado')}
                                 >
-                                    {procesandoId === negocio.id_negocio ? 'Procesando...' : '❌ Rechazar'}
+                                    {procesandoId === negocio.id_negocio
+                                        ? 'Procesando...'
+                                        : <><TbCircleX aria-hidden="true" /> Rechazar</>}
                                 </button>
                                 <button
                                     className="btn-approve"
                                     disabled={procesandoId !== null}
                                     onClick={() => procesarNegocio(negocio.id_negocio, 'aprobado')}
                                 >
-                                    {procesandoId === negocio.id_negocio ? 'Procesando...' : '✅ Aprobar'}
+                                    {procesandoId === negocio.id_negocio
+                                        ? 'Procesando...'
+                                        : <><TbCircleCheck aria-hidden="true" /> Aprobar</>}
                                 </button>
                             </div>
                         </div>

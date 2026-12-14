@@ -8,6 +8,7 @@ import { apiUrl } from '../api';
 import Amenidades from './Amenidades';
 import DetailImage from './DetailImage';
 import BusinessReviews from './BusinessReviews';
+import { TbArrowUpRight } from 'react-icons/tb';
 
 const MAPBOX_TOKEN =
     import.meta.env.VITE_MAPBOX_TOKEN ||
@@ -765,7 +766,7 @@ function BusinessDetailLayout({
                                         className="detail-secondary-btn"
                                     >
                                         <span>Google Maps</span>
-                                        <span aria-hidden="true">↗</span>
+                                        <TbArrowUpRight aria-hidden="true" />
                                     </a>
                                 </div>
                             </>

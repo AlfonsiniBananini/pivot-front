@@ -4,6 +4,7 @@ import './hotel.css';
 import { Link } from 'react-router-dom';
 import { apiUrl } from '../api';
 import ImagenNegocio from './ImagenNegocio';
+import { TbHeart, TbLoader2 } from 'react-icons/tb';
 
 function Hotel() {
     const [hoteles, setHoteles] = useState([]);
@@ -74,7 +75,7 @@ function Hotel() {
         });
     };
 
-    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando hoteles de Xicotepec... ☕</h2>;
+    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}><TbLoader2 aria-hidden="true" /> Cargando hoteles de Xicotepec...</h2>;
 
     return (
         <section className="branches-section">
@@ -90,8 +91,10 @@ function Hotel() {
                                     <button 
                                         className="btn-favorito"
                                         onClick={() => toggleFavorito(hotel.id)}
+                                        aria-label={misFavoritos.includes(hotel.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+                                        aria-pressed={misFavoritos.includes(hotel.id)}
                                     >
-                                        {misFavoritos.includes(hotel.id) ? '❤️' : '🤍'}
+                                        <TbHeart size={19} aria-hidden="true" fill={misFavoritos.includes(hotel.id) ? 'currentColor' : 'none'} />
                                     </button>
                                 </div>
                                 

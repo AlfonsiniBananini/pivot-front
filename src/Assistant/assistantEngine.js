@@ -15,7 +15,7 @@ const TIMEOUT_MS = 40000;
 
 const MENSAJE_OFFLINE =
     'No pude conectar con el servidor de PIVOT. No voy a inventar lugares: ' +
-    'revisa que el backend esté encendido e inténtalo de nuevo 🐾.';
+    'revisa que el backend esté encendido e inténtalo de nuevo.';
 
 const respuestaBase = (contenido) => ({
     expresion: 'instrucciones',
@@ -61,7 +61,7 @@ export async function responder(texto, historial = []) {
     if (!contenido) {
         return respuestaBase({
             expresion: 'dudas',
-            texto: 'Escribe una pregunta para poder ayudarte 🐾.',
+            texto: 'Escribe una pregunta para poder ayudarte.',
         });
     }
 
@@ -113,7 +113,7 @@ export async function responder(texto, historial = []) {
         return respuestaBase({
             expresion: 'dudas',
             texto: error?.name === 'AbortError'
-                ? 'La consulta tardó demasiado y la cancelé. Inténtalo de nuevo en un momento 🐾.'
+                ? 'La consulta tardó demasiado y la cancelé. Inténtalo de nuevo en un momento.'
                 : MENSAJE_OFFLINE,
         });
     } finally {

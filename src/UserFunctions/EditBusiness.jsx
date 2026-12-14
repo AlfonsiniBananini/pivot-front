@@ -5,6 +5,7 @@ import './addBusiness.css';
 import './EditBusiness.css'; 
 import { apiUrl } from '../api';
 import LocationPicker from './LocationPicker';
+import { TbAlertTriangle, TbArrowLeft, TbDeviceFloppy, TbEdit, TbPhoto } from 'react-icons/tb';
 
 function EditBusiness() {
     const { id } = useParams();
@@ -152,12 +153,12 @@ function EditBusiness() {
     return (
         <div className="add-business-container">
             <div className="edit-business-header">
-                <Link to="/misNegocios" className="btn-regresar-fav" style={{ textDecoration: 'none', color: '#555', fontWeight: 'bold' }}>⬅ Regresar</Link>
-                <h1 className="edit-business-title">✏️ Editar Negocio</h1>
+                <Link to="/misNegocios" className="btn-regresar-fav" style={{ textDecoration: 'none', color: '#555', fontWeight: 'bold' }}><TbArrowLeft aria-hidden="true" /> Regresar</Link>
+                <h1 className="edit-business-title"><TbEdit aria-hidden="true" /> Editar Negocio</h1>
             </div>
             
             <div className="edit-alert-warning">
-                <strong>⚠️ Cuidado:</strong> Al guardar los cambios, el negocio volverá a estado &quot;Pendiente&quot; para ser revisado por un administrador.
+                <strong><TbAlertTriangle aria-hidden="true" /> Cuidado:</strong> Al guardar los cambios, el negocio volverá a estado &quot;Pendiente&quot; para ser revisado por un administrador.
             </div>
 
             <form className="business-form-card" onSubmit={manejarEnvio}>
@@ -354,12 +355,12 @@ function EditBusiness() {
                     <div className="form-group">
                         <label>Vista Previa</label>
                         <div className="image-preview-box">
-                            {imagen ? <img src={imagen} alt="Vista" /> : <span>Pega la URL 📸</span>}
+                            {imagen ? <img src={imagen} alt="Vista" /> : <span>Pega la URL <TbPhoto aria-hidden="true" /></span>}
                         </div>
                     </div>
                 </div>
 
-                <button type="submit" className="btn-submit-business">Guardar Cambios 💾</button>
+                <button type="submit" className="btn-submit-business">Guardar Cambios <TbDeviceFloppy aria-hidden="true" /></button>
             </form>
         </div>
     );

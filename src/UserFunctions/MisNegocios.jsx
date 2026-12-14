@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import './MisNegocios.css';
 import { apiUrl } from '../api';
 import { confirmToast } from '../utils/toastDialogs';
+import { TbAlertTriangle, TbArrowLeft, TbBuilding, TbCircleCheck, TbCircleX, TbClock, TbEdit, TbTrash, TbUser, TbWorld } from 'react-icons/tb';
 
 function MisNegocios() {
     const navigate = useNavigate();
@@ -76,9 +77,9 @@ function MisNegocios() {
     };
 
     const renderizarEstado = (estado) => {
-        if (estado === 'aprobado') return <span className="status-badge status-aprobado">🟢 Aprobado</span>;
-        if (estado === 'pendiente') return <span className="status-badge status-pendiente">🟡 En Revisión</span>;
-        if (estado === 'rechazado') return <span className="status-badge status-rechazado">🔴 Rechazado</span>;
+        if (estado === 'aprobado') return <span className="status-badge status-aprobado"><TbCircleCheck aria-hidden="true" /> Aprobado</span>;
+        if (estado === 'pendiente') return <span className="status-badge status-pendiente"><TbClock aria-hidden="true" /> En Revisión</span>;
+        if (estado === 'rechazado') return <span className="status-badge status-rechazado"><TbCircleX aria-hidden="true" /> Rechazado</span>;
         return null;
     };
 
@@ -86,14 +87,16 @@ function MisNegocios() {
 
     // Título dinámico
     const esAdmin = usuario.rol === 'admin';
-    const tituloPantalla = esAdmin ? "🌍 Gestión Global de Negocios" : "🏢 Mis Negocios";
-
     return (
         <div className="mis-negocios-container">
             <div className="mis-negocios-header">
                 <div>
-                    <Link to="/" className="btn-back-nav">⬅ Regresar</Link>
-                    <h1 className="mis-negocios-title" style={esAdmin ? { color: '#b45309' } : {}}>{tituloPantalla}</h1>
+                    <Link to="/" className="btn-back-nav"><TbArrowLeft aria-hidden="true" /> Regresar</Link>
+                    <h1 className="mis-negocios-title" style={esAdmin ? { color: '#b45309' } : {}}>
+                        {esAdmin
+                            ? <><TbWorld aria-hidden="true" /> Gestión Global de Negocios</>
+                            : <><TbBuilding aria-hidden="true" /> Mis Negocios</>}
+                    </h1>
                     {esAdmin && <p style={{ color: '#666', marginTop: '5px' }}>Modo Administrador: Tienes control total sobre todos los lugares.</p>}
                 </div>
                 {!esAdmin && (
@@ -118,13 +121,14 @@ function MisNegocios() {
                                     
                                     <div className="action-buttons">
                                         <Link to={`/editBusiness/${negocio.id_negocio}`} className="btn-edit-business">
-                                            ✏️ Editar
+                                            <TbEdit aria-hidden="true" /> Editar
                                         </Link>
                                         <button 
                                             className="btn-delete-business" 
                                             onClick={() => eliminarNegocio(negocio.id_negocio, negocio.nombre_negocio)}
+                                            aria-label={`Eliminar ${negocio.nombre_negocio}`}
                                         >
-                                            🗑️
+                                            <TbTrash aria-hidden="true" />
                                         </button>
                                     </div>
                                 </div>
@@ -137,7 +141,7 @@ function MisNegocios() {
 
                                 {esAdmin && (
                                     <div style={{ backgroundColor: '#e0f2fe', color: '#0369a1', padding: '5px 10px', borderRadius: '4px', fontSize: '12px', fontWeight: 'bold', marginBottom: '10px', display: 'inline-block' }}>
-                                        👤 Subido por: {negocio.dueno}
+                                        <TbUser aria-hidden="true" /> Subido por: {negocio.dueno}
                                     </div>
                                 )}
 
@@ -147,7 +151,7 @@ function MisNegocios() {
                                 
                                 {negocio.estado === 'rechazado' && negocio.razon_rechazo && (
                                     <div className="rejection-reason">
-                                        <strong>⚠️ Motivo del rechazo:</strong>
+                                        <strong><TbAlertTriangle aria-hidden="true" /> Motivo del rechazo:</strong>
                                         {negocio.razon_rechazo}
                                     </div>
                                 )}

@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import './menuUser.css';
 import { apiUrl } from '../api';
+import { TbArrowLeft, TbEye, TbEyeOff } from 'react-icons/tb';
 
 function MenuUser() {
     const [nombre, setNombre] = useState('');
@@ -90,7 +91,7 @@ function MenuUser() {
         <div className="profile-container">
             <div className="profile-header">
                 <Link to="/" className="btn-regresar-fav">
-                    ⬅ Regresar
+                    <TbArrowLeft aria-hidden="true" /> Regresar
                 </Link>
                 <h1 className="profile-title">Mi Perfil</h1>
             </div>
@@ -121,8 +122,11 @@ function MenuUser() {
                                     className="btn-toggle-visibility" 
                                     onClick={() => setMostrarCorreo(!mostrarCorreo)}
                                     title={mostrarCorreo ? "Ocultar correo" : "Mostrar correo"}
+                                    aria-label={mostrarCorreo ? "Ocultar correo" : "Mostrar correo"}
                                 >
-                                    {mostrarCorreo ? '✨' : '🐸'}
+                                    {mostrarCorreo
+                                        ? <TbEyeOff aria-hidden="true" />
+                                        : <TbEye aria-hidden="true" />}
                                 </button>
                             </div>
                         </div>

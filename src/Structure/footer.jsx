@@ -1,4 +1,5 @@
 import './footer.css'; 
+import { TbMail, TbMapPin, TbPhone } from 'react-icons/tb';
 
 const Footer = () => {
     // Obtencion de año actual, para el copyright
@@ -31,9 +32,9 @@ const Footer = () => {
                 {/* Columna 3: Contacto o Soporte */}
                 <div className="footer-section contact">
                     <h3>Contacto</h3>
-                    <p>📧 soporte@pivot.com</p>
-                    <p>📞 +52 555 123 4567</p>
-                    <p>📍 Ciudad de México, México</p>
+                    <p><TbMail aria-hidden="true" /> soporte@pivot.com</p>
+                    <p><TbPhone aria-hidden="true" /> +52 555 123 4567</p>
+                    <p><TbMapPin aria-hidden="true" /> Ciudad de México, México</p>
                 </div>
 
             </div>

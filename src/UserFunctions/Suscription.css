@@ -109,6 +109,11 @@
     gap: 10px;
 }
 
+.plan-features li svg {
+    flex: 0 0 auto;
+    margin-top: 2px;
+}
+
 .plan-features strong {
     color: #FFFFFF;
 }

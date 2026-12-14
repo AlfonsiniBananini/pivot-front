@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import './forms.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiUrl } from '../api';
+import { TbArrowLeft } from 'react-icons/tb';
 
 function Login() {
     const [correo, setCorreo] = useState('');
@@ -48,7 +49,7 @@ function Login() {
     return (
         <div className="auth-container">
             <Link to="/" className="back-button">
-                ⬅ Regresar
+                <TbArrowLeft aria-hidden="true" /> Regresar
             </Link>
             
             <div className="auth-card">
