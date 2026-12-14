@@ -72,6 +72,9 @@
 }
 
 .settings-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 16px;
     color: #8E8B99;
     font-weight: bold;

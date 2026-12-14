@@ -14,9 +14,9 @@ function getSitioRatingInfo(sitio, reviews) {
     }
 
     return {
-        stars: 5,
+        stars: 0,
         score: null,
-        label: difficultyLabel,
+        label: `Aún sin reseñas · ${difficultyLabel}`,
     };
 }
 

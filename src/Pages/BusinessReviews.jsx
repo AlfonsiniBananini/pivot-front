@@ -1,18 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { apiUrl } from '../api';
 
 const MAX_COMMENT_LENGTH = 400;
-
-function readStoredReviews(storageKey) {
-    try {
-        const raw = localStorage.getItem(storageKey);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-}
+const DEFAULT_PROFILE_IMAGE = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
 
 function readCurrentUser() {
     try {
@@ -23,15 +15,24 @@ function readCurrentUser() {
     }
 }
 
-function formatReviewDate(isoString) {
-    try {
-        return new Date(isoString).toLocaleDateString('es-MX', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-        });
-    } catch {
-        return '';
+function formatReviewDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+
+    return date.toLocaleDateString('es-MX', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+    });
+}
+
+function getProfileImage(photo) {
+    return photo && photo !== 'default.jpg' ? photo : DEFAULT_PROFILE_IMAGE;
+}
+
+function handleProfileImageError(event) {
+    if (event.currentTarget.src !== DEFAULT_PROFILE_IMAGE) {
+        event.currentTarget.src = DEFAULT_PROFILE_IMAGE;
     }
 }
 
@@ -56,19 +57,58 @@ function StarIcon({ filled }) {
 
 // eslint-disable-next-line react/prop-types
 function BusinessReviews({ businessId, onReviewsChange }) {
-    const storageKey = `pivot_reviews_${businessId}`;
-    const [reviews, setReviews] = useState(() => readStoredReviews(storageKey));
+    const [reviews, setReviews] = useState([]);
     const [rating, setRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
     const [comment, setComment] = useState('');
+    const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
+    const [submitting, setSubmitting] = useState(false);
+    const [myReview, setMyReview] = useState(null);
+    const [isEditing, setIsEditing] = useState(false);
+    const [user] = useState(readCurrentUser);
 
     useEffect(() => {
-        const stored = readStoredReviews(storageKey);
-        setReviews(stored);
+        const controller = new AbortController();
+        setLoading(true);
+        setLoadError('');
+        setReviews([]);
+        setMyReview(null);
+        setIsEditing(false);
         setRating(0);
-        setHoverRating(0);
         setComment('');
-    }, [storageKey]);
+        const userQuery = user?.id_usuario
+            ? `?userId=${encodeURIComponent(user.id_usuario)}`
+            : '';
+
+        fetch(apiUrl(`businesses/${encodeURIComponent(businessId)}/reviews${userQuery}`), {
+            signal: controller.signal,
+        })
+            .then(async (response) => {
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'No se pudieron cargar las reseñas.');
+                }
+                setReviews(Array.isArray(result.data) ? result.data : []);
+                const ownReview = result.myReview || null;
+                setMyReview(ownReview);
+                if (ownReview) {
+                    setRating(Number(ownReview.rating) || 0);
+                    setComment(ownReview.comment || '');
+                }
+            })
+            .catch((error) => {
+                if (error.name !== 'AbortError') {
+                    console.error('Error al cargar reseñas:', error);
+                    setLoadError(error.message || 'No se pudieron cargar las reseñas.');
+                }
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setLoading(false);
+            });
+
+        return () => controller.abort();
+    }, [businessId, user?.id_usuario]);
 
     useEffect(() => {
         onReviewsChange?.(reviews);
@@ -76,8 +116,13 @@ function BusinessReviews({ businessId, onReviewsChange }) {
 
     const activeRating = hoverRating || rating;
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
+
+        if (!user?.id_usuario) {
+            toast.error('Inicia sesión para publicar una reseña.');
+            return;
+        }
 
         if (rating === 0) {
             toast.error('Selecciona una calificación de 1 a 5 estrellas.');
@@ -90,87 +135,157 @@ function BusinessReviews({ businessId, onReviewsChange }) {
             return;
         }
 
-        const user = readCurrentUser();
-        const authorName = user?.nombre_completo?.trim() || 'Turista PIVOT';
-
-        const newReview = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            author: authorName,
-            rating,
-            comment: cleanComment,
-            createdAt: new Date().toISOString(),
-        };
-
-        const updated = [newReview, ...reviews];
-        setReviews(updated);
-
+        setSubmitting(true);
         try {
-            localStorage.setItem(storageKey, JSON.stringify(updated));
-        } catch {
-            // Si el almacenamiento local falla, mantenemos el estado en memoria.
-        }
+            const reviewPath = `businesses/${encodeURIComponent(businessId)}/reviews`;
+            const response = await fetch(
+                apiUrl(isEditing ? `${reviewPath}/${encodeURIComponent(myReview.id)}` : reviewPath),
+                {
+                    method: isEditing ? 'PUT' : 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id_usuario: user.id_usuario,
+                        calificacion: rating,
+                        comentario: cleanComment,
+                    }),
+                }
+            );
+            const result = await response.json();
+            if (!response.ok || !result.success || !result.data) {
+                throw new Error(result.error || 'No se pudo publicar la reseña.');
+            }
 
-        setRating(0);
+            setReviews((previous) => isEditing
+                ? previous.map((review) => (
+                    String(review.id) === String(result.data.id) ? result.data : review
+                ))
+                : [result.data, ...previous]);
+            setMyReview(result.data);
+            setIsEditing(false);
+            setHoverRating(0);
+            toast.success(isEditing
+                ? 'Tu reseña se actualizó correctamente.'
+                : '¡Gracias! Tu reseña ha sido publicada.');
+        } catch (error) {
+            console.error('Error al publicar reseña:', error);
+            toast.error(error.message || (isEditing
+                ? 'No se pudo actualizar la reseña.'
+                : 'No se pudo publicar la reseña.'));
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const handleCancelEdit = () => {
+        setRating(Number(myReview?.rating) || 0);
+        setComment(myReview?.comment || '');
         setHoverRating(0);
-        setComment('');
-        toast.success('¡Gracias! Tu reseña ha sido publicada.');
+        setIsEditing(false);
     };
 
     return (
-        <section className="detail-card detail-reviews-card" aria-label="Comparte tu experiencia">
+        <section className="detail-card detail-reviews-card" aria-label="Reseñas">
             <h2 className="detail-card-title">Comparte tu experiencia</h2>
 
-            <form className="detail-review-form" onSubmit={handleSubmit}>
-                <div className="detail-rating-field">
-                    <span className="detail-rating-label">Tu calificación</span>
-                    <div
-                        className="detail-rating-stars"
-                        role="group"
-                        aria-label="Seleccionar calificación"
-                        onMouseLeave={() => setHoverRating(0)}
-                    >
-                        {[1, 2, 3, 4, 5].map((value) => {
-                            const isActive = value <= activeRating;
-                            return (
-                                <button
-                                    key={value}
-                                    type="button"
-                                    className={`detail-star-btn${isActive ? ' is-active' : ''}`}
-                                    aria-label={`Calificar con ${value} ${value === 1 ? 'estrella' : 'estrellas'}`}
-                                    aria-pressed={rating === value}
-                                    onMouseEnter={() => setHoverRating(value)}
-                                    onClick={() => setRating(value)}
-                                >
-                                    <StarIcon filled={isActive} />
-                                </button>
-                            );
-                        })}
+            {user?.id_usuario ? (
+                myReview && !isEditing ? (
+                    <div className="detail-review-notice detail-review-own-notice">
+                        <span>Ya publicaste una reseña para este lugar.</span>
+                        <button
+                            type="button"
+                            className="detail-review-edit-btn"
+                            onClick={() => setIsEditing(true)}
+                        >
+                            Editar reseña
+                        </button>
                     </div>
-                </div>
+                ) : (
+                    <form className="detail-review-form" onSubmit={handleSubmit}>
+                        <div className="detail-rating-field">
+                            <span className="detail-rating-label">Tu calificación</span>
+                            <div
+                                className="detail-rating-stars"
+                                role="group"
+                                aria-label="Seleccionar calificación"
+                                onMouseLeave={() => setHoverRating(0)}
+                            >
+                                {[1, 2, 3, 4, 5].map((value) => {
+                                    const isActive = value <= activeRating;
+                                    return (
+                                        <button
+                                            key={value}
+                                            type="button"
+                                            className={`detail-star-btn${isActive ? ' is-active' : ''}`}
+                                            aria-label={`Calificar con ${value} ${value === 1 ? 'estrella' : 'estrellas'}`}
+                                            aria-pressed={rating === value}
+                                            disabled={submitting}
+                                            onMouseEnter={() => setHoverRating(value)}
+                                            onClick={() => setRating(value)}
+                                        >
+                                            <StarIcon filled={isActive} />
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
 
-                <textarea
-                    className="detail-review-input"
-                    rows={2}
-                    maxLength={MAX_COMMENT_LENGTH}
-                    value={comment}
-                    onChange={(event) => setComment(event.target.value)}
-                    placeholder="Escribe un comentario..."
-                    aria-label="Escribe un comentario"
-                />
+                        <textarea
+                            className="detail-review-input"
+                            rows={2}
+                            maxLength={MAX_COMMENT_LENGTH}
+                            value={comment}
+                            onChange={(event) => setComment(event.target.value)}
+                            placeholder="Escribe un comentario..."
+                            aria-label="Escribe un comentario"
+                            required
+                            disabled={submitting}
+                        />
 
-                <div className="detail-review-actions">
-                    <button type="submit" className="detail-primary-btn">
-                        Publicar reseña
-                    </button>
-                </div>
-            </form>
+                        <div className="detail-review-actions">
+                            <button type="submit" className="detail-primary-btn" disabled={submitting}>
+                                {submitting
+                                    ? (isEditing ? 'Guardando...' : 'Publicando...')
+                                    : (isEditing ? 'Guardar cambios' : 'Publicar reseña')}
+                            </button>
+                            {isEditing && (
+                                <button
+                                    type="button"
+                                    className="detail-review-cancel-btn"
+                                    onClick={handleCancelEdit}
+                                    disabled={submitting}
+                                >
+                                    Cancelar
+                                </button>
+                            )}
+                        </div>
+                    </form>
+                )
+            ) : (
+                <p className="detail-review-notice">
+                    <Link to="/login" className="detail-review-login-link">Inicia sesión</Link>
+                    {' '}para compartir tu experiencia.
+                </p>
+            )}
 
-            {reviews.length > 0 && (
+            {loading ? (
+                <p className="detail-review-notice" role="status">Cargando reseñas...</p>
+            ) : loadError ? (
+                <p className="detail-review-notice" role="alert">{loadError}</p>
+            ) : reviews.length > 0 ? (
                 <div className="detail-reviews-list">
                     {reviews.map((review) => (
                         <article className="detail-review-item" key={review.id}>
                             <div className="detail-review-item-header">
-                                <span className="detail-review-author">{review.author}</span>
+                                <div className="detail-review-user">
+                                    <img
+                                        className="detail-review-avatar"
+                                        src={getProfileImage(review.authorPhoto)}
+                                        alt=""
+                                        aria-hidden="true"
+                                        onError={handleProfileImageError}
+                                    />
+                                    <span className="detail-review-author">{review.author}</span>
+                                </div>
                                 <span className="detail-review-meta">
                                     <span className="detail-review-item-stars" aria-label={`${review.rating} de 5 estrellas`}>
                                         {[1, 2, 3, 4, 5].map((star) => (
@@ -186,6 +301,8 @@ function BusinessReviews({ businessId, onReviewsChange }) {
                         </article>
                     ))}
                 </div>
+            ) : (
+                <p className="detail-review-notice">Todavía no hay reseñas para este lugar.</p>
             )}
         </section>
     );

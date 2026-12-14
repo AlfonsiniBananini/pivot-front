@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import './configuration.css';
 import { apiUrl } from '../api';
 import { confirmToast } from '../utils/toastDialogs';
+import { TbArrowLeft, TbBell, TbCircleCheck, TbCrown, TbLock, TbMoon, TbRocket, TbWorld } from 'react-icons/tb';
 
 function Configuration() {
     const [usuario, setUsuario] = useState(null);
@@ -46,7 +47,7 @@ function Configuration() {
                 localStorage.setItem('usuarioPivot', JSON.stringify(usuarioActualizado));
                 setUsuario(usuarioActualizado);
                 
-                toast.success('¡Felicidades! Ahora eres Proveedor en PIVOT. 🎉');
+                toast.success('¡Felicidades! Ahora eres Proveedor en PIVOT.');
                 setTimeout(() => window.location.reload(), 1200);
             } else {
                 toast.error(data.error || 'No se pudo actualizar tu cuenta.');
@@ -62,7 +63,7 @@ function Configuration() {
         <div className="settings-container">
             <div className="settings-header">
                 <Link to="/" className="btn-regresar-fav" style={{ color: '#555', textDecoration: 'none', fontWeight: 'bold' }}>
-                    ⬅ Regresar
+                    <TbArrowLeft aria-hidden="true" /> Regresar
                 </Link>
                 <h1 className="settings-title">Ajustes Generales</h1>
             </div>
@@ -71,18 +72,18 @@ function Configuration() {
                 <h3>Preferencias de la App</h3>
                 <ul className="settings-list">
                     <li className="settings-item">
-                        <span className="settings-label">🔔 Notificaciones (Push)</span>
+                        <span className="settings-label"><TbBell aria-hidden="true" /> Notificaciones (Push)</span>
                         <input type="checkbox" defaultChecked />
                     </li>
                     <li className="settings-item">
-                        <span className="settings-label">🌍 Idioma preferido</span>
+                        <span className="settings-label"><TbWorld aria-hidden="true" /> Idioma preferido</span>
                         <select style={{ padding: '6px', borderRadius: '5px', border: '1px solid #ccc' }}>
                             <option>Español (MX)</option>
                             <option>Inglés (US)</option>
                         </select>
                     </li>
                     <li className="settings-item">
-                        <span className="settings-label">🌙 Modo Oscuro</span>
+                        <span className="settings-label"><TbMoon aria-hidden="true" /> Modo Oscuro</span>
                         <label className="theme-toggle">
                             <input
                                 type="checkbox"
@@ -103,7 +104,7 @@ function Configuration() {
                 {!usuario ? (
                     /* SI NO HAY USUARIO LOGUEADO: Banner de invitación a desbloquear funciones */
                     <div className="provider-banner provider-locked-banner">
-                        <h2>🔒 Desbloquea más opciones</h2>
+                        <h2><TbLock aria-hidden="true" /> Desbloquea más opciones</h2>
                         <p>
                             Inicia sesión o regístrate para guardar tus lugares favoritos, 
                             dejar reseñas y, si tienes un negocio, ¡convertirte en Proveedor para publicarlo gratis!
@@ -121,7 +122,7 @@ function Configuration() {
                     <>
                         {usuario.rol === 'admin' && (
                             <div className="provider-active-banner provider-admin-banner">
-                                <div className="provider-active-icon">👑</div>
+                                <div className="provider-active-icon"><TbCrown aria-hidden="true" /></div>
                                 <div className="provider-active-text">
                                     <h4>Eres el Administrador del Sistema</h4>
                                     <p>Tienes control total sobre la plataforma, los usuarios y los negocios.</p>
@@ -131,7 +132,7 @@ function Configuration() {
 
                         {usuario.rol === 'proveedor' && (
                             <div className="provider-active-banner">
-                                <div className="provider-active-icon">✅</div>
+                                <div className="provider-active-icon"><TbCircleCheck aria-hidden="true" /></div>
                                 <div className="provider-active-text">
                                     <h4>Tu cuenta es de Proveedor</h4>
                                     <p>Ya tienes acceso a las herramientas para administrar tus negocios. Búscalas en tu menú principal.</p>
@@ -141,7 +142,7 @@ function Configuration() {
 
                         {usuario.rol === 'turista' && (
                             <div className="provider-banner">
-                                <h2>🚀 ¡Haz crecer tu negocio con PIVOT!</h2>
+                                <h2><TbRocket aria-hidden="true" /> ¡Haz crecer tu negocio con PIVOT!</h2>
                                 <p>
                                     ¿Eres dueño de un hotel, restaurante o sitio turístico en Xicotepec? 
                                     Convierte tu cuenta a <strong>Proveedor</strong> totalmente gratis y empieza a 

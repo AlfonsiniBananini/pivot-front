@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import './favorites.css';
 import { apiUrl } from '../api';
 import { confirmToast } from '../utils/toastDialogs';
+import { TbArrowLeft, TbHeart, TbLoader2, TbTrash } from 'react-icons/tb';
 
 function Favorites() {
     const [misFavoritos, setMisFavoritos] = useState([]);
@@ -65,10 +66,10 @@ function Favorites() {
             
             <div className="favorites-header">
                 <Link to="/" className="btn-regresar-fav">
-                    ⬅ Regresar
+                    <TbArrowLeft aria-hidden="true" /> Regresar
                 </Link>
                 <h2 className="favorites-title">
-                    Mis Lugares Favoritos ❤️
+                    <TbHeart aria-hidden="true" /> Mis Lugares Favoritos
                 </h2>
             </div>
 
@@ -80,10 +81,10 @@ function Favorites() {
                     </Link>
                 </div>
             ) : cargando ? (
-                <h3 style={{ textAlign: 'center', color: '#555' }}>Cargando tus lugares mágicos... ⏳</h3>
+                <h3 style={{ textAlign: 'center', color: '#555' }}><TbLoader2 aria-hidden="true" /> Cargando tus lugares guardados...</h3>
             ) : misFavoritos.length === 0 ? (
                 <div className="favorites-message-box">
-                    <h3>Aún no tienes favoritos bro 💔</h3>
+                    <h3><TbHeart aria-hidden="true" /> Aún no tienes favoritos</h3>
                     <p>Explora los hoteles y restaurantes para empezar a guardar.</p>
                 </div>
             ) : (
@@ -112,8 +113,9 @@ function Favorites() {
                                         onClick={() => quitarFavorito(lugar.id)}
                                         className="btn-delete"
                                         title="Quitar de favoritos"
+                                        aria-label={`Quitar ${lugar.nombre} de favoritos`}
                                     >
-                                        🗑️
+                                        <TbTrash aria-hidden="true" />
                                     </button>
                                 </div>
                             </div>

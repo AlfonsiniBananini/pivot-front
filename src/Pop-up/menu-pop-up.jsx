@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './menu-pop-up.css';
+import { TbBuildingStore, TbMenu2, TbShieldCheck, TbX } from 'react-icons/tb';
 
 function MenuPop() {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -30,16 +31,16 @@ function MenuPop() {
 
     return (
         <div className="menu-container">
-            <button className="menu-btn" onClick={() => setIsExpanded(true)}>
-                ☰
+            <button className="menu-btn" aria-label="Abrir menú" aria-expanded={isExpanded} onClick={() => setIsExpanded(true)}>
+                <TbMenu2 aria-hidden="true" />
             </button>
 
             {isExpanded && (
                 <div className="modal-overlay" onClick={() => setIsExpanded(false)}>
                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                         
-                        <button className="close-btn" onClick={() => setIsExpanded(false)}>
-                            ✖
+                        <button className="close-btn" aria-label="Cerrar menú" onClick={() => setIsExpanded(false)}>
+                            <TbX aria-hidden="true" />
                         </button>
 
                         <h2 className="menu-title">Opciones</h2>
@@ -95,7 +96,7 @@ function MenuPop() {
                                                     onClick={() => setIsExpanded(false)}
                                                     className="menu-admin-link"
                                                 >
-                                                    👽👑 Panel de Pendientes
+                                                    <TbShieldCheck aria-hidden="true" /> Panel de Pendientes
                                                 </Link>
                                             </li>
                                             <li>
@@ -104,7 +105,7 @@ function MenuPop() {
                                                     onClick={() => setIsExpanded(false)}
                                                     className="menu-admin-link"
                                                 >
-                                                    👽👑 Gestión de Negocios
+                                                    <TbBuildingStore aria-hidden="true" /> Gestión de Negocios
                                                 </Link>
                                             </li>
                                         </>

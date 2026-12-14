@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './forms.css';
 import { apiUrl } from '../api';
+import { TbArrowLeft } from 'react-icons/tb';
 
 function Register() {
     // 1. Estados para guardar lo que el usuario escribe
@@ -82,7 +83,7 @@ function Register() {
         <div className="auth-container">
 
             <Link to="/" className="back-button">
-                ⬅ Regresar
+                <TbArrowLeft aria-hidden="true" /> Regresar
             </Link>
 
             <div className="auth-card">

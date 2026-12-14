@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import './hotel.css';
 import { apiUrl } from '../api';
 import ImagenNegocio from './ImagenNegocio';
+import { TbHeart, TbLoader2 } from 'react-icons/tb';
 
 function TouristSpot() {
     const [sitios, setSitios] = useState([]);
@@ -76,7 +77,7 @@ function TouristSpot() {
         });
     };
 
-    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}>Cargando maravillas... 🏞️</h2>;
+    if (cargando) return <h2 style={{ textAlign: 'center', padding: '50px' }}><TbLoader2 aria-hidden="true" /> Cargando maravillas...</h2>;
 
     return (
         <section className="branches-section">
@@ -93,8 +94,10 @@ function TouristSpot() {
                                     <button 
                                         className="btn-favorito"
                                         onClick={() => toggleFavorito(sitio.id)}
+                                        aria-label={misFavoritos.includes(sitio.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+                                        aria-pressed={misFavoritos.includes(sitio.id)}
                                     >
-                                        {misFavoritos.includes(sitio.id) ? '❤️' : '🤍'}
+                                        <TbHeart size={19} aria-hidden="true" fill={misFavoritos.includes(sitio.id) ? 'currentColor' : 'none'} />
                                     </button>
                                 </div>
                                 <div className="branch-info">

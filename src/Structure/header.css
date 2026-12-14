@@ -40,7 +40,7 @@
 
 .top-nav-col {
     display: flex;
-    transition: all 0.2s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.18s ease, visibility 0.22s ease;
 }
 
 .top-nav-col.col-left {
@@ -110,7 +110,7 @@
 }
 
 .search-bar-compact:hover {
-    border-color: #4A455C;
+    border-color: rgba(184, 176, 232, 0.42);
 }
 
 .compact-links {
@@ -132,17 +132,22 @@
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .search-btn-small:hover {
     background-color: rgba(157, 141, 241, 0.24);
 }
 
-.search-btn-small img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
+.search-bar-compact:hover .search-btn-small {
+    background-color: rgba(157, 141, 241, 0.24);
+    box-shadow: 0 0 18px rgba(157, 141, 241, 0.3);
+    transform: scale(1.04);
+}
+
+.search-btn-small svg {
+    width: 19px;
+    height: 19px;
 }
 
 .header.scrolled .search-bar-compact {
@@ -166,7 +171,7 @@
     margin: 0;
     padding-right: 10px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-    transition: all 0.2s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
     transform: scale(1);
     opacity: 1;
     position: relative;
@@ -180,7 +185,24 @@
     pointer-events: none;
 }
 
+.header.scrolled.compact-expanded .search-bar-compact {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    transform: scale(0.92);
+    pointer-events: none;
+}
+
+.header.scrolled.compact-expanded .search-bar-expanded {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
 .search-tab {
+    position: relative;
     background: transparent;
     border: 1px solid transparent;
     cursor: pointer;
@@ -191,17 +213,37 @@
     align-items: center;
     flex: 1 1 0px;
     height: 66px;
-    transition: all 0.2s ease;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .search-tab:hover {
-    background-color: rgba(58, 54, 74, 0.55);
+    background-color: rgba(184, 176, 232, 0.08);
+    border-color: rgba(184, 176, 232, 0.18);
+}
+
+.search-tab:hover .tab-text strong {
+    color: #FFFFFF;
+}
+
+.search-tab:hover .tab-text span {
+    color: #C7C4D4;
+}
+
+.search-tab:focus-visible,
+.search-action-btn:focus-visible,
+.search-bar-compact:focus-visible {
+    outline: 2px solid rgba(184, 176, 232, 0.75);
+    outline-offset: 3px;
 }
 
 .search-tab.active {
     background: rgba(157, 141, 241, 0.16);
     border-color: rgba(184, 176, 232, 0.35);
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.search-tab.active:hover {
+    background: rgba(157, 141, 241, 0.2);
 }
 
 .tab-text {
@@ -246,20 +288,20 @@
     align-items: center;
     border: none;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     margin-left: 5px;
     box-shadow: 0 4px 16px rgba(157, 141, 241, 0.35);
 }
 
 .search-action-btn:hover {
     background-color: rgba(157, 141, 241, 0.24);
-    transform: scale(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(157, 141, 241, 0.4);
 }
 
-.search-action-btn img {
+.search-action-btn svg {
     width: 22px;
     height: 22px;
-    object-fit: contain;
 }
 
 .user-menu {
@@ -412,13 +454,15 @@ span, button {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.search-input-wrap > img {
-    width: 20px;
-    height: 20px;
+.search-input-icon {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
     padding: 4px;
     border-radius: 50%;
     background-color: rgba(157, 141, 241, 0.12);
-    object-fit: contain;
+    color: #C7C4D4;
 }
 
 .search-input-wrap input {
@@ -461,6 +505,11 @@ span, button {
 .search-close-btn:hover {
     background-color: rgba(58, 54, 74, 0.85);
     border-color: #4A455C;
+}
+
+.search-close-btn svg {
+    width: 18px;
+    height: 18px;
 }
 
 .search-results-list {
@@ -744,7 +793,13 @@ span, button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .search-results-panel {
+    .search-results-panel,
+    .search-bar-compact,
+    .search-bar-expanded,
+    .search-tab,
+    .search-btn-small,
+    .search-action-btn {
         animation: none;
+        transition: none;
     }
 }

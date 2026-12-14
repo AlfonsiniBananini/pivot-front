@@ -5,6 +5,7 @@ import saludando from '../assets/pibble/saludando.png';
 import esperando from '../assets/pibble/esperando.png';
 import instrucciones from '../assets/pibble/instrucciones.png';
 import dudas from '../assets/pibble/dudas.png';
+import { TbPaw } from 'react-icons/tb';
 import './AssistantWidget.css';
 
 const EXPRESIONES = {
@@ -18,7 +19,7 @@ const SALUDO = {
     id: 'bienvenida',
     de: 'bot',
     expresion: 'saludando',
-    texto: '¡Hola! 👋 Soy Pibble, tu asistente de PIVOT. Pregúntame por hoteles, restaurantes o sitios turísticos de Xicotepec.',
+    texto: '¡Hola! Soy Pibble, tu asistente de PIVOT. Pregúntame por hoteles, restaurantes o sitios turísticos de Xicotepec.',
 };
 
 function AssistantWidget() {
@@ -174,7 +175,7 @@ function AssistantWidget() {
                                                 >
                                                     {card.imagen
                                                         ? <img src={card.imagen} alt="" loading="lazy" />
-                                                        : <span className="pibble-tarjeta-sin-foto" aria-hidden="true">🐾</span>}
+                                                        : <span className="pibble-tarjeta-sin-foto" aria-hidden="true"><TbPaw /></span>}
                                                     <span className="pibble-tarjeta-info">
                                                         <strong>{card.nombre}</strong>
                                                         <small>{card.detalle}</small>

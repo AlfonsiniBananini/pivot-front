@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import './addBusiness.css';
 import { apiUrl } from '../api';
 import LocationPicker from './LocationPicker';
+import { TbArrowLeft, TbPhoto, TbRocket } from 'react-icons/tb';
 
 function AddBusiness() {
     const navigate = useNavigate();
@@ -137,7 +138,7 @@ function AddBusiness() {
     return (
         <div className="add-business-container">
             <div className="add-business-header">
-                <Link to="/" className="btn-regresar-fav" style={{ textDecoration: 'none', color: '#555', fontWeight: 'bold' }}>⬅ Regresar</Link>
+                <Link to="/" className="btn-regresar-fav" style={{ textDecoration: 'none', color: '#555', fontWeight: 'bold' }}><TbArrowLeft aria-hidden="true" /> Regresar</Link>
                 <h1 className="add-business-title">Publicar Nuevo Negocio</h1>
             </div>
 
@@ -371,12 +372,12 @@ function AddBusiness() {
                     <div className="form-group">
                         <label>Vista Previa</label>
                         <div className="image-preview-box">
-                            {imagen ? <img src={imagen} alt="Vista previa" /> : <span>Pega la URL arriba 📸</span>}
+                            {imagen ? <img src={imagen} alt="Vista previa" /> : <span>Pega la URL arriba <TbPhoto aria-hidden="true" /></span>}
                         </div>
                     </div>
                 </div>
 
-                <button type="submit" className="btn-submit-business">Enviar a Revisión 🚀</button>
+                <button type="submit" className="btn-submit-business">Enviar a Revisión <TbRocket aria-hidden="true" /></button>
             </form>
         </div>
     );

@@ -4,11 +4,11 @@ import Fuse from 'fuse.js';
 import { useDebounce } from 'use-debounce';
 import './header.css';
 import MenuPop from '../Pop-up/menu-pop-up';
-import lupa from '../icons/lupa-icon-white.png';
 import icon from '../icons/pivot-png.png';
 import Clima from './Clima.jsx';
 import './Clima.css';
 import { apiUrl } from '../api';
+import { TbSearch, TbX } from 'react-icons/tb';
 
 const businessCategories = [
     { endpoint: 'businesses/hotels', category: 'Hotel', route: 'hotel' },
@@ -21,6 +21,7 @@ const Header = ({ changeView, currentView }) => {
     const navigate = useNavigate();
     const location = useLocation();
     const [isScrolled, setIsScrolled] = useState(false);
+    const [compactExpanded, setCompactExpanded] = useState(false);
     const [activeTab, setActiveTab] = useState(currentView || 'hoteles');
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
@@ -176,6 +177,7 @@ const Header = ({ changeView, currentView }) => {
         setActiveTab(viewName);
         changeView(viewName);
         setSearchOpen(false);
+        setCompactExpanded(false);
         navigate('/');
     };
 
@@ -183,6 +185,7 @@ const Header = ({ changeView, currentView }) => {
         setActiveTab('hoteles');
         changeView('hoteles');
         setSearchOpen(false);
+        setCompactExpanded(false);
     };
 
     const openSearch = () => {
@@ -201,12 +204,13 @@ const Header = ({ changeView, currentView }) => {
     const handleBusinessClick = (business) => {
         setSearchOpen(false);
         setSearchQuery('');
+        setCompactExpanded(false);
         navigate(`/${business.ruta}/${business.id}`);
     };
 
     return (
         <div ref={headerRef}>
-            <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+            <header className={`header ${isScrolled ? 'scrolled' : ''} ${compactExpanded ? 'compact-expanded' : ''}`}>
                 <div className="top-nav">
                     <div className="top-nav-col col-left">
                         <Link to="/" className="logo logo-home-link" aria-label="Ir al inicio" onClick={handleLogoClick}>
@@ -218,14 +222,21 @@ const Header = ({ changeView, currentView }) => {
                     </div>
 
                     <div className="top-nav-col col-center">
-                        <button type="button" className="search-bar-compact" onClick={openSearch} aria-label="Abrir búsqueda de lugares">
+                        <button
+                            type="button"
+                            className="search-bar-compact"
+                            onClick={() => setCompactExpanded(true)}
+                            aria-label="Expandir navegación"
+                            aria-expanded={compactExpanded}
+                            aria-controls="header-category-navigation"
+                        >
                             <span className="compact-links">Hoteles <span aria-hidden="true">|</span> Restaurantes <span aria-hidden="true">|</span> Experiencias</span>
                             <span className="search-btn-small" aria-hidden="true">
-                                <img src={lupa} alt="" />
+                                <TbSearch aria-hidden="true" />
                             </span>
                         </button>
 
-                        <div className="search-bar-expanded">
+                        <div className="search-bar-expanded" id="header-category-navigation">
                             <button
                                 type="button"
                                 className={`search-tab ${currentActiveNav === 'hoteles' ? 'active' : ''}`}
@@ -259,7 +270,7 @@ const Header = ({ changeView, currentView }) => {
                                 </div>
                             </button>
                             <button type="button" className="search-action-btn" onClick={openSearch} aria-label="Buscar lugares">
-                                <img src={lupa} alt="" />
+                                <TbSearch aria-hidden="true" />
                             </button>
                         </div>
                     </div>
@@ -300,7 +311,7 @@ const Header = ({ changeView, currentView }) => {
                     style={headerHeight ? { top: `${headerHeight + 8}px` } : undefined}
                 >
                     <div className="search-input-wrap">
-                        <img src={lupa} alt="" />
+                        <TbSearch className="search-input-icon" aria-hidden="true" />
                         <input
                             type="search"
                             value={searchQuery}
@@ -319,54 +330,53 @@ const Header = ({ changeView, currentView }) => {
                             }}
                             aria-label="Cerrar búsqueda"
                         >
-                            ×
+                            <TbX aria-hidden="true" />
                         </button>
                     </div>
 
-                    <div className="search-results-list" aria-live="polite">
-                        {buscando && <p className="search-status">Buscando lugares...</p>}
-                        {!buscando && searchError && (
-                            <div className="search-status search-error">
-                                <span>{searchError}</span>
-                                <button type="button" onClick={() => setSearchRetry((retry) => retry + 1)}>
-                                    Reintentar
+                    {(buscando || searchError || consultaEscrita.length >= 2) && (
+                        <div className="search-results-list" aria-live="polite">
+                            {buscando && <p className="search-status">Buscando lugares...</p>}
+                            {!buscando && searchError && (
+                                <div className="search-status search-error">
+                                    <span>{searchError}</span>
+                                    <button type="button" onClick={() => setSearchRetry((retry) => retry + 1)}>
+                                        Reintentar
+                                    </button>
+                                </div>
+                            )}
+                            {sinResultados && (
+                                <p className="search-status">No encontramos lugares con ese nombre.</p>
+                            )}
+                            {!buscando && !searchError && searchResults.map((business) => (
+                                <button
+                                    type="button"
+                                    className="search-result-card"
+                                    key={`${business.ruta}-${business.id}`}
+                                    onClick={() => handleBusinessClick(business)}
+                                >
+                                    <span className="search-result-image">
+                                        <span className="search-result-placeholder" aria-hidden="true">
+                                            {String(business.nombre || 'P').trim().charAt(0).toUpperCase()}
+                                        </span>
+                                        {business.imagen && (
+                                            <img
+                                                src={business.imagen}
+                                                alt=""
+                                                loading="lazy"
+                                                onError={(event) => { event.currentTarget.remove(); }}
+                                            />
+                                        )}
+                                        <span className={`branch-category-badge category-${business.ruta}`}>
+                                            {business.categoria}
+                                        </span>
+                                    </span>
+                                    <span className="search-result-name">{business.nombre}</span>
+                                    <span className="search-result-arrow" aria-hidden="true">›</span>
                                 </button>
-                            </div>
-                        )}
-                        {!buscando && !searchError && consultaEscrita.length < 2 && (
-                            <p className="search-status">Escribe al menos 2 caracteres para buscar.</p>
-                        )}
-                        {sinResultados && (
-                            <p className="search-status">No encontramos lugares con ese nombre.</p>
-                        )}
-                        {!buscando && !searchError && searchResults.map((business) => (
-                            <button
-                                type="button"
-                                className="search-result-card"
-                                key={`${business.ruta}-${business.id}`}
-                                onClick={() => handleBusinessClick(business)}
-                            >
-                                <span className="search-result-image">
-                                    <span className="search-result-placeholder" aria-hidden="true">
-                                        {String(business.nombre || 'P').trim().charAt(0).toUpperCase()}
-                                    </span>
-                                    {business.imagen && (
-                                        <img
-                                            src={business.imagen}
-                                            alt=""
-                                            loading="lazy"
-                                            onError={(event) => { event.currentTarget.remove(); }}
-                                        />
-                                    )}
-                                    <span className={`branch-category-badge category-${business.ruta}`}>
-                                        {business.categoria}
-                                    </span>
-                                </span>
-                                <span className="search-result-name">{business.nombre}</span>
-                                <span className="search-result-arrow" aria-hidden="true">›</span>
-                            </button>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                    )}
                 </section>
             )}
 
@@ -417,10 +427,7 @@ const Header = ({ changeView, currentView }) => {
                     onClick={toggleSearch}
                     aria-label="Buscar"
                 >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="m20 20-3.5-3.5" />
-                    </svg>
+                    <TbSearch aria-hidden="true" />
                 </button>
             </nav>
         </div>

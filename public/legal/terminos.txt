@@ -1,5 +1,5 @@
 TÉRMINOS Y CONDICIONES DE USO DE PIVOT
-Última actualización: 11 de diciembre de 2026
+Última actualización: 14 de diciembre de 2026
 
 Estos Términos y Condiciones regulan el acceso y uso de PIVOT, una plataforma digital para consultar información sobre hoteles, restaurantes y sitios turísticos, así como para administrar perfiles y publicaciones de negocios.
 
@@ -11,7 +11,7 @@ Durante el registro, la plataforma solicita aceptar estos Términos y el Aviso d
 
 2. SOBRE EL SERVICIO
 
-PIVOT permite consultar información de negocios y lugares, guardar favoritos y, para las cuentas habilitadas, proponer y administrar publicaciones de negocios. Las publicaciones enviadas por proveedores pueden ser revisadas por el equipo administrador antes de mostrarse públicamente.
+PIVOT permite consultar información de negocios y lugares, guardar favoritos, publicar reseñas y, para las cuentas habilitadas, proponer y administrar publicaciones de negocios. Las publicaciones enviadas por proveedores pueden ser revisadas por el equipo administrador antes de mostrarse públicamente.
 
 PIVOT es un servicio informativo. No es propietario ni operador de los establecimientos publicados, no garantiza sus servicios y no procesa reservas, compras ni pagos entre usuarios y proveedores. Cualquier contratación, reserva o pago se realiza directamente con el establecimiento y bajo responsabilidad de las partes involucradas.
 
@@ -32,6 +32,8 @@ El proveedor es responsable de contar con los permisos necesarios para utilizar 
 El envío de una publicación no garantiza su aprobación ni su permanencia en PIVOT. El equipo administrador puede solicitar correcciones, rechazar, ocultar o retirar una publicación que sea incompleta, inexacta, no verificable, contraria a estos Términos o a la legislación aplicable. La aprobación de una publicación no constituye una certificación ni recomendación del establecimiento.
 
 El proveedor debe actualizar su publicación cuando cambien los datos del negocio o avisar si deja de operar. Los visitantes deben confirmar directamente con el establecimiento la disponibilidad, los horarios, los precios y las condiciones de sus servicios.
+
+Las reseñas deben describir experiencias reales y expresarse de manera respetuosa. No publiques información falsa, amenazas, datos personales de terceros sin autorización, publicidad no solicitada ni contenido que infrinja derechos. PIVOT puede ocultar o retirar reseñas que incumplan estos Términos o la legislación aplicable.
 
 5. CONTENIDO DE LOS USUARIOS
 
