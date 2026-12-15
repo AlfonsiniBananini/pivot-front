@@ -4,13 +4,10 @@ import { Link } from 'react-router-dom';
 import './configuration.css';
 import { apiUrl } from '../api';
 import { confirmToast } from '../utils/toastDialogs';
-import { TbArrowLeft, TbBell, TbCircleCheck, TbCrown, TbLock, TbMoon, TbRocket, TbWorld } from 'react-icons/tb';
+import { TbArrowLeft, TbBell, TbCircleCheck, TbCrown, TbLock, TbRocket, TbWorld } from 'react-icons/tb';
 
 function Configuration() {
     const [usuario, setUsuario] = useState(null);
-    const [modoOscuro, setModoOscuro] = useState(
-        () => localStorage.getItem('pivotTheme') === 'dark'
-    );
 
     useEffect(() => {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
@@ -18,13 +15,6 @@ function Configuration() {
             setUsuario(JSON.parse(usuarioGuardado));
         }
     }, []);
-
-    const cambiarModoOscuro = (event) => {
-        const activado = event.target.checked;
-        setModoOscuro(activado);
-        localStorage.setItem('pivotTheme', activado ? 'dark' : 'light');
-        document.documentElement.dataset.theme = activado ? 'dark' : 'light';
-    };
 
     // Función para solicitar ser proveedor
     const solicitarProveedor = async () => {
@@ -81,19 +71,6 @@ function Configuration() {
                             <option>Español (MX)</option>
                             <option>Inglés (US)</option>
                         </select>
-                    </li>
-                    <li className="settings-item">
-                        <span className="settings-label"><TbMoon aria-hidden="true" /> Modo Oscuro</span>
-                        <label className="theme-toggle">
-                            <input
-                                type="checkbox"
-                                role="switch"
-                                aria-label="Activar modo oscuro"
-                                checked={modoOscuro}
-                                onChange={cambiarModoOscuro}
-                            />
-                            <span className="theme-toggle-track" aria-hidden="true" />
-                        </label>
                     </li>
                 </ul>
             </div>
