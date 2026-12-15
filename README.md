@@ -47,7 +47,7 @@ El motor genera recomendaciones con base en presupuesto, estancia y preferencias
 
 Estudio a 400 visitantes (95% confianza, ±5%): 80.3% tiene dificultad para hallar información unificada y 49.2% reporta falta de información clara. Productores locales tienen invisibilidad digital, sin canal de incidencias ni métricas centralizadas. Los cinco porqués identifican información fragmentada, falta de infraestructura para pequeños proveedores, complejidad/costo de plataformas globales y promoción impresa; la causa raíz es la falta de una solución local centralizada. Ishikawa 6M: métodos, materiales, personas, medio ambiente, tecnología y medición.
 
-![Diagrama de Ishikawa](images/diagrama-ishikawa.png)
+![Diagrama de Ishikawa](Pajina.muestra%20dise%C3%B1o-pivot/images/diagrama-ishikawa.png)
 
 *Diagrama de Ishikawa: Análisis de Causa Raíz de la fragmentación turística en Xicotepec de Juárez.*
 ### Diagnóstico detallado
@@ -105,7 +105,7 @@ Scrum híbrido, sprints de 1–2 semanas, backlog, Daily de 15 min, reviews y re
 
 1.1 requisitos AS-IS/IEEE/SROI → 1.2 arquitectura/BD/JWT/API → 1.3 UI/UX y 10 vistas → 1.4 mapas/IA/agenda/quejas → 1.5 pruebas/usabilidad/aceptación → 1.6 Scrum/GitHub/privacidad.
 
-![Diagrama de Workflow](images/diagrama-workflow.png)
+![Diagrama de Workflow](Pajina.muestra%20dise%C3%B1o-pivot/images/diagrama-workflow.png)
 
 *Diagrama de Workflow: Secuencia lógica y flujo de trabajo del sistema PIVOT.*
 
@@ -113,7 +113,7 @@ Scrum híbrido, sprints de 1–2 semanas, backlog, Daily de 15 min, reviews y re
 
 Fase 1 Exploración/Requisitos (sem. 1–4); Fase 2 Arquitectura/BD/UI-UX (5–14); Fase 3 IA/Geolocalización/Pruebas (15–24); Fase 4 Cierre/Manuales/Go-Live (25–28). Buffer 28.5% (638.34 horas-hombre).
 
-![Diagrama de Gantt](images/diagrama-gantt.png)
+![Diagrama de Gantt](Pajina.muestra%20dise%C3%B1o-pivot/images/diagrama-gantt.png)
 
 *Diagrama de Gantt: Planificación por Fases y Sprints de PIVOT.*
 **Paramétrica D=a+bN:** diez vistas = 3+(0.5×10)=8 días; APIs/ocho entidades = 2+(0.4×8)=5.2 días; cinco módulos geoespaciales = 4+(0.6×5)=7 días. **PERT:** (6+4×10+20)/6=11 días, σ=2.33 y rango 8.67–13.33 días. **Ruta crítica 31.2 días, holgura cero:** IEEE 830 (5) → backend/APIs (5.2) → IA/rutas (11) → pruebas (6) → manuales/cierre (4). Workflow: informe/requisitos → arquitectura/BD/JWT/API → UI/UX diez vistas → mapas/IA/agenda/quejas → pruebas/aceptación → Scrum/GitHub/privacidad. Gantt: semanas 1–4 EDT 1.1; 5–14 EDT 1.2–1.3; 15–24 EDT 1.4–1.5; 25–28 EDT 1.6; buffer 28.5% (638.34 horas-hombre).
@@ -136,7 +136,7 @@ El turista acepta el Aviso de Privacidad, explora catálogo y mapa, crea itinera
 
 Bienvenida → autenticación → dashboard → detalle → mapa/IA → agenda/favoritos → publicar negocio → buzón → perfil → panel de aprobación.
 
-![Diagrama General](images/diagrama-general.png)
+![Diagrama General](Pajina.muestra%20dise%C3%B1o-pivot/images/diagrama-general.png)
 
 *Diagrama General: Arquitectura de navegación y flujo de vistas de PIVOT.*
 
