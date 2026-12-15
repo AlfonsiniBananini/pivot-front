@@ -25,7 +25,6 @@ function AddBusiness() {
     const [checkIn, setCheckIn] = useState('');
     const [checkOut, setCheckOut] = useState('');
     const [hotel24Horas, setHotel24Horas] = useState(false);
-    const [estrellas, setEstrellas] = useState('3');
 
     // Estados Específicos para RESTAURANTES
     const [tipoComida, setTipoComida] = useState('');
@@ -97,7 +96,6 @@ function AddBusiness() {
             check_in: checkIn,
             check_out: checkOut,
             hotel_24_horas: hotel24Horas,
-            estrellas: estrellas,
 
             tipo_comida: tipoComida,
             apertura: horarioApertura,
@@ -266,16 +264,6 @@ function AddBusiness() {
                                 <span><strong>Recepción abierta 24 horas</strong></span>
                             </label>
 
-                            <div className="form-group">
-                                <label>Estrellas</label>
-                                <select className="form-select" value={estrellas} onChange={(e) => setEstrellas(e.target.value)}>
-                                    <option value="1">1 Estrella</option>
-                                    <option value="2">2 Estrellas</option>
-                                    <option value="3">3 Estrellas</option>
-                                    <option value="4">4 Estrellas</option>
-                                    <option value="5">5 Estrellas</option>
-                                </select>
-                            </div>
                         </div>
                     )}
 

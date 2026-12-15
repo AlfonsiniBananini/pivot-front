@@ -555,8 +555,8 @@ span, button {
     display: flex;
     width: 100%;
     align-items: center;
-    gap: 14px;
-    padding: 9px;
+    gap: 12px;
+    padding: 10px;
     border: 1px solid transparent;
     border-radius: 14px;
     background: transparent;
@@ -592,17 +592,28 @@ span, button {
     object-fit: cover;
 }
 
-.search-result-image .branch-category-badge {
-    top: 5px;
-    left: 5px;
-    padding: 4px 8px;
-    font-size: 10px;
+.search-result-info {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
 }
 
-.category-hotel,
-.category-restaurante,
-.category-sitio {
+.search-result-category {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 4px 9px;
+    border: 1px solid rgba(184, 176, 232, 0.28);
+    border-radius: 999px;
+    background: rgba(157, 141, 241, 0.12);
     color: #C7C4D4;
+    font: 700 10px/1.2 Arial, Helvetica, sans-serif;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+    white-space: normal;
 }
 
 .search-result-placeholder {
@@ -616,7 +627,7 @@ span, button {
 }
 
 .search-result-name {
-    flex: 1;
+    width: 100%;
     overflow: hidden;
     color: #FFFFFF;
     font: 600 14px Arial, Helvetica, sans-serif;

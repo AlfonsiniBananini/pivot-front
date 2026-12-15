@@ -367,11 +367,16 @@ const Header = ({ changeView, currentView }) => {
                                                 onError={(event) => { event.currentTarget.remove(); }}
                                             />
                                         )}
-                                        <span className={`branch-category-badge category-${business.ruta}`}>
+                                    </span>
+                                    <span className="search-result-info">
+                                        <span
+                                            className={`search-result-category category-${business.ruta}`}
+                                            title={business.categoria}
+                                        >
                                             {business.categoria}
                                         </span>
+                                        <span className="search-result-name">{business.nombre}</span>
                                     </span>
-                                    <span className="search-result-name">{business.nombre}</span>
                                     <span className="search-result-arrow" aria-hidden="true">›</span>
                                 </button>
                             ))}

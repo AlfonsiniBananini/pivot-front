@@ -43,8 +43,9 @@ function Register() {
 
             registroCreado = true;
             let usuario = datos.usuario;
+            let sessionToken = datos.sessionToken;
 
-            if (!usuario) {
+            if (!usuario || !sessionToken) {
                 const respuestaLogin = await fetch(apiUrl('auth/login'), {
                     method: 'POST',
                     headers: {
@@ -61,9 +62,17 @@ function Register() {
                 }
 
                 usuario = datosLogin.usuario;
+                sessionToken = datosLogin.sessionToken;
+            }
+
+            if (!sessionToken) {
+                toast.error('La cuenta se creó, pero no se pudo iniciar una sesión segura. Intenta iniciar sesión.');
+                navigate('/login');
+                return;
             }
 
             localStorage.setItem('usuarioPivot', JSON.stringify(usuario));
+            localStorage.setItem('pivotSessionToken', sessionToken);
             toast.success(datos.mensaje || '¡Cuenta creada! Ya iniciaste sesión.');
             navigate('/');
         } catch (error) {

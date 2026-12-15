@@ -5,7 +5,7 @@ import saludando from '../assets/pibble/saludando.png';
 import esperando from '../assets/pibble/esperando.png';
 import instrucciones from '../assets/pibble/instrucciones.png';
 import dudas from '../assets/pibble/dudas.png';
-import { TbPaw } from 'react-icons/tb';
+import { TbPaw, TbSend, TbX } from 'react-icons/tb';
 import './AssistantWidget.css';
 
 const EXPRESIONES = {
@@ -143,7 +143,7 @@ function AssistantWidget() {
                             onClick={cerrar}
                             aria-label="Cerrar asistente"
                         >
-                            ×
+                            <TbX aria-hidden="true" />
                         </button>
                     </header>
 
@@ -234,7 +234,7 @@ function AssistantWidget() {
                             autoFocus
                         />
                         <button type="submit" disabled={!entrada.trim() || pensando} aria-label="Enviar mensaje">
-                            ➤
+                            <TbSend aria-hidden="true" />
                         </button>
                     </form>
                     <p

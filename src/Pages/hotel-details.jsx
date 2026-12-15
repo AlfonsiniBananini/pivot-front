@@ -11,14 +11,14 @@ function getHotelRatingInfo(hotel, reviews) {
         return {
             stars: avg,
             score: avg.toFixed(1),
-            label: `${countLabel} · Selección PIVOT`,
+            label: countLabel,
         };
     }
 
     return {
         stars: 0,
         score: null,
-        label: 'Aún sin reseñas · Selección PIVOT',
+        label: 'Sin reseñas todavía',
     };
 }
 

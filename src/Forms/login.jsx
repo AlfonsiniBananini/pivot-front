@@ -30,7 +30,11 @@ function Login() {
         .then(datos => {
             setCargando(false);
             if (datos.success) {
+                if (!datos.sessionToken) {
+                    throw new Error('El servidor no inició una sesión segura. Inténtalo de nuevo.');
+                }
                 localStorage.setItem('usuarioPivot', JSON.stringify(datos.usuario));
+                localStorage.setItem('pivotSessionToken', datos.sessionToken);
                 toast.success(datos.mensaje || 'Bienvenido de vuelta.');
                 setTimeout(() => {
                     navigate('/');
@@ -41,7 +45,7 @@ function Login() {
         })
         .catch(error => {
             console.error("Error al conectar:", error);
-            toast.error('No pudimos conectar con el servidor. Inténtalo de nuevo.');
+            toast.error(error.message || 'No pudimos conectar con el servidor. Inténtalo de nuevo.');
             setCargando(false);
         });
     };
