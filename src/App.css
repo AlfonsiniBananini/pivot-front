@@ -17,6 +17,19 @@
     border: 2px solid #383446;
 }
 
+.map-unavailable {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 240px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    border: 2px solid #383446;
+    border-radius: 16px;
+    color: #f0eef5;
+    text-align: center;
+}
+
 .sidebar {
     background-color: rgba(28, 26, 35, 0.92);
     color: #FFFFFF;

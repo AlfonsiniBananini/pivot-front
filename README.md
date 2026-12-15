@@ -2,8 +2,7 @@
 
 **Team Pibbles-Tech (Grupo 7B) · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)**
 
-🌐 **[Visita el portafolio interactivo de PIVOT](https://alfonsinibananini.github.io/pivot-front/)** — explora el equipo, el diseño, el prototipo y la documentación del proyecto.
-
+**Sitio:** [Abrir PIVOT en GitHub Pages](https://alfonsinibananini.github.io/pivot-front/). Para la primera publicación, habilita GitHub Pages en **Settings → Pages** y selecciona **GitHub Actions**; luego se actualiza automáticamente al cambiar `main`.
 
 ## Índice
 
@@ -25,6 +24,15 @@
 16. [16. Relación con el ODS 4](#16-relación-con-el-ods-4)
 17. [17. Estado del proyecto](#17-estado-del-proyecto)
 18. [18. Integrantes del equipo](#18-integrantes-del-equipo)
+
+## Desarrollo local
+
+```bash
+npm ci
+npm run dev
+```
+
+Para habilitar el mapa en GitHub Pages, configura `VITE_MAPBOX_TOKEN` como un secreto de Actions en **Settings → Secrets and variables → Actions**. Si no está configurado, la aplicación muestra un aviso en el espacio del mapa.
 
 ## 1. Identidad del proyecto
 
@@ -179,4 +187,3 @@ Team Pibbles-Tech, Grupo 7B, UTXJ (320 h individuales / 2,240 h totales).
 **Patrocinio y supervisión:** Mtro. Héctor Valderrábano González, Sponsor y Supervisor Técnico de TI (UTXJ).
 Roles: Dara Gómez Santos (240765), PM/Cloud Database Architect; Jenifer Anel Canales Martínez (240556), Scrum Master/Cloud Database Lead; Aarón Ali Carballo Paredez (240045), Cloud/DB/AI/Backend; Alfonso García Hernández (240904), Backend/AI/Geolocation; Carlos Samuel Vargas Diego (240023), UI/UX/Full-Stack; René David Cabrera Gonzales (240107), Frontend; Pablo Martínez Gaspar (240701), QA/Ciberseguridad/Technical Writer. 320 horas individuales y 2,240 totales. Patrocinio/supervisión: Mtro. Héctor Valderrábano González, TI UTXJ.
 Dara Gómez Santos dirige PMI/Scrum, diagnóstico, viabilidad/SROI, modelo E-R, ruta crítica y privacidad. Jenifer Anel Canales Martínez facilita Scrum/Jira, IEEE 830, normalización y aceptación. Aarón Ali Carballo Paredez trabaja nube, BD, servidores, IA y geolocalización. Alfonso García Hernández desarrolla APIs, agente Python, mapas, agenda y quejas. Carlos Samuel Vargas Diego lidera Figma, experiencia responsive, usabilidad e integración segura. René David Cabrera Gonzales implementa las diez vistas PWA e integra endpoints. Pablo Martínez Gaspar cubre JWT, bcrypt, roles, anti-SQLi, QA y manuales. Patrocinio/supervisión académica: Mtro. Héctor Valderrábano González, TI UTXJ.
-
