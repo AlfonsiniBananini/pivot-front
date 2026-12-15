@@ -22,6 +22,7 @@ import MisNegocios from './UserFunctions/MisNegocios.jsx';
 import EditBusiness from './UserFunctions/EditBusiness.jsx';
 
 import AdminDashboard from './adminFunctions/AdminDashboard.jsx';
+import AdminUsers from './adminFunctions/AdminUsers.jsx';
 
 import AssistantWidget from './Assistant/AssistantWidget.jsx';
 
@@ -90,6 +91,7 @@ const App = () => {
         <Route path="/editBusiness/:id" element={<EditBusiness />} />
 
         <Route path="/admindashboard" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
 
         <Route element={<PaginaDetalle />}>
           <Route path="hotel/:id" element={<HotelDetails />} />

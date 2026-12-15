@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import './menu-pop-up.css';
-import { TbBuildingStore, TbMenu2, TbShieldCheck, TbX } from 'react-icons/tb';
+import { TbBuildingStore, TbMenu2, TbShieldCheck, TbUsers, TbX } from 'react-icons/tb';
+import { apiUrl } from '../api';
 
 function MenuPop() {
     const [isExpanded, setIsExpanded] = useState(false);
+    const [cerrandoSesion, setCerrandoSesion] = useState(false);
     const [usuario, setUsuario] = useState(null);
     const navigate = useNavigate();
 
@@ -21,8 +24,31 @@ function MenuPop() {
     }, []);
 
     // Función para cerrar sesión
-    const manejarCerrarSesion = () => {
+    const manejarCerrarSesion = async () => {
+        if (cerrandoSesion) return;
+        setCerrandoSesion(true);
+
+        const sessionToken = localStorage.getItem('pivotSessionToken');
+        if (sessionToken) {
+            try {
+                const response = await fetch(apiUrl('auth/logout'), {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${sessionToken}` },
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.error || 'No se pudo cerrar la sesión.');
+                }
+            } catch (error) {
+                console.error('Error al cerrar la sesión:', error);
+                toast.error(error.message || 'No se pudo cerrar la sesión.');
+                setCerrandoSesion(false);
+                return;
+            }
+        }
+
         localStorage.removeItem('usuarioPivot');
+        localStorage.removeItem('pivotSessionToken');
         setUsuario(null);
         setIsExpanded(false);
         navigate('/');
@@ -90,6 +116,15 @@ function MenuPop() {
 
                                     {usuario.rol === 'admin' && (
                                         <>
+                                            <li>
+                                                <Link
+                                                    to="/admin/users"
+                                                    onClick={() => setIsExpanded(false)}
+                                                    className="menu-admin-link"
+                                                >
+                                                    <TbUsers aria-hidden="true" /> Gestión de Usuarios
+                                                </Link>
+                                            </li>
                                             <li>
                                                 <Link 
                                                     to="/admindashboard" 

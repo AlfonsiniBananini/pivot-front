@@ -14,33 +14,61 @@ function AdminDashboard() {
 
     useEffect(() => {
         const usuarioGuardado = localStorage.getItem('usuarioPivot');
-        if (usuarioGuardado) {
-            const user = JSON.parse(usuarioGuardado);
-
-            // Filtro de acceso para administradores.
-            if (user.rol !== 'admin') {
-                toast.error('Acceso denegado. Área exclusiva para Administradores.');
-                navigate('/');
-            } else {
-                setUsuario(user);
-                fetch(apiUrl(`admin/businesses/pending?adminId=${encodeURIComponent(user.id_usuario)}`))
-                    .then(res => res.json())
-                    .then(data => {
-                        if (Array.isArray(data)) {
-                            setPendientes(data);
-                        } else {
-                            console.error("Error del servidor:", data.error);
-                            toast.error(data.error || 'No se pudieron cargar las solicitudes.');
-                        }
-                    })
-                    .catch(err => {
-                        console.error("Error al cargar pendientes:", err);
-                        toast.error('No se pudieron cargar las solicitudes.');
-                    });
-            }
-        } else {
-            navigate('/login');
+        const sessionToken = localStorage.getItem('pivotSessionToken');
+        if (!usuarioGuardado) {
+            navigate('/login', { replace: true });
+            return;
         }
+
+        let user;
+        try {
+            user = JSON.parse(usuarioGuardado);
+        } catch {
+            localStorage.removeItem('usuarioPivot');
+            localStorage.removeItem('pivotSessionToken');
+            navigate('/login', { replace: true });
+            return;
+        }
+
+        if (!user || user.rol !== 'admin') {
+            toast.error('Acceso exclusivo para administradores.');
+            navigate('/', { replace: true });
+            return;
+        }
+        if (!sessionToken) {
+            toast.error('Inicia sesión nuevamente para validar tu sesión de administrador.');
+            localStorage.removeItem('usuarioPivot');
+            navigate('/login', { replace: true });
+            return;
+        }
+
+        setUsuario(user);
+        fetch(apiUrl('admin/businesses/pending'), {
+            headers: { Authorization: `Bearer ${sessionToken}` },
+        })
+            .then(async (res) => {
+                const data = await res.json();
+                if (res.status === 401) {
+                    localStorage.removeItem('usuarioPivot');
+                    localStorage.removeItem('pivotSessionToken');
+                    toast.error(data.error || 'La sesión expiró. Inicia sesión nuevamente.');
+                    navigate('/login', { replace: true });
+                    return null;
+                }
+                return data;
+            })
+            .then(data => {
+                if (Array.isArray(data)) {
+                    setPendientes(data);
+                } else if (data) {
+                    console.error('Error del servidor:', data.error);
+                    toast.error(data.error || 'No se pudieron cargar las solicitudes.');
+                }
+            })
+            .catch(err => {
+                console.error('Error al cargar pendientes:', err);
+                toast.error('No se pudieron cargar las solicitudes.');
+            });
     }, [navigate]);
 
     const procesarNegocio = async (idNegocio, accion) => {
@@ -68,15 +96,24 @@ function AdminDashboard() {
 
             const respuesta = await fetch(apiUrl(`admin/businesses/${encodeURIComponent(idNegocio)}`), {
                 method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${localStorage.getItem('pivotSessionToken') || ''}`,
+                },
                 body: JSON.stringify({
                     accion,
-                    id_admin: usuario.id_usuario,
                     razon,
                 }),
             });
             const data = await respuesta.json();
 
+            if (respuesta.status === 401) {
+                localStorage.removeItem('usuarioPivot');
+                localStorage.removeItem('pivotSessionToken');
+                toast.error(data.error || 'La sesión expiró. Inicia sesión nuevamente.');
+                navigate('/login', { replace: true });
+                return;
+            }
             if (data.success) {
                 toast.success(data.mensaje || 'La solicitud se actualizó correctamente.');
                 setPendientes((actuales) => actuales.filter((negocio) => negocio.id_negocio !== idNegocio));
