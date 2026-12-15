@@ -5,7 +5,8 @@
 🌐 **[Visita el portafolio interactivo de PIVOT](https://alfonsinibananini.github.io/pivot-front/)** — explora el equipo, el diseño, el prototipo y la documentación del proyecto.
 
 
-## Índice
+## -- Índice --
+
 
 1. [1. Identidad del proyecto](#1-identidad-del-proyecto)
 2. [2. Descripción general](#2-descripción-general)
