@@ -1,11 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
   const P = window.PIVOT_PORTFOLIO;
   const config = P.config;
+  const configVersionKey = 'pivotPortfolioConfigVersion';
+  const configVersion = Number(config.configVersion || 1);
+  try { if (Number(localStorage.getItem(configVersionKey) || 0) < configVersion) localStorage.setItem(configVersionKey, String(configVersion)); } catch {}
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const modal = $('#modal');
-  const teamKey = 'pivotEquipo';
-  const evidenceKey = 'pivotEvidence';
+  const teamKey = 'pivotEquipoV2';
+  const evidenceKey = 'pivotEvidenceV2';
   const dbKey = 'pivotDbRecords';
 
   async function copyText(text) {
@@ -21,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = reject; reader.readAsDataURL(file); });
   }
   function openForm(title, fields, initial, save) {
-    modal.replaceChildren(); const form = document.createElement('form'); form.method = 'dialog'; form.className = 'modal-form';
+    modal.classList.remove('figma-modal'); modal.replaceChildren(); const form = document.createElement('form'); form.method = 'dialog'; form.className = 'modal-form';
     const heading = document.createElement('h3'); heading.textContent = title; form.append(heading);
     fields.forEach(field => {
       const label = document.createElement('label'); label.textContent = field.label;
@@ -159,36 +162,57 @@ document.addEventListener('DOMContentLoaded', () => {
   // Siete espacios de equipo, editables y persistentes en este navegador.
   const emptyTeam = Array.from({ length: 7 }, (_, index) => ({ slot: index + 1, name: '', role: '', photo: '', color: '#9d8df1' }));
   let team; try { team = JSON.parse(localStorage.getItem(teamKey) || 'null') || []; } catch { team = []; }
-  team = emptyTeam.map((empty, index) => ({ ...empty, ...(config.team[index] || {}), ...(team[index] || {}), slot: index + 1 }));
+  team = emptyTeam.map((empty, index) => ({ ...empty, ...(team[index] || {}), ...(config.team[index] || {}), photo: config.team[index]?.photo || team[index]?.photo || '', color: team[index]?.color || config.team[index]?.color || empty.color, slot: index + 1 }));
   const saveTeam = () => localStorage.setItem(teamKey, JSON.stringify(team));
   function renderTeam() {
-    $('#teamGrid').innerHTML = team.map((member, index) => `<article class="card member" style="--accent:${member.color || '#9d8df1'}"><span class="number">#${index + 1}</span>${member.photo ? `<img class="avatar" src="${member.photo}" alt="Foto de ${member.name || `integrante ${index + 1}`}" referrerpolicy="no-referrer">` : `<div class="avatar">${index + 1}</div>`}<h3>${member.name || `Espacio disponible (Integrante #${index + 1})`}</h3><p>${member.role || 'Rol por definir'}</p><div class="member-actions"><button data-member-edit="${index}">Editar</button><button data-member-clear="${index}">Limpiar</button><input type="color" data-member-color="${index}" value="${member.color || '#9d8df1'}" aria-label="Color de acento"></div></article>`).join('');
+    $('#teamGrid').innerHTML = team.map((member, index) => `<article class="card member" style="--accent:${member.color || '#9d8df1'}"><span class="number">#${index + 1}</span>${member.photo ? `<img class="avatar" src="${member.photo}" alt="${member.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar',textContent:'${(member.name || '').split(/\s+/).map(part => part[0] || '').join('').slice(0, 2)}'}))">` : `<div class="avatar">${(member.name || '').split(/\s+/).map(part => part[0] || '').join('').slice(0, 2)}</div>`}<h3>${member.name}</h3><p>${member.role}</p><div class="member-actions"><button data-member-edit="${index}">Editar</button><button data-member-clear="${index}">Limpiar</button><input type="color" data-member-color="${index}" value="${member.color || '#9d8df1'}" aria-label="Color de acento"></div></article>`).join('');
     addImageFrameControls();
     $$('[data-member-edit]').forEach(button => button.onclick = () => { const index = Number(button.dataset.memberEdit); openForm(`Integrante #${index + 1}`, [{ name: 'name', label: 'Nombre completo' }, { name: 'role', label: 'Rol asignado' }, { name: 'url', label: 'URL de foto' }, { name: 'upload', label: 'Foto desde el equipo', type: 'file', accept: 'image/*' }], { name: team[index].name, role: team[index].role, url: team[index].photo?.startsWith('data:') ? '' : team[index].photo }, values => { team[index] = { slot: index + 1, name: values.name.trim(), role: values.role.trim(), photo: values.upload || values.url.trim() }; saveTeam(); renderTeam(); }); });
     $$('[data-member-color]').forEach(input => input.oninput = () => { const index = Number(input.dataset.memberColor); team[index].color = input.value; saveTeam(); input.closest('.member').style.setProperty('--accent', input.value); });
-    $$('[data-member-clear]').forEach(button => button.onclick = () => { const index = Number(button.dataset.memberClear); team[index] = { ...emptyTeam[index] }; saveTeam(); renderTeam(); });
+    $$('[data-member-clear]').forEach(button => button.onclick = () => { const index = Number(button.dataset.memberClear); team[index] = { ...emptyTeam[index], ...(config.team[index] || {}) }; saveTeam(); renderTeam(); });
   }
   renderTeam();
   addImageFrameControls();
-  $('#resetTeam').onclick = () => { team = emptyTeam.map(member => ({ ...member })); saveTeam(); renderTeam(); };
+  $('#resetTeam').onclick = () => { team = emptyTeam.map((member, index) => ({ ...member, ...(config.team[index] || {}) })); saveTeam(); renderTeam(); };
   const teamJSON = () => JSON.stringify(team.filter(member => member.name || member.role || member.photo), null, 2);
   $('#exportTeam').onclick = () => download('equipo-pivot.json', teamJSON());
   $('#copyTeam').onclick = async () => { await copyText(teamJSON()); alert('JSON del equipo copiado.'); };
 
   // Proceso de diseño, miniaturas SVG siempre disponibles y cambios temporales.
   const defaultEvidence = { Sketch: [], Wireframes: [], Mockups: [] };
-  let evidence; try { evidence = JSON.parse(sessionStorage.getItem(evidenceKey) || 'null') || {}; } catch { evidence = {}; }
-  for (const stage of Object.keys(defaultEvidence)) evidence[stage] ||= config.evidence?.[stage] || [];
+  let evidence; try { evidence = JSON.parse(localStorage.getItem(evidenceKey) || 'null') || {}; } catch { evidence = {}; }
+  for (const stage of Object.keys(defaultEvidence)) {
+    const stored = Array.isArray(evidence[stage]) ? evidence[stage] : [];
+    const permanent = config.evidence?.[stage] || [];
+    const ids = new Set(permanent.map(item => item.id).filter(Boolean));
+    const hasFigma = permanent.some(item => item.tipo === 'figma' || item.figmaUrl);
+    const cleanStored = hasFigma ? stored.filter(item => stage === 'Wireframes' ? (item.titulo || item.title) !== 'Wireframes' : !/^mockup-\d+$/.test(item.id || '')) : stored;
+    evidence[stage] = [...permanent, ...cleanStored.filter(item => !item.id || !ids.has(item.id))];
+  }
   let activeStage = 'Sketch';
-  const saveEvidence = () => sessionStorage.setItem(evidenceKey, JSON.stringify(evidence));
+  const saveEvidence = () => localStorage.setItem(evidenceKey, JSON.stringify(evidence));
   function stageImage(label) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360"><rect width="600" height="360" fill="#17151e"/><rect x="40" y="38" width="520" height="284" rx="22" fill="#211e2a" stroke="#6d5bd0"/><path d="M100 245 205 125l68 72 53-53 177 101" fill="none" stroke="#9d8df1" stroke-width="12"/><text x="300" y="290" text-anchor="middle" fill="#d9d2ff" font-family="sans-serif" font-size="24">${label}</text></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
   function renderEvidence() {
     const slides = evidence[activeStage] || [];
-    const cards = slides.length ? slides.map((slide, index) => `<article class="card evidence" data-evidence-card="${index}"><img data-lightbox="${index}" src="${slide.image || stageImage(activeStage)}" alt="${slide.title}" referrerpolicy="no-referrer"><div><strong>${slide.title}</strong><p>${slide.description || ''}</p><button class="text-btn" data-evidence-edit="${index}">Editar</button><button class="text-btn" data-evidence-delete="${index}">Eliminar</button></div></article>`).join('') : `<article class="card evidence placeholder-evidence"><img src="${stageImage(activeStage)}" alt="Miniatura de ${activeStage}"><div><strong>${activeStage}: etapa por documentar</strong><p>Agrega aquí las láminas definitivas del proyecto.</p></div></article>`;
+    const cards = slides.length ? slides.map((slide, index) => {
+      const title = slide.titulo || slide.title || '';
+      const description = slide.descripcion || slide.description || '';
+      if ((slide.tipo === 'figma' || slide.figmaUrl) && /^https:\/\/www\.figma\.com\//.test(slide.figmaUrl || '')) return `<article class="card evidence figma-evidence" data-evidence-card="${index}"><header class="figma-evidence-head"><div><strong>${title}</strong><p>${description}</p></div><div class="figma-evidence-actions"><a class="btn small" href="${slide.figmaUrl}" target="_blank" rel="noopener noreferrer">Abrir en Figma</a><button class="btn small" type="button" data-figma-fullscreen="${index}">Pantalla completa</button></div></header><div class="figma-viewer" data-figma-viewer="${index}"><iframe src="https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(slide.figmaUrl)}" title="${title}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="figma-editor-actions"><button class="text-btn" data-evidence-edit="${index}">Editar</button><button class="text-btn" data-evidence-delete="${index}">Eliminar</button></div></article>`;
+      return `<article class="card evidence" data-evidence-card="${index}"><img data-lightbox="${index}" src="${slide.imagen || slide.image || stageImage(activeStage)}" alt="${title}" referrerpolicy="no-referrer"><div><strong>${title}</strong><p>${description}</p><button class="text-btn" data-evidence-edit="${index}">Editar</button><button class="text-btn" data-evidence-delete="${index}">Eliminar</button></div></article>`;
+    }).join('') : `<article class="card evidence placeholder-evidence"><img src="${stageImage(activeStage)}" alt="Miniatura de ${activeStage}"><div><strong>${activeStage}: etapa por documentar</strong><p>Agrega aqu? las l?minas definitivas del proyecto.</p></div></article>`;
     $('#evidenceGrid').innerHTML = cards;
+    $('#evidenceGrid').classList.toggle('has-figma', slides.some(slide => slide.tipo === 'figma' || slide.figmaUrl));
+    $$('#designTabs [data-kind]').forEach(tab => { tab.textContent = `${tab.dataset.kind} (${evidence[tab.dataset.kind]?.length || 0})`; });
+    $$('[data-figma-fullscreen]').forEach(button => button.onclick = async () => {
+      const viewer = $(`[data-figma-viewer="${button.dataset.figmaFullscreen}"]`);
+      if (viewer?.requestFullscreen) { try { await viewer.requestFullscreen(); return; } catch {} }
+      const slide = slides[Number(button.dataset.figmaFullscreen)];
+      const frame = document.createElement('iframe'); frame.src = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(slide.figmaUrl)}`; frame.title = slide.titulo || slide.title; frame.setAttribute('allowfullscreen', ''); frame.loading = 'lazy'; frame.referrerPolicy = 'strict-origin-when-cross-origin'; frame.className = 'figma-modal-frame';
+      const close = document.createElement('button'); close.className = 'btn'; close.textContent = 'Cerrar'; close.onclick = () => modal.close(); modal.replaceChildren(frame, close); modal.className = 'figma-modal'; modal.showModal();
+    });
     slides.forEach((slide, index) => addCardColor($(`[data-evidence-card="${index}"]`), `design_${activeStage}_${index}`, slide.color || '#9d8df1', color => { slide.color = color; saveEvidence(); }));
     if (!slides.length) addCardColor($('.placeholder-evidence'), `design_${activeStage}_placeholder`);
     addImageFrameControls();
@@ -198,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function editEvidence(index = -1) {
     const previous = evidence[activeStage][index] || {};
-    openForm(index < 0 ? 'Agregar lámina' : 'Editar lámina', [{ name: 'title', label: 'Título', required: true }, { name: 'description', label: 'Descripción', type: 'textarea' }, { name: 'url', label: 'URL de imagen' }, { name: 'upload', label: 'Imagen desde el equipo', type: 'file', accept: 'image/*' }, { name: 'color', label: 'Color del marco', type: 'color' }], { title: previous.title, description: previous.description, url: previous.image?.startsWith('data:') ? '' : previous.image, color: previous.color || '#9d8df1' }, values => { const item = { title: values.title.trim(), description: values.description.trim(), image: values.upload || values.url.trim() || previous.image || stageImage(activeStage), color: values.color || '#9d8df1' }; if (index < 0) evidence[activeStage].push(item); else evidence[activeStage][index] = item; cardColors[`design_${activeStage}_${index < 0 ? evidence[activeStage].length - 1 : index}`] = item.color; saveCardColors(); saveEvidence(); renderEvidence(); });
+    openForm(index < 0 ? 'Agregar l\u00e1mina' : 'Editar l\u00e1mina', [{ name: 'title', label: 'T\u00edtulo', required: true }, { name: 'description', label: 'Descripci\u00f3n', type: 'textarea' }, { name: 'url', label: 'URL de imagen' }, { name: 'figmaUrl', label: 'Enlace de Figma' }, { name: 'upload', label: 'Imagen desde el equipo', type: 'file', accept: 'image/*' }, { name: 'color', label: 'Color del marco', type: 'color' }], { title: previous.titulo || previous.title, description: previous.descripcion || previous.description, url: previous.imagen || previous.image, figmaUrl: previous.figmaUrl, color: previous.color || '#9d8df1' }, values => { const figmaUrl = values.figmaUrl.trim(); if (figmaUrl && !/^https:\/\/www\.figma\.com\//.test(figmaUrl)) { alert('Escribe un enlace v\u00e1lido de Figma.'); return false; } const item = { id: previous.id || `evidencia-${Date.now()}`, tipo: figmaUrl ? 'figma' : 'imagen', title: values.title.trim(), description: values.description.trim(), image: values.upload || values.url.trim() || previous.image || '', figmaUrl, color: values.color || '#9d8df1' }; if (index < 0) evidence[activeStage].push(item); else evidence[activeStage][index] = item; cardColors[`design_${activeStage}_${index < 0 ? evidence[activeStage].length - 1 : index}`] = item.color; saveCardColors(); saveEvidence(); renderEvidence(); });
   }
   renderEvidence();
   addImageFrameControls();

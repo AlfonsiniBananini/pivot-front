@@ -1,5 +1,74 @@
 {
-  "sketch": [],
-  "wireframes": [],
-  "mockups": []
+  "sketch": [
+    {
+      "id": "sketch-dc2d22cb70",
+      "titulo": "Sketch 01 - Boceto PIVOT",
+      "descripcion": "Imagen de la etapa sketch del proyecto PIVOT.",
+      "imagen": "./assets/evidencias/sketch/01-sketch-pivot.jpeg"
+    },
+    {
+      "id": "sketch-3f7f04cdaf",
+      "titulo": "Sketch 02 - Boceto PIVOT",
+      "descripcion": "Imagen de la etapa sketch del proyecto PIVOT.",
+      "imagen": "./assets/evidencias/sketch/02-sketch-pivot.jpeg"
+    },
+    {
+      "id": "sketch-15e14792a1",
+      "titulo": "Sketch 03 - Boceto PIVOT",
+      "descripcion": "Imagen de la etapa sketch del proyecto PIVOT.",
+      "imagen": "./assets/evidencias/sketch/03-sketch-pivot.jpeg"
+    },
+    {
+      "id": "sketch-1a5d245d5c",
+      "titulo": "Sketch 04 - Boceto PIVOT",
+      "descripcion": "Imagen de la etapa sketch del proyecto PIVOT.",
+      "imagen": "./assets/evidencias/sketch/04-sketch-pivot.jpeg"
+    }
+  ],
+  "wireframes": [
+    {
+      "id": "wireframes-figma-pivot",
+      "tipo": "figma",
+      "titulo": "Wireframes PIVOT",
+      "descripcion": "Estructura y diseño de color de las pantallas de PIVOT en Figma.",
+      "figmaUrl": "https://www.figma.com/design/zUvS5wRrK5iqCJ2DoLnaJP/Desinger-Color-PIVOT?node-id=1-2&t=4Jo5vWemVDIOfw1o-1"
+    }
+  ],
+  "mockups": [
+    {
+      "id": "mockups-figma-pivot",
+      "tipo": "figma",
+      "titulo": "Mockups PIVOT",
+      "descripcion": "Prototipo visual e interfaz de alta fidelidad de PIVOT en Figma.",
+      "figmaUrl": "https://www.figma.com/design/A7Cqz9LS0Aqve7jeKXjt2a/PrototiPIvot?node-id=4-2&t=4Jo5vWemVDIOfw1o-1"
+    },
+    {
+      "id": "mockup-01",
+      "tipo": "imagen",
+      "titulo": "Pantalla de inicio",
+      "descripcion": "Boceto de inicio con versiones para escritorio y celular.",
+      "imagen": "./assets/evidencias/mockups/01-mockup-pivot.png"
+    },
+    {
+      "id": "mockup-02",
+      "tipo": "imagen",
+      "titulo": "Buscador y asistente",
+      "descripcion": "Boceto del buscador y el asistente en escritorio y celular.",
+      "imagen": "./assets/evidencias/mockups/02-mockup-pivot.png"
+    },
+    {
+      "id": "mockup-03",
+      "tipo": "imagen",
+      "titulo": "Ajustes generales",
+      "descripcion": "Boceto de ajustes generales para escritorio y celular.",
+      "imagen": "./assets/evidencias/mockups/03-mockup-pivot.png"
+    },
+    {
+      "id": "mockup-04",
+      "tipo": "imagen",
+      "titulo": "Detalle de sitio",
+      "descripcion": "Boceto del detalle de un sitio con amenidades, ubicacion y resenas.",
+      "imagen": "./assets/evidencias/mockups/04-mockup-pivot.png"
+    }
+  ]
 }
