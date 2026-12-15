@@ -469,20 +469,35 @@
     30% { transform: translateY(-4px); opacity: 1; }
 }
 
-@media (max-width: 600px) {
+/* Ajuste para modo celular (sincronizado con la barra inferior en header.css) */
+@media (max-width: 760px) {
     .pibble-widget {
-        right: 14px;
-        bottom: 14px;
+        right: 16px;
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
     .pibble-flotante {
-        width: 66px;
-        height: 66px;
+        width: 54px;
+        height: 54px;
+        border-width: 2px;
+        box-shadow: 0 8px 20px rgba(23, 26, 25, 0.34);
+    }
+
+    .pibble-badge {
+        top: -3px;
+        right: -3px;
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+        line-height: 18px;
+        border-width: 1.5px;
     }
 
     .pibble-panel {
-        width: calc(100vw - 28px);
-        max-height: calc(100vh - 100px);
+        width: min(360px, calc(100vw - 32px));
+        max-height: calc(100vh - 190px);
+        max-height: calc(100dvh - 190px - env(safe-area-inset-bottom, 0px));
+        border-radius: 16px;
     }
 
     .pibble-tooltip {
