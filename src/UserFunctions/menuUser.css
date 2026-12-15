@@ -123,6 +123,46 @@
     box-shadow: 0 0 0 3px rgba(157, 141, 241, 0.2);
 }
 
+.profile-email-input-wrap {
+    position: relative;
+}
+
+.profile-email-input-wrap .form-input {
+    padding-right: 44px;
+}
+
+.profile-email-visibility {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #8E8B99;
+    cursor: pointer;
+}
+
+.profile-email-visibility:hover,
+.profile-email-visibility:focus-visible {
+    color: #C7C4D4;
+}
+
+.profile-email-visibility:focus-visible {
+    outline: 2px solid #9D8DF1;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.profile-email-visibility svg {
+    width: 18px;
+    height: 18px;
+}
+
 .btn-save {
     background-color: #9D8DF1;
     color: #111015;
