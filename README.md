@@ -2,7 +2,7 @@
 
 **Team Pibbles-Tech (Grupo 7B) · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)**
 
-**Sitio:** [Abrir PIVOT en GitHub Pages](https://alfonsinibananini.github.io/pivot-front/). Se publica automáticamente al actualizar `main`.
+**Sitio:** [Abrir PIVOT en GitHub Pages](https://alfonsinibananini.github.io/pivot-front/). Para la primera publicación, habilita GitHub Pages en **Settings → Pages** y selecciona **GitHub Actions**; luego se actualiza automáticamente al cambiar `main`.
 
 ## Índice
 
