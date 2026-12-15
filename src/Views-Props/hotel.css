@@ -129,6 +129,27 @@ main {
     line-height: 1.3;
 }
 
+.branch-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-height: 20px;
+}
+
+.branch-rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    color: #F2C66D;
+}
+
+.branch-rating-label {
+    color: #B8B0E8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 .map-btn {
     padding: 11px 18px;
     width: 100%;

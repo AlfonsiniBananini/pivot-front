@@ -25,7 +25,6 @@ function EditBusiness() {
     const [precioPorNoche, setPrecioPorNoche] = useState('');
     const [checkIn, setCheckIn] = useState('');
     const [checkOut, setCheckOut] = useState('');
-    const [estrellas, setEstrellas] = useState('3');
     const [hotel24Horas, setHotel24Horas] = useState(false);
     const [tipoComida, setTipoComida] = useState('');
     const [horarioApertura, setHorarioApertura] = useState('');
@@ -76,7 +75,6 @@ function EditBusiness() {
                         setPrecioPorNoche(n.precio_por_noche);
                         setCheckIn(n.hora_check_in ? n.hora_check_in.substring(0,5) : '');
                         setCheckOut(n.hora_check_out ? n.hora_check_out.substring(0,5) : '');
-                        setEstrellas(n.estrellas);
                         setHotel24Horas(n.hotel_24_horas === 1 || n.hotel_24_horas === true);
                     } else if(n.id_categoria == 2) {
                         setTipoComida(n.tipo_comida);
@@ -118,7 +116,7 @@ function EditBusiness() {
             id_usuario: usuario.id_usuario,
             nombre, id_categoria: categoria, descripcion, imagen,
             latitud, longitud,
-            precio_noche: precioPorNoche, check_in: checkIn, check_out: checkOut, estrellas,
+            precio_noche: precioPorNoche, check_in: checkIn, check_out: checkOut,
             hotel_24_horas: hotel24Horas,
             tipo_comida: tipoComida, apertura: horarioApertura, cierre: horarioCierre, domicilio: servicioDomicilio,
             abierto_24_horas: abierto24Horas,
@@ -264,12 +262,6 @@ function EditBusiness() {
                                         <span><strong>Recepción abierta 24 horas</strong></span>
                                     </label>
                                 </div>
-                            </div>
-                            <div className="form-group">
-                                <label>Estrellas</label>
-                                <select className="form-select" value={estrellas} onChange={(e) => setEstrellas(e.target.value)}>
-                                    {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} Estrellas</option>)}
-                                </select>
                             </div>
                         </div>
                     )}

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import './hotel.css';
 import { apiUrl } from '../api';
 import ImagenNegocio from './ImagenNegocio';
-import { TbHeart, TbLoader2 } from 'react-icons/tb';
+import { TbHeart, TbLoader2, TbStar } from 'react-icons/tb';
 
 function TouristSpot() {
     const [sitios, setSitios] = useState([]);
@@ -83,7 +83,15 @@ function TouristSpot() {
         <section className="branches-section">
             <h2 className="section-title">Puntos Turísticos</h2>
             <div className="branches-grid">
-                {sitios.map((sitio) => (
+                {sitios.map((sitio) => {
+                    const reviewCount = Number(sitio.numero_resenas) || 0;
+                    const average = Number(sitio.calificacion_promedio) || 0;
+                    const roundedStars = reviewCount > 0 ? Math.round(average) : 0;
+                    const ratingLabel = reviewCount > 0
+                        ? `${average.toFixed(1)} estrellas · ${reviewCount} ${reviewCount === 1 ? 'reseña' : 'reseñas'}`
+                        : '0 estrellas · Sin reseñas';
+
+                    return (
                         <article key={sitio.id} className="branch-card">
                                 <div className="branch-imagen">
                                     <ImagenNegocio src={sitio.imagen} alt={sitio.nombre} nombre={sitio.nombre} />
@@ -102,12 +110,25 @@ function TouristSpot() {
                                 </div>
                                 <div className="branch-info">
                                     <h3 className="branch-nombre">{sitio.nombre}</h3>
+                                    <div className="branch-rating" aria-label={ratingLabel}>
+                                        <span className="branch-rating-stars" aria-hidden="true">
+                                            {[1, 2, 3, 4, 5].map((star) => (
+                                                <TbStar
+                                                    key={star}
+                                                    size={16}
+                                                    fill={star <= roundedStars ? 'currentColor' : 'none'}
+                                                />
+                                            ))}
+                                        </span>
+                                        <span className="branch-rating-label">{ratingLabel}</span>
+                                    </div>
                                     <Link to={`/sitio/${sitio.id}`} className="map-btn">
                                         Más
                                     </Link>
                                 </div>
                             </article>
-                        ))}
+                    );
+                })}
             </div>
         </section>
     );
