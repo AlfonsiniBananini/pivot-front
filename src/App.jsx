@@ -7,9 +7,12 @@ import './App.css'
 function App() {
   const mapRef = useRef()
   const mapContainerRef = useRef()
+  const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN
 
   useEffect(() => {
-    mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
+    if (!mapboxToken) return
+
+    mapboxgl.accessToken = mapboxToken;
 
     const getMapStyle = () => document.documentElement.dataset.theme === 'dark'
       ? 'mapbox://styles/mapbox/dark-v11'
@@ -41,12 +44,14 @@ function App() {
       map.remove();
       mapRef.current = null;
     }
-  }, [])
+  }, [mapboxToken])
 
   return (
     <>
       <section className="map-section-wrapper">
-        <div id='map-container' ref={mapContainerRef} />
+        {mapboxToken
+          ? <div id='map-container' ref={mapContainerRef} />
+          : <p className="map-unavailable" role="status">El mapa interactivo estará disponible cuando se configure el token de Mapbox.</p>}
       </section>
 
     </>
