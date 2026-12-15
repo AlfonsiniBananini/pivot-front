@@ -1,0 +1,35 @@
+﻿const store = new Map();
+const session = { get length() { return store.size; }, key(i) { return [...store.keys()][i] ?? null; }, getItem(k) { return store.get(k) ?? null; }, setItem(k,v) { store.set(k,String(v)); }, removeItem(k) { store.delete(k); } };
+globalThis.window = { fetch: globalThis.fetch, sessionStorage: session, location: { href: 'file:///demo-app/index.html', reload() {} }, addEventListener() {} };
+const { handleMockRequest } = await import('./src/mockBackend.mjs');
+const checks = [];
+async function call(path, method='GET', body) { const response = await handleMockRequest(path, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }); const data = await response.json().catch(() => null); if (response.status !== 200) throw new Error(`${method} ${path}: ${response.status}`); checks.push(`${method} ${path}`); return data; }
+const hotels = await call('http://localhost/api/businesses/hotels');
+const restaurants = await call('http://localhost/api/businesses/restaurants');
+const sites = await call('http://localhost/api/businesses/tourist-spots');
+if (hotels.length !== 7 || restaurants.length !== 6 || sites.length !== 6) throw new Error('Catálogo con conteo incorrecto');
+for (const b of [...hotels, ...restaurants, ...sites]) { if (!b.id || !b.nombre || !Array.isArray(b.imagenes) || !Array.isArray(b.amenidades)) throw new Error(`Estructura incompleta ${b.nombre}`); await call(`http://localhost/api/businesses/${b.id}`); await call(`http://localhost/api/businesses/${b.nombre.toLowerCase().replaceAll(' ','-')}`); }
+const user = await call('http://localhost/api/auth/login','POST',{correo:'prueba@correo.com',password:'1234'}); if (!user.usuario?.nombre_completo) throw new Error('Login inválido');
+await call('http://localhost/api/auth/register','POST',{correo:'nueva@correo.com',password:'abcd',nombre:'Prueba'});
+await call('http://localhost/api/users/7001/provider','POST',{});
+await call('http://localhost/api/users/7001/favorites/1','PUT',{});
+await call('http://localhost/api/users/7001/favorites/ids');
+await call('http://localhost/api/users/7001/favorites/1','DELETE',{});
+const created = await call('http://localhost/api/businesses','POST',{nombre:'Temporal',id_categoria:1}); const id=created.data.id;
+await call(`http://localhost/api/businesses/${id}`,'PATCH',{nombre:'Temporal editado'});
+await call(`http://localhost/api/admin/businesses/${id}`,'PATCH',{accion:'aprobado'});
+await call('http://localhost/api/admin/businesses/pending?adminId=1');
+await call(`http://localhost/api/businesses/${id}/reviews`,'POST',{calificacion:5,comentario:'Bien'});
+await call(`http://localhost/api/businesses/${id}/reviews?userId=7001`);
+await call(`http://localhost/api/businesses/${id}/reviews/1`,'PUT',{calificacion:4,comentario:'Actualizada'});
+await call(`http://localhost/api/businesses/${id}/reviews/1`,'DELETE',{});
+await call(`http://localhost/api/businesses/${id}`,'DELETE',{});
+await call('http://localhost/api/businesses/managed?userId=7001');
+await call('http://localhost/api/favorites');
+await call('http://localhost/api/amenities');
+await call('http://localhost/api/assistant/query','POST',{mensaje:'hoteles'});
+await call('http://localhost/api/users/7001');
+await call('http://localhost/api/users/7001','PATCH',{nombre:'Perfil'});
+await call('http://localhost/legal/terminos.txt');
+await call('https://api.openweathermap.org/data/2.5/weather?q=Xicotepec');
+console.log(`Pruebas de endpoint correctas: ${checks.length}; catálogo: ${hotels.length} hoteles, ${restaurants.length} restaurantes, ${sites.length} sitios.`);
