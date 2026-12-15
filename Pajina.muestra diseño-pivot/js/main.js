@@ -1,4 +1,4 @@
-﻿document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
   const P = window.PIVOT_PORTFOLIO;
   const config = P.config;
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -152,7 +152,7 @@
       ranges.forEach(range => range.oninput = update);
     });
   }
-  // NavegaciÃ³n adaptable del portafolio.
+  // Navegación adaptable del portafolio.
   $('.menu')?.addEventListener('click', () => $('nav').classList.toggle('open'));
   $$('nav a').forEach(link => link.addEventListener('click', () => $('nav').classList.remove('open')));
 
@@ -175,7 +175,7 @@
   $('#exportTeam').onclick = () => download('equipo-pivot.json', teamJSON());
   $('#copyTeam').onclick = async () => { await copyText(teamJSON()); alert('JSON del equipo copiado.'); };
 
-  // Proceso de diseÃ±o, miniaturas SVG siempre disponibles y cambios temporales.
+  // Proceso de diseño, miniaturas SVG siempre disponibles y cambios temporales.
   const defaultEvidence = { Sketch: [], Wireframes: [], Mockups: [] };
   let evidence; try { evidence = JSON.parse(sessionStorage.getItem(evidenceKey) || 'null') || {}; } catch { evidence = {}; }
   for (const stage of Object.keys(defaultEvidence)) evidence[stage] ||= config.evidence?.[stage] || [];
@@ -187,7 +187,7 @@
   }
   function renderEvidence() {
     const slides = evidence[activeStage] || [];
-    const cards = slides.length ? slides.map((slide, index) => `<article class="card evidence" data-evidence-card="${index}"><img data-lightbox="${index}" src="${slide.image || stageImage(activeStage)}" alt="${slide.title}" referrerpolicy="no-referrer"><div><strong>${slide.title}</strong><p>${slide.description || ''}</p><button class="text-btn" data-evidence-edit="${index}">Editar</button><button class="text-btn" data-evidence-delete="${index}">Eliminar</button></div></article>`).join('') : `<article class="card evidence placeholder-evidence"><img src="${stageImage(activeStage)}" alt="Miniatura de ${activeStage}"><div><strong>${activeStage}: etapa por documentar</strong><p>Agrega aquÃ­ las lÃ¡minas definitivas del proyecto.</p></div></article>`;
+    const cards = slides.length ? slides.map((slide, index) => `<article class="card evidence" data-evidence-card="${index}"><img data-lightbox="${index}" src="${slide.image || stageImage(activeStage)}" alt="${slide.title}" referrerpolicy="no-referrer"><div><strong>${slide.title}</strong><p>${slide.description || ''}</p><button class="text-btn" data-evidence-edit="${index}">Editar</button><button class="text-btn" data-evidence-delete="${index}">Eliminar</button></div></article>`).join('') : `<article class="card evidence placeholder-evidence"><img src="${stageImage(activeStage)}" alt="Miniatura de ${activeStage}"><div><strong>${activeStage}: etapa por documentar</strong><p>Agrega aquí las láminas definitivas del proyecto.</p></div></article>`;
     $('#evidenceGrid').innerHTML = cards;
     slides.forEach((slide, index) => addCardColor($(`[data-evidence-card="${index}"]`), `design_${activeStage}_${index}`, slide.color || '#9d8df1', color => { slide.color = color; saveEvidence(); }));
     if (!slides.length) addCardColor($('.placeholder-evidence'), `design_${activeStage}_placeholder`);
@@ -198,7 +198,7 @@
   }
   function editEvidence(index = -1) {
     const previous = evidence[activeStage][index] || {};
-    openForm(index < 0 ? 'Agregar lÃ¡mina' : 'Editar lÃ¡mina', [{ name: 'title', label: 'TÃ­tulo', required: true }, { name: 'description', label: 'DescripciÃ³n', type: 'textarea' }, { name: 'url', label: 'URL de imagen' }, { name: 'upload', label: 'Imagen desde el equipo', type: 'file', accept: 'image/*' }, { name: 'color', label: 'Color del marco', type: 'color' }], { title: previous.title, description: previous.description, url: previous.image?.startsWith('data:') ? '' : previous.image, color: previous.color || '#9d8df1' }, values => { const item = { title: values.title.trim(), description: values.description.trim(), image: values.upload || values.url.trim() || previous.image || stageImage(activeStage), color: values.color || '#9d8df1' }; if (index < 0) evidence[activeStage].push(item); else evidence[activeStage][index] = item; cardColors[`design_${activeStage}_${index < 0 ? evidence[activeStage].length - 1 : index}`] = item.color; saveCardColors(); saveEvidence(); renderEvidence(); });
+    openForm(index < 0 ? 'Agregar lámina' : 'Editar lámina', [{ name: 'title', label: 'Título', required: true }, { name: 'description', label: 'Descripción', type: 'textarea' }, { name: 'url', label: 'URL de imagen' }, { name: 'upload', label: 'Imagen desde el equipo', type: 'file', accept: 'image/*' }, { name: 'color', label: 'Color del marco', type: 'color' }], { title: previous.title, description: previous.description, url: previous.image?.startsWith('data:') ? '' : previous.image, color: previous.color || '#9d8df1' }, values => { const item = { title: values.title.trim(), description: values.description.trim(), image: values.upload || values.url.trim() || previous.image || stageImage(activeStage), color: values.color || '#9d8df1' }; if (index < 0) evidence[activeStage].push(item); else evidence[activeStage][index] = item; cardColors[`design_${activeStage}_${index < 0 ? evidence[activeStage].length - 1 : index}`] = item.color; saveCardColors(); saveEvidence(); renderEvidence(); });
   }
   renderEvidence();
   addImageFrameControls();
@@ -206,13 +206,13 @@
   $('#addEvidence').onclick = () => editEvidence();
   $('#figmaToggle').onclick = () => { const frame = $('#figmaFrame'); frame.classList.toggle('hidden'); $('#figmaToggle').textContent = frame.classList.contains('hidden') ? 'Mostrar visor de Figma' : 'Ocultar visor de Figma'; };
 
-  // Diccionario SQL, filtrado por campo/tabla y registros solo de demostraciÃ³n.
+  // Diccionario SQL, filtrado por campo/tabla y registros solo de demostración.
   let schema; try { schema = JSON.parse(sessionStorage.getItem('pivotSchema') || 'null') || P.schema; } catch { schema = P.schema; }
   let selectedTable = '';
   function renderDictionary() {
     const filter = $('#tableFilter').value.trim().toLocaleLowerCase('es');
     const visible = schema.filter(table => (!selectedTable || table.name === selectedTable) && `${table.name} ${table.columns.map(column => column.name).join(' ')}`.toLocaleLowerCase('es').includes(filter));
-    $('#dictionary').innerHTML = visible.map(table => `<div class="table-block"><h3>${table.name}</h3><table><thead><tr><th>Campo</th><th>Tipo de dato</th><th>Llave / restricciÃ³n</th><th>DescripciÃ³n</th></tr></thead><tbody>${table.columns.map(column => `<tr><td>${column.name}</td><td>${column.type}</td><td>${column.constraint}</td><td>${column.description || 'Campo definido en el esquema oficial.'}</td></tr>`).join('')}</tbody></table></div>`).join('') || '<p>No se encontraron tablas.</p>';
+    $('#dictionary').innerHTML = visible.map(table => `<div class="table-block"><h3>${table.name}</h3><table><thead><tr><th>Campo</th><th>Tipo de dato</th><th>Llave / restricción</th><th>Descripción</th></tr></thead><tbody>${table.columns.map(column => `<tr><td>${column.name}</td><td>${column.type}</td><td>${column.constraint}</td><td>${column.description || 'Campo definido en el esquema oficial.'}</td></tr>`).join('')}</tbody></table></div>`).join('') || '<p>No se encontraron tablas.</p>';
     visible.forEach(table => addCardColor($$('.table-block').find(block => block.querySelector('h3')?.textContent === table.name), `data_${table.name}`));
     const select = $('#tableSelect'); const old = selectedTable; select.innerHTML = '<option value="">Todas las tablas</option>' + schema.map(table => `<option value="${table.name}">${table.name}</option>`).join(''); select.value = old;
   }
@@ -227,8 +227,8 @@
   renderDictionary(); renderRecords();
   $('#tableFilter').oninput = renderDictionary;
   $('#tableSelect').onchange = event => { selectedTable = event.target.value; renderDictionary(); };
-  $('#editSchema').onclick = () => openForm('Editar diccionario temporal', [{ name: 'schema', label: 'JSON de tablas y campos', type: 'textarea', required: true }], { schema: JSON.stringify(schema, null, 2) }, values => { try { const next = JSON.parse(values.schema); if (!Array.isArray(next)) throw new Error(); schema = next; sessionStorage.setItem('pivotSchema', JSON.stringify(schema)); selectedTable = ''; renderDictionary(); } catch { alert('El JSON debe ser una lista vÃ¡lida de tablas.'); return false; } });
-  $('#addRecord').onclick = () => openForm('Agregar registro temporal', [{ name: 'table', label: 'Tabla', type: 'select', options: schema.map(table => ({ value: table.name, label: table.name })) }, { name: 'record', label: 'Registro en formato JSON', type: 'textarea', required: true }], {}, values => { try { const record = JSON.parse(values.record); const records = JSON.parse(sessionStorage.getItem(dbKey) || '[]'); records.push({ table: values.table, record }); sessionStorage.setItem(dbKey, JSON.stringify(records)); renderRecords(); } catch { alert('Escribe un registro con formato JSON vÃ¡lido.'); return false; } });
+  $('#editSchema').onclick = () => openForm('Editar diccionario temporal', [{ name: 'schema', label: 'JSON de tablas y campos', type: 'textarea', required: true }], { schema: JSON.stringify(schema, null, 2) }, values => { try { const next = JSON.parse(values.schema); if (!Array.isArray(next)) throw new Error(); schema = next; sessionStorage.setItem('pivotSchema', JSON.stringify(schema)); selectedTable = ''; renderDictionary(); } catch { alert('El JSON debe ser una lista válida de tablas.'); return false; } });
+  $('#addRecord').onclick = () => openForm('Agregar registro temporal', [{ name: 'table', label: 'Tabla', type: 'select', options: schema.map(table => ({ value: table.name, label: table.name })) }, { name: 'record', label: 'Registro en formato JSON', type: 'textarea', required: true }], {}, values => { try { const record = JSON.parse(values.record); const records = JSON.parse(sessionStorage.getItem(dbKey) || '[]'); records.push({ table: values.table, record }); sessionStorage.setItem(dbKey, JSON.stringify(records)); renderRecords(); } catch { alert('Escribe un registro con formato JSON válido.'); return false; } });
   $('#sqlToggle').onclick = () => {
     modal.replaceChildren(); const title = document.createElement('h3'); title.textContent = 'Script SQL de estructura'; const pre = document.createElement('pre'); pre.className = 'sql-view'; pre.textContent = P.sql;
     const actions = document.createElement('div'); actions.className = 'modal-actions';
@@ -238,11 +238,11 @@
   };
   $('#sqlCopy').onclick = async () => { await copyText(P.sql); alert('Estructura SQL copiada.'); };
 
-  // Recursos tÃ©cnicos configurados desde js/config.js.
-  $('#resources').innerHTML = config.resources.filter(resource => resource.visible).map(resource => `<article class="card"><span class="eyebrow">RECURSO TÃ‰CNICO</span><h3>${resource.title}</h3><p>${resource.description}</p>${resource.url ? `<a class="btn" href="${resource.url}" target="_blank" rel="noreferrer">Abrir recurso â†—</a>` : '<span class="eyebrow">PENDIENTE DE ENLACE</span>'}</article>`).join('');
+  // Recursos técnicos configurados desde js/config.js.
+  $('#resources').innerHTML = config.resources.filter(resource => resource.visible).map(resource => `<article class="card"><span class="eyebrow">RECURSO TÉCNICO</span><h3>${resource.title}</h3><p>${resource.description}</p>${resource.url ? `<a class="btn" href="${resource.url}" target="_blank" rel="noreferrer">Abrir recurso ↗</a>` : '<span class="eyebrow">PENDIENTE DE ENLACE</span>'}</article>`).join('');
   $$('#resources .card').forEach((card, index) => addCardColor(card, `resource_${index}`));
 
-  // Iframe de la aplicaciÃ³n real, con vista de escritorio, celular y prototipo Figma.
+  // Iframe de la aplicación real, con vista de escritorio, celular y prototipo Figma.
   const demoFrame = $('#pivot-demo-frame'); const stage = $('#pivot-demo-stage'); let mode = 'desktop';
   function resizeDemo() {
     if (mode === 'figma') return;
