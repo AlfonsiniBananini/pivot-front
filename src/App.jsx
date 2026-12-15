@@ -11,14 +11,35 @@ function App() {
   useEffect(() => {
     mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
-    mapRef.current = new mapboxgl.Map({
+    const getMapStyle = () => document.documentElement.dataset.theme === 'dark'
+      ? 'mapbox://styles/mapbox/dark-v11'
+      : 'mapbox://styles/mapbox/streets-v12';
+
+    let currentStyle = getMapStyle();
+    const map = new mapboxgl.Map({
       container: mapContainerRef.current,
+      style: currentStyle,
       center: [-97.96117, 20.2761],
       zoom: 13.6
     });
+    mapRef.current = map;
+
+    const themeObserver = new MutationObserver(() => {
+      const style = getMapStyle();
+      if (style !== currentStyle) {
+        currentStyle = style;
+        map.setStyle(style);
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
 
     return () => {
-      mapRef.current.remove()
+      themeObserver.disconnect();
+      map.remove();
+      mapRef.current = null;
     }
   }, [])
 

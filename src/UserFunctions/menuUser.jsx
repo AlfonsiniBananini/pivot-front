@@ -13,6 +13,7 @@ function MenuUser() {
     const [confirmPassword, setConfirmPassword] = useState('');
     
     const [mostrarCorreo, setMostrarCorreo] = useState(false);
+    const [mostrarCorreoFormulario, setMostrarCorreoFormulario] = useState(false);
     
     const [usuarioOriginal, setUsuarioOriginal] = useState(null);
 
@@ -164,14 +165,30 @@ function MenuUser() {
                             </div>
 
                             <div className="form-group">
-                                <label>Correo Electrónico</label>
-                                <input 
-                                    type="email" 
-                                    className="form-input" 
-                                    value={correo}
-                                    onChange={(e) => setCorreo(e.target.value)}
-                                    required
-                                />
+                                <label htmlFor="profile-email">Correo Electrónico</label>
+                                <div className="profile-email-input-wrap">
+                                    <input
+                                        id="profile-email"
+                                        type={mostrarCorreoFormulario ? 'email' : 'password'}
+                                        className="form-input"
+                                        value={correo}
+                                        onChange={(e) => setCorreo(e.target.value)}
+                                        pattern={'[^\\s@]+@[^\\s@]+\\.[^\\s@]+'}
+                                        required
+                                    />
+                                    <button
+                                        type="button"
+                                        className="profile-email-visibility"
+                                        onClick={() => setMostrarCorreoFormulario((visible) => !visible)}
+                                        title={mostrarCorreoFormulario ? 'Ocultar correo' : 'Mostrar correo'}
+                                        aria-label={mostrarCorreoFormulario ? 'Ocultar correo' : 'Mostrar correo'}
+                                        aria-pressed={mostrarCorreoFormulario}
+                                    >
+                                        {mostrarCorreoFormulario
+                                            ? <TbEyeOff aria-hidden="true" />
+                                            : <TbEye aria-hidden="true" />}
+                                    </button>
+                                </div>
                             </div>
 
                             <div className="form-group">
