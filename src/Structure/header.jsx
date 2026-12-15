@@ -4,7 +4,7 @@ import Fuse from 'fuse.js';
 import { useDebounce } from 'use-debounce';
 import './header.css';
 import MenuPop from '../Pop-up/menu-pop-up';
-import icon from '../icons/pivot-png.png';
+import icon from '../icons/Code_Generated_Image.png';
 import Clima from './Clima.jsx';
 import './Clima.css';
 import { apiUrl } from '../api';
